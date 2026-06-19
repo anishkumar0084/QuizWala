@@ -37,6 +37,7 @@ migrate_working_dir/
 .env
 *.keystore
 *.jks
+key.properties
 google-services.json
 GoogleService-Info.plist
 
