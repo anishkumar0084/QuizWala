@@ -1,0 +1,757 @@
+{
+  "@@locale": "en",
+  "appTitle": "NebulaQuiz AI",
+  "splashTagline": "Battle. Learn. Conquer.",
+  "loading": "Loading…",
+  "claimNow": "CLAIM NOW",
+  "livesLeftTitle": "Lives left",
+  "livesAllReady": "All hearts ready",
+  "livesRefillPending": "Next heart refills while you rest",
+  "livesGuestHint": "Sign in to use hearts & sync progress",
+  "homeLivesHonestNote": "Heart refills aren’t synced yet — your streak and gems below are live.",
+  "livesNextHeartInMinutes": "~{minutes} min until next heart",
+  "@livesNextHeartInMinutes": {
+    "placeholders": {
+      "minutes": {"type": "int"}
+    }
+  },
+  "profileStatGems": "Gems",
+  "dailyRewardClaimedSnack": "Daily reward claimed! You now have {total} gems.",
+  "@dailyRewardClaimedSnack": {
+    "placeholders": {
+      "total": {"type": "int"}
+    }
+  },
+  "dailyRewardAlreadyClaimed": "You already claimed today’s reward. Come back tomorrow!",
+  "dailyRewardComeBackTomorrow": "Come back tomorrow",
+  "dailyRewardLoginToClaim": "Sign in to claim your daily gems",
+  "dailyRewardTitle": "Daily reward",
+  "homeGalaxySkillProgress": "Skill progress",
+  "homeGalaxyAchievements": "Achievements",
+  "homeGalaxyBattles": "Friends battling",
+  "homeGalaxyStreakDays": "{count} days!",
+  "@homeGalaxyStreakDays": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "errorGeneric": "Something went wrong",
+  "retry": "Retry",
+  "cancel": "Cancel",
+  "ok": "OK",
+  "next": "Next",
+  "skip": "Skip",
+  "getStarted": "Get started",
+  "onboardingTitle1": "Learn fast",
+  "onboardingBody1": "Short quizzes built for steady daily practice—whatever exam you chase.",
+  "onboardingTitle2": "Track streaks",
+  "onboardingBody2": "Build a daily habit with streaks and rewards.",
+  "onboardingTitle3": "Compete fairly",
+  "onboardingBody3": "Climb the leaderboard and challenge friends.",
+  "loginTitle": "Welcome back",
+  "loginSubtitle": "Sign in to continue your streak",
+  "registerTitle": "Create account",
+  "registerSubtitle": "Join thousands of daily quiz players",
+  "emailLabel": "Email",
+  "passwordLabel": "Password",
+  "nameLabel": "Name",
+  "loginButton": "Sign in",
+  "registerButton": "Sign up",
+  "noAccount": "No account?",
+  "haveAccount": "Already have an account?",
+  "onboardingContinue": "Continue →",
+  "onboardingLetsGo": "Let's Go! 🚀",
+  "onboardingHtml1Line1": "Learn Smarter,",
+  "onboardingHtml1Accent": "Not Harder",
+  "onboardingHtml1Body": "Personalized quizzes that adapt to your weak spots. Get better every single day with AI-powered learning paths.",
+  "onboardingHtml2Line1": "Battle Friends",
+  "onboardingHtml2Accent": "in Real-Time",
+  "onboardingHtml2Body": "Challenge friends or random opponents in live 1v1 quiz battles. Win XP, climb the leaderboard, become a legend.",
+  "onboardingHtml3Line1": "Earn Rewards,",
+  "onboardingHtml3Accent": "Reach the Top",
+  "onboardingHtml3Body": "Daily quests, streak bonuses, achievement badges. Every quiz brings you closer to glory. Are you ready?",
+  "studyGoalTitle": "What are you preparing for?",
+  "studyGoalSubtitle": "Choose the exam you’re preparing for—topics on Home, live battles, and the leaderboard stay matched to your goal. We’ll add more goals over time; switch anytime from Profile.",
+  "studyGoalContinue": "Continue",
+  "registerHtmlTargetExam": "Target exam",
+  "loginHtmlWelcomePrefix": "Welcome to ",
+  "loginHtmlBrand": "NebulaQuiz",
+  "loginHtmlSubtitle": "Sign in to continue your journey",
+  "loginHtmlEmailHint": "Email address",
+  "loginHtmlPasswordHint": "Password",
+  "loginHtmlForgot": "Forgot password?",
+  "loginHtmlSignIn": "🚀 SIGN IN",
+  "loginHtmlOrDivider": "OR CONTINUE WITH",
+  "loginHtmlGoogle": "🌐 Continue with Google",
+  "loginHtmlApple": "🍎 Continue with Apple",
+  "loginHtmlSignupPrompt": "Don't have an account? ",
+  "loginHtmlSignupLink": "Sign up free",
+  "registerHtmlTopTitle": "Create Account",
+  "registerHtmlJoinPrefix": "Join ",
+  "registerHtmlBrand": "NebulaQuiz",
+  "registerHtmlSub": "Free forever. No credit card needed.",
+  "registerHtmlFirstName": "First name",
+  "registerHtmlLastName": "Last name",
+  "registerHtmlMobile": "Mobile number",
+  "registerHtmlCreatePassword": "Create password",
+  "registerHtmlConfirmPassword": "Confirm password",
+  "registerHtmlCreateAccount": "🚀 CREATE ACCOUNT",
+  "registerHtmlOrDivider": "OR SIGN UP WITH",
+  "registerHtmlGoogle": "🌐 Google",
+  "registerHtmlApple": "🍎 Apple",
+  "registerHtmlAlreadyPrefix": "Already have an account? ",
+  "registerHtmlSignInLink": "Sign in",
+  "termsAgreePrefix": "I agree to the ",
+  "termsTos": "Terms of Service",
+  "termsMiddle": " and ",
+  "termsPrivacy": "Privacy Policy",
+  "forgotHtmlTitle": "Forgot Password",
+  "forgotHtmlStep1Title": "Enter your email",
+  "forgotHtmlStep1Sub": "We'll send a verification code to reset your password",
+  "forgotHtmlSendOtp": "📨 SEND OTP",
+  "forgotHtmlStep2Title": "Enter OTP",
+  "forgotHtmlStep2Sub": "We sent a 4-digit code to your email",
+  "forgotHtmlResendPrefix": "Didn't receive? ",
+  "forgotHtmlResendLink": "Resend OTP",
+  "forgotHtmlVerifyOtp": "✅ VERIFY OTP",
+  "forgotHtmlStep3Title": "New Password",
+  "forgotHtmlStep3Sub": "Create a strong new password",
+  "forgotHtmlResetPassword": "🔄 RESET PASSWORD",
+  "forgotHtmlSuccessTitle": "Password Reset!",
+  "forgotHtmlSuccessSub": "Your password has been updated successfully",
+  "forgotHtmlBackToLogin": "🚀 BACK TO LOGIN",
+  "homeTitle": "Home",
+  "greetingMorning": "Good morning",
+  "greetingAfternoon": "Good afternoon",
+  "greetingEvening": "Good evening",
+  "homeWelcomeNamed": "{greeting}, {name}!",
+  "@homeWelcomeNamed": {
+    "placeholders": {
+      "greeting": {"type": "String"},
+      "name": {"type": "String"}
+    }
+  },
+  "homeWelcomeGuest": "{greeting}!",
+  "@homeWelcomeGuest": {
+    "placeholders": {
+      "greeting": {"type": "String"}
+    }
+  },
+  "homeSubtitle": "Your study goal sets topics, battles & ranks. Pick a category and stack XP.",
+  "homeSectionToday": "Today",
+  "homeSectionTogether": "Play together",
+  "homeSectionImprove": "Improve",
+  "homeHeroCategoriesCount": "{count} categories",
+  "@homeHeroCategoriesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homePracticeFocusSeeAll": "See all in profile",
+  "categoriesTitle": "Categories",
+  "dailyChallenge": "Daily challenge",
+  "dailyChallengeSubtitle": "Beat yesterday’s score",
+  "dailyChallengeTimeLeftLabel": "Time left",
+  "dailyChallengeComeBackTomorrow": "Come back tomorrow",
+  "leaderboardHomeGuestHint": "Sign in to compete on the leaderboard.",
+  "leaderboardHomeEmpty": "Play a quiz to climb the leaderboard.",
+  "streakLabel": "Day streak",
+  "playTipTitle": "Quick tip",
+  "playTip1": "Mix categories — variety keeps your brain sharper than repeating the same topic.",
+  "playTip2": "Wrong answers are free lessons. Read the explanation whenever it pops up.",
+  "playTip3": "Short daily sessions beat long rare cramming. Your streak rewards showing up.",
+  "playTip4": "Before you tap, eliminate obvious wrong options — speed comes from focus.",
+  "playTip5": "Try the daily challenge first; it’s the same set for everyone — fair competition.",
+  "startQuiz": "Start quiz",
+  "questionCountLabel": "{count} questions",
+  "@questionCountLabel": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "leaderboardTab": "Leaderboard",
+  "profileTab": "Profile",
+  "quizTitle": "Quiz",
+  "dailyQuizTitle": "Daily challenge",
+  "explanationSheetTitle": "Why this answer?",
+  "explanationSheetBadge": "AI insight",
+  "gotIt": "Got it",
+  "dailyCompleteTitle": "You already played today",
+  "dailyCompleteBody": "Come back tomorrow for a fresh daily challenge.",
+  "dailySignInTitle": "Daily challenge",
+  "dailySignInBody": "Sign in or create an account to play the daily challenge and build your streak.",
+  "questionProgress": "Question {current} of {total}",
+  "@questionProgress": {
+    "placeholders": {
+      "current": {"type": "int"},
+      "total": {"type": "int"}
+    }
+  },
+  "timeLeft": "{seconds}s left",
+  "@timeLeft": {
+    "placeholders": {
+      "seconds": {"type": "int"}
+    }
+  },
+  "nextQuestion": "Next",
+  "finishQuiz": "Finish",
+  "resultTitle": "Results",
+  "yourScore": "Your score",
+  "correctAnswers": "Correct: {count}",
+  "@correctAnswers": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "backToHome": "Back to home",
+  "playAgain": "Play again",
+  "rewardedAdButton": "Watch ad — earn gems",
+  "rewardedAdThanks": "Thanks for supporting NebulaQuiz AI!",
+  "rewardedAdGemsGranted": "+{gems} gems added to your balance",
+  "@rewardedAdGemsGranted": {
+    "placeholders": {
+      "gems": {"type": "int"}
+    }
+  },
+  "rewardedAdLimitReached": "Daily ad reward limit reached. Try again tomorrow.",
+  "shopWatchAdForGems": "Watch a short ad to earn bonus gems",
+  "shopGemPacksComingSoon": "Gem packs via Play Store — coming in a later update.",
+  "questsClaimToast": "Reward claimed!",
+  "resultBadgePerfect": "Perfect score!",
+  "resultBadgeGreat": "Great work!",
+  "resultBadgeGood": "Nice effort!",
+  "resultBadgeKeepGoing": "Keep going — practice makes perfect",
+  "resultReviewTitle": "Review answers",
+  "resultReviewSkipped": "Skipped / time up",
+  "resultReviewYourPick": "Your pick",
+  "resultReviewCorrectAnswer": "Correct answer",
+  "resultReviewShowWhy": "Why?",
+  "leaderboardTitle": "Leaderboard",
+  "leaderboardRankingsGradientWord": "Rankings",
+  "leaderboardSeasonChip": "🌙 Season 4",
+  "leaderboardTabGlobal": "Global",
+  "leaderboardTabFriends": "Friends",
+  "leaderboardTabSchool": "School",
+  "leaderboardTabWeekly": "Weekly",
+  "leaderboardTabMonthly": "Monthly",
+  "leaderboardTop3Title": "🏅 Top 3 Champions",
+  "leaderboardRankPosGlobal": "📍 Rank #{rank} Globally",
+  "@leaderboardRankPosGlobal": {
+    "placeholders": {
+      "rank": {"type": "int"}
+    }
+  },
+  "leaderboardRankChangePlaceholder": "▲ +2 Today",
+  "leaderboardStatTotalXp": "Total XP",
+  "leaderboardStatLevel": "Level",
+  "leaderboardStatStreak": "Streak",
+  "leaderboardStatBadges": "Badges",
+  "leaderboardNextRankLine": "🎯 Next: Rank #{rank} ({name})",
+  "@leaderboardNextRankLine": {
+    "placeholders": {
+      "rank": {"type": "int"},
+      "name": {"type": "String"}
+    }
+  },
+  "leaderboardXpToGo": "{xp} XP to go",
+  "@leaderboardXpToGo": {
+    "placeholders": {
+      "xp": {"type": "String"}
+    }
+  },
+  "leaderboardTopRankMessage": "You are at the top of this board. Keep it!",
+  "leaderboardYouSuffix": "(You)",
+  "leaderboardLvShort": "⚡ LV.{level}",
+  "@leaderboardLvShort": {
+    "placeholders": {
+      "level": {"type": "int"}
+    }
+  },
+  "leaderboardStreakDays": "🔥 {days} days",
+  "@leaderboardStreakDays": {
+    "placeholders": {
+      "days": {"type": "int"}
+    }
+  },
+  "leaderboardYouTag": "YOU",
+  "leaderboardMetaTodayPlaceholder": "—",
+  "questsNavLabel": "Quests",
+  "questsTitle": "Quests",
+  "questsHeroSubtitle": "Complete quests to earn XP and rewards.",
+  "questsDoneTodayRatio": "{done}/{total}",
+  "@questsDoneTodayRatio": {
+    "placeholders": {
+      "done": {"type": "int"},
+      "total": {"type": "int"}
+    }
+  },
+  "questsDoneTodayLabel": "DONE TODAY",
+  "questsStatCompleted": "Completed",
+  "questsStatXpEarned": "XP Earned",
+  "questsStatActive": "Active",
+  "questsStatGems": "Gems Won",
+  "questsTabDaily": "🔥 Daily",
+  "questsTabWeekly": "⚡ Weekly",
+  "questsTabSpecial": "🏆 Special",
+  "questsTabCompleted": "✅ Completed",
+  "questsClaimReward": "🎁 CLAIM REWARD",
+  "questsBattleComingSoon": "Battles are coming soon.",
+  "questCardBrainTitle": "Brain Warrior",
+  "questCardBrainDesc": "Answer 15 questions correctly in a row without any wrong answer",
+  "questCardSpeedTitle": "Speed Demon",
+  "questCardSpeedDesc": "Complete a quiz in under 60 seconds with 80% accuracy",
+  "questCardStreakTitle": "Streak Keeper",
+  "questCardStreakDesc": "Maintain your daily login streak for 7 consecutive days",
+  "questCardChampionTitle": "Galaxy Champion",
+  "questCardChampionDesc": "Reach Top 3 on the leaderboard and win 3 battle matches today",
+  "questCardLegendary": "🌟 Legendary",
+  "questCardBattleTitle": "Battle Master",
+  "questCardBattleDesc": "Win 5 consecutive 1v1 battles against players with higher rank",
+  "questCardTimeLeft": "⏱ {hours}h left",
+  "@questCardTimeLeft": {
+    "placeholders": {
+      "hours": {"type": "int"}
+    }
+  },
+  "questCardDone": "✅ Done!",
+  "questCardProgress": "Progress: {current}/{total}",
+  "@questCardProgress": {
+    "placeholders": {
+      "current": {"type": "int"},
+      "total": {"type": "int"}
+    }
+  },
+  "questsTabEmpty": "No quests in this tab yet.",
+  "battleArenaTitle": "Battle Arena",
+  "battleArenaSubtitle": "Challenge friends or find a random opponent.",
+  "battleOnlinePulse": "{count} players online now",
+  "@battleOnlinePulse": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "battleSelectModeLabel": "SELECT MODE",
+  "battleChooseSubject": "CHOOSE SUBJECT",
+  "battleSubjectRandom": "🎲 Random",
+  "battleWagerTitle": "⚡ WAGER XP",
+  "battleStakeSafe": "Safe",
+  "battleStakeNormal": "Normal",
+  "battleStakeHigh": "High",
+  "battleStakeAllIn": "🔥 All-in",
+  "battleFriendsTitle": "👥 CHALLENGE A FRIEND",
+  "battleChallenge": "Challenge",
+  "battleOffline": "Offline",
+  "battleFriendOfflineMeta": "👤 Offline • Last seen 1h ago",
+  "battleInviteFriendCta": "Friend quiz (invite / join)",
+  "battleFindMatch": "⚔️ FIND MATCH NOW",
+  "battleFindingTitle": "Finding your opponent…",
+  "battleFindingSub": "Searching {count} players online",
+  "@battleFindingSub": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "battleCancel": "Cancel",
+  "battleMatchDemoToast": "Demo: live matchmaking is not connected yet.",
+  "battleCategoriesLoading": "Loading categories…",
+  "battleModeQuickTitle": "Quick Battle",
+  "battleModeQuickDesc": "5 questions, 30s each",
+  "battleModeClassicTitle": "Classic",
+  "battleModeClassicDesc": "10 questions, 45s each",
+  "battleModeRankedTitle": "Ranked",
+  "battleModeRankedDesc": "15 questions, ranked match",
+  "battleModeSuddenTitle": "Sudden Death",
+  "battleModeSuddenDesc": "1 wrong = game over!",
+  "battleSignInForLive": "Sign in to play live battles.",
+  "battleRewardsSectionTitle": "XP this match",
+  "battleXpEarnUpTo": "Up to {max} XP ({per} XP per correct answer).",
+  "@battleXpEarnUpTo": {
+    "placeholders": {
+      "max": {"type": "int"},
+      "per": {"type": "int"}
+    }
+  },
+  "battleModeXpUpTo": "Up to {max} XP",
+  "@battleModeXpUpTo": {
+    "placeholders": {
+      "max": {"type": "int"}
+    }
+  },
+  "battleFriendInviteBlurb": "Invite a friend with a code, or join theirs — same quiz, compare scores when both finish.",
+  "battleLiveEmptyHint": "Open Battle Arena and tap Find Match to start a live duel.",
+  "battleResultYouWon": "You won!",
+  "battleResultYouLost": "You lost",
+  "battleResultDraw": "It's a draw",
+  "battleXpEarnedLine": "XP earned: {xp}",
+  "@battleXpEarnedLine": {
+    "placeholders": {
+      "xp": {"type": "int"}
+    }
+  },
+  "battleOpponentLeftSuffix": " · opponent left",
+  "youLabel": "You",
+  "rankLabel": "Rank",
+  "profileTitle": "Profile",
+  "profileNudgeTitle": "Your profile",
+  "profileNudgeBody": "You’re on a default display name. Open Profile and tap edit next to your name to change it.",
+  "profileNudgeCta": "Open profile",
+  "profileEditNameTitle": "Edit display name",
+  "profileSaveName": "Save",
+  "profileNameUpdated": "Display name updated",
+  "profilePracticeFocusTitle": "Practice focus",
+  "profilePracticeFocusSubtitle": "Categories where accuracy is lowest — great targets for your next quiz.",
+  "profilePracticeFocusEmpty": "Play a few more quizzes to see personalized focus areas.",
+  "profilePracticeFocusTapHint": "Tap a row to start a quiz in that category.",
+  "friendQuizTitle": "Friend quiz",
+  "friendQuizHomeSubtitle": "Same questions — compare scores async",
+  "friendQuizSheetCreate": "Create",
+  "friendQuizSheetJoin": "Join with code",
+  "friendQuizSelectCategory": "Category",
+  "friendQuizInviteCode": "Invite code",
+  "friendQuizCodeHint": "Enter 8-character code",
+  "friendQuizStartPlay": "Start quiz",
+  "friendQuizJoinPlay": "Join & play",
+  "friendQuizCreating": "Creating…",
+  "friendQuizJoining": "Joining…",
+  "friendQuizAlreadySubmitted": "You already submitted this challenge.",
+  "friendQuizResultTitle": "Friend challenge",
+  "friendQuizWaitingOpponent": "Waiting for your friend to finish…",
+  "friendQuizTie": "It's a tie!",
+  "friendQuizYouWon": "You scored higher!",
+  "friendQuizTheyWon": "Your friend scored higher this time.",
+  "friendQuizTheirScore": "Their score: {score}",
+  "@friendQuizTheirScore": {
+    "placeholders": {
+      "score": {
+        "type": "String"
+      }
+    }
+  },
+  "mistakesPracticeTitle": "Fix mistakes",
+  "mistakesPracticeSubtitle": "Review {count} questions you missed",
+  "@mistakesPracticeSubtitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "profilePracticeFocusUnknownCategory": "Category",
+  "profilePracticeFocusAccuracy": "{accuracy}% correct",
+  "@profilePracticeFocusAccuracy": {
+    "placeholders": {
+      "accuracy": {
+        "type": "String"
+      }
+    }
+  },
+  "validationProfileNameLength": "Use at least 2 characters",
+  "dailyReminderSettingTitle": "Daily quiz reminder",
+  "dailyReminderSettingSubtitle": "Around 9:00 local time — keep your streak",
+  "dailyReminderNotificationTitle": "NebulaQuiz AI — Daily quiz",
+  "dailyReminderNotificationBody": "Open the app and keep your streak alive!",
+  "fcmOpenAction": "Open",
+  "notificationsTitle": "Notifications",
+  "notificationsEmpty": "No notifications yet. When we send an update, it will show up here.",
+  "notificationsOpenLink": "Open",
+  "notificationsTooltip": "Notifications",
+  "profileStatScore": "Score",
+  "profileStatStreak": "Streak",
+  "profileStatGames": "Played",
+  "statsTitle": "Your stats",
+  "profileSectionSubjectMastery": "Subject Mastery",
+  "profileMasteryCardHead": "Your skills",
+  "profileMasteryFullReport": "Full Report →",
+  "profileSectionActivity": "Recent Activity",
+  "profileActivityCardHead": "Today's Activity",
+  "profileActivityRow1Title": "Won Battle vs Sam",
+  "profileActivityRow1Sub": "Science Quiz • 2 hrs ago",
+  "profileActivityRow1Xp": "+120 XP",
+  "profileActivityRow2Title": "Speed Challenge",
+  "profileActivityRow2Sub": "Maths • Score 9/10 • 4 hrs ago",
+  "profileActivityRow2Xp": "+200 XP",
+  "profileActivityRow3Title": "Quest Completed",
+  "profileActivityRow3Sub": "Streak Keeper • 5 hrs ago",
+  "profileActivityRow3Xp": "+200 XP",
+  "profileActivityRow4Title": "Biology Quiz",
+  "profileActivityRow4Sub": "Score 8/10 • 7 hrs ago",
+  "profileActivityRow4Xp": "+80 XP",
+  "profileActivityEmpty": "No quizzes yet — play one to see your history here.",
+  "profileActivityQuizFallback": "Quiz",
+  "profileActivityDailyBadge": "Daily",
+  "profileActivityQuizSubtitle": "{correct}/{total} correct · {when}",
+  "@profileActivityQuizSubtitle": {
+    "placeholders": {
+      "correct": {"type": "int"},
+      "total": {"type": "int"},
+      "when": {"type": "String"}
+    }
+  },
+  "profileSectionSettingsGalaxy": "Settings",
+  "profileSettingsPreferences": "Preferences",
+  "profileSettingsSound": "Sound Effects",
+  "profileSettingsPrivacy": "Privacy",
+  "profileSettingsShare": "Share Profile",
+  "profileSettingsComingSoon": "Coming soon",
+  "profileJoinedApp": "NebulaQuiz AI",
+  "profileJoinedSample": "Jan 2024",
+  "profileJoinedUnknown": "Recently",
+  "profileRankUnranked": "Unranked",
+  "profileChangePhoto": "Change photo",
+  "profileSaved": "Profile saved",
+  "profileSaveFailed": "Could not save profile",
+  "avatarUploadFailed": "Could not upload photo",
+  "profileHandleJoined": "{handle} • Joined {joined}",
+  "@profileHandleJoined": {
+    "placeholders": {
+      "handle": {"type": "String"},
+      "joined": {"type": "String"}
+    }
+  },
+  "profileTagLevel": "⚡ Level {n}",
+  "@profileTagLevel": {
+    "placeholders": {
+      "n": {"type": "int"}
+    }
+  },
+  "profileTagStreak": "🔥 {n} Day Streak",
+  "@profileTagStreak": {
+    "placeholders": {
+      "n": {"type": "int"}
+    }
+  },
+  "profileTagExpert": "🧬 Bio Expert",
+  "profileStatQuizzes": "Quizzes",
+  "profileStatBadges": "Badges",
+  "profileStatGlobalRank": "Global Rank",
+  "profileRankPlaceholder": "—",
+  "achievementsTitle": "Achievements",
+  "logout": "Log out",
+  "difficultyEasy": "Easy",
+  "difficultyMedium": "Medium",
+  "difficultyHard": "Hard",
+  "noCategories": "No categories yet",
+  "emptyLeaderboard": "No entries yet",
+  "networkError": "No internet connection",
+  "authRequired": "Please sign in",
+  "accountRequiredTitle": "Register for full access",
+  "accountRequiredBody": "Please create an account (or sign in) to use the leaderboard and profile, and to keep playing unlimited quizzes.",
+  "validationEmail": "Enter a valid email",
+  "validationPassword": "Password must be at least 6 characters",
+  "validationPasswordMismatch": "Passwords do not match",
+  "validationName": "Enter your name",
+  "validationTermsRequired": "Please accept the terms to continue",
+  "navBattleLabel": "Battle",
+  "galaxyMoreComingBody": "This area matches the HTML prototype. Hook up APIs and payments when ready.",
+  "galaxyUiStaticHint": "Static UI — connect APIs for live data and payments.",
+  "shopWeekendSale": "Weekend sale · up to 50% off",
+  "shopLivesHeader": "Lives",
+  "shopRefill5Lives": "Refill 5 lives",
+  "shopRefillPrice": "20 gems",
+  "shopPowerupsHeader": "Power-ups",
+  "shopPower5050": "50/50 lifeline",
+  "shopPower5050Price": "15 gems",
+  "shopPowerFreeze": "Time freeze",
+  "shopPowerFreezePrice": "10 gems",
+  "shopPowerXp": "2× XP booster (1 quiz)",
+  "shopPowerXpPrice": "30 gems",
+  "shopPowerShield": "Streak shield",
+  "shopPowerShieldPrice": "25 gems",
+  "shopPurchaseSuccess": "Purchase successful!",
+  "shopInsufficientGems": "Not enough gems. Watch an ad or play more quizzes to earn gems.",
+  "shopOwnedCount": "Owned: {count}",
+  "@shopOwnedCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "shopGemsBalance": "Your gems: {gems}",
+  "@shopGemsBalance": {
+    "placeholders": {
+      "gems": { "type": "int" }
+    }
+  },
+  "shopSignInRequired": "Sign in to use the shop",
+  "quizXpBoosterActive": "2× XP booster active for this quiz",
+  "shopPopularBadge": "POPULAR",
+  "shopGem80": "80 gems",
+  "shopGem500": "500 gems",
+  "shopGem1200": "1200 gems",
+  "shopPrice49": "₹49",
+  "shopPrice249": "₹249",
+  "shopPrice499": "₹499",
+  "shopBuyWebNote": "Checkout opens in your browser (Razorpay).",
+  "shopTestModeNote": "Test mode: tap a pack to grant gems instantly (no real charge).",
+  "subSubscribeCta": "Subscribe",
+  "shopGemPacks": "Gem packs",
+  "searchHint": "Search players, topics, quizzes…",
+  "searchFilterAll": "All",
+  "searchFilterPlayers": "Players",
+  "searchFilterTopics": "Topics",
+  "searchSectionPlayers": "Players",
+  "searchSectionTopics": "Popular topics",
+  "searchSectionTrending": "Trending quizzes",
+  "searchDemoMetaSam": "Lv.9 · 🔥 7-day streak",
+  "searchDemoMetaRiya": "Lv.12 · 🔥 12-day streak",
+  "searchTrendQuiz1Title": "Biology sprint",
+  "searchTrendQuiz1Sub": "1.2k plays today · ★ 4.8",
+  "searchLoading": "Searching…",
+  "searchEmptyBrowse": "Browse topics below or search for players by name.",
+  "searchEmptyQuery": "No results — try another name or topic.",
+  "searchNoPlayers": "No players found",
+  "searchNoTopics": "No topics found",
+  "searchPlayerSubtitleRanked": "#{rank} · {score} XP · 🔥 {streak} day streak",
+  "@searchPlayerSubtitleRanked": {
+    "placeholders": {
+      "rank": { "type": "int" },
+      "score": { "type": "int" },
+      "streak": { "type": "int" }
+    }
+  },
+  "searchPlayerSubtitleUnranked": "{score} XP · 🔥 {streak} day streak",
+  "@searchPlayerSubtitleUnranked": {
+    "placeholders": {
+      "score": { "type": "int" },
+      "streak": { "type": "int" }
+    }
+  },
+  "searchTrendPlaysToday": "{count} plays today",
+  "@searchTrendPlaysToday": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "searchTrendPopular": "Popular topic",
+  "friendProfileNotFound": "Could not load this player",
+  "friendRecentQuizLine": "{category} · {correct}/{total} correct · {score} XP",
+  "@friendRecentQuizLine": {
+    "placeholders": {
+      "category": { "type": "String" },
+      "correct": { "type": "int" },
+      "total": { "type": "int" },
+      "score": { "type": "int" }
+    }
+  },
+  "friendStatRank": "Rank",
+  "friendNoRecentQuiz": "No quizzes completed yet",
+  "friendAddFriendComingSoon": "Friends list coming in a future update",
+  "friendActionChallenge": "Battle",
+  "friendActionAddFriend": "Add friend",
+  "friendRecentTitle": "Recent vs you",
+  "friendDemoRecentLine": "Won Science duel · +120 XP · 2h ago",
+  "liveBattleYou": "You",
+  "liveBattleOpponent": "Opponent",
+  "liveBattleRoundLine": "Round {n} of {total} · {subject}",
+  "@liveBattleRoundLine": {
+    "placeholders": {
+      "n": {"type": "int"},
+      "total": {"type": "int"},
+      "subject": {"type": "String"}
+    }
+  },
+  "liveBattleDemoQuestion": "Which organelle synthesizes proteins?",
+  "liveBattleDemoSubject": "Biology",
+  "statsPeriodWeek": "Week",
+  "statsPeriodMonth": "Month",
+  "statsPeriodAll": "All time",
+  "statsQuizzesPlayed": "Quizzes played",
+  "statsAccuracy": "Accuracy",
+  "statsAvgTime": "Avg time / Q",
+  "statsBattleTitle": "Battle record",
+  "statsWins": "Wins",
+  "statsLosses": "Losses",
+  "statsWinRate": "Win rate",
+  "statsActivity7d": "Daily activity (7 days)",
+  "statsActivityDemoNote": "Sample chart — API will drive real activity.",
+  "achievementsTotalBadges": "Total badges",
+  "achievementsGold": "Gold",
+  "achievementsSilver": "Silver",
+  "achievementsBronze": "Bronze",
+  "achievementsLocked": "Locked",
+  "achievementsUnlocked": "Unlocked",
+  "achievementsInProgress": "In progress",
+  "legalTabTerms": "Terms",
+  "legalTabPrivacy": "Privacy",
+  "legalLastUpdated": "Last updated: April 2026",
+  "legalVersionLine": "Version 1.0",
+  "legalTermsStub": "Welcome to NebulaQuiz AI. By using the app you agree to these terms.\n\n1. Eligibility: you must comply with local laws.\n2. Accounts: you are responsible for credentials.\n3. Content: quizzes are for learning; we may update or remove features.\n4. Virtual items: gems and XP have no cash value.\n5. Termination: misuse may lead to suspension.\n\nReplace this text with counsel-approved copy before production.",
+  "legalPrivacyStub": "We respect your privacy.\n\n1. Data we collect: account info, usage analytics, device tokens for notifications.\n2. Use: to run the service, improve quality, and comply with law.\n3. Sharing: service providers (e.g. hosting, payments) under contract.\n4. Rights: access, correction, deletion per applicable law (e.g. DPDP).\n\nReplace with your final policy and host URLs for stores.",
+  "faqPasswordQ": "How do I reset my password?",
+  "faqPasswordA": "Login → Forgot password → enter email → OTP → set a new password.",
+  "faqLivesQ": "How do lives work?",
+  "faqLivesA": "Hearts are spent when you finish a category quiz (each completion costs one heart while you're below max). They refill automatically over time — check Profile for the countdown. Daily challenge and reviewing mistakes don't use hearts.",
+  "faqPremiumQ": "How do Premium and Pro differ?",
+  "faqPremiumA": "Premium unlocks all subjects and higher limits. Pro adds power-user perks — tune copy when plans are final.",
+  "faqBattleQ": "How do real-time battles work?",
+  "faqBattleA": "Both players get the same questions; the server validates answers and timers for fairness.",
+  "faqDataQ": "How do I delete my account?",
+  "faqDataA": "Profile → settings → delete account (when wired) or email support — implement per DPDP checklist.",
+  "helpChipAll": "All",
+  "helpChipAccount": "Account",
+  "helpChipQuiz": "Quiz",
+  "helpChipBattle": "Battle",
+  "helpChipPayment": "Payment",
+  "editProfileFullName": "Full name",
+  "editProfileUsername": "Username",
+  "editProfileBio": "Bio",
+  "editProfileExam": "Target exam",
+  "editProfileState": "State / UT",
+  "editProfileSave": "Save changes",
+  "editProfileSavedDemo": "Saved locally — API will sync this next.",
+  "examNeet": "NEET",
+  "examJee": "JEE",
+  "examSsc": "SSC",
+  "examUpsc": "UPSC",
+  "examPlacement": "Placement",
+  "examGeneral": "General",
+  "stateSelectHint": "Select state",
+  "subscriptionHeadline": "Go Premium for unlimited quizzes & battles",
+  "subscriptionWebNote": "Payment runs on our website with Razorpay; the app will unlock after webhook.",
+  "subPlanPremium": "Premium",
+  "subPlanPro": "Pro",
+  "subPremiumPrice": "₹99 / month",
+  "subProPrice": "₹199 / month",
+  "subBulletPrem1": "Unlimited questions",
+  "subBulletPrem2": "All subjects",
+  "subBulletPrem3": "Priority leaderboard",
+  "subBulletPro1": "Everything in Premium",
+  "subBulletPro2": "2× XP booster (when enabled)",
+  "shareInviteCopyBody": "I'm on NebulaQuiz AI — daily quizzes and live battles. Install the app and let's play!",
+  "shareProfileCopied": "Invite message copied",
+  "rateSelectStars": "Tap stars",
+  "shopTitle": "Gem Shop",
+  "searchTitle": "Search",
+  "friendProfileTitle": "Player",
+  "liveBattleTitle": "Live Battle",
+  "languageTitle": "Language",
+  "termsScreenTitle": "Terms & Privacy",
+  "helpScreenTitle": "Help & FAQ",
+  "editProfileTitle": "Edit profile",
+  "subscriptionTitle": "Premium",
+  "profileSettingsLanguage": "Language",
+  "profileSettingsHelp": "Help & FAQ",
+  "profileSettingsStats": "Your stats",
+  "profileSettingsShop": "Gem shop",
+  "profileSettingsAchievements": "Achievements",
+  "profileSettingsSubscription": "Premium & plans",
+  "profileSettingsRateApp": "Rate the app",
+  "rateAppTitle": "Enjoying NebulaQuiz AI?",
+  "rateAppSubtitle": "Tap a star, then share feedback on the store.",
+  "rateAppButton": "Rate on Play Store",
+  "rateAppLater": "Maybe later",
+  "rateAppThanksFeedback": "Thanks for your feedback!",
+  "rateAppStoreUnavailable": "Could not open the store. Try again from Profile → Rate the app.",
+  "subjectPickTitle": "Choose subject",
+  "subjectPickStart": "Start quiz",
+  "battleOpenLiveDemo": "Open live battle (demo)",
+  "profileLanguageSystem": "System default",
+  "maintenanceTitle": "Under maintenance",
+  "maintenanceBody": "NebulaQuiz AI is temporarily unavailable. Please try again in a few minutes.",
+  "maintenanceRetry": "Check again",
+  "forceUpdateTitle": "Update required",
+  "forceUpdateBody": "A newer version of NebulaQuiz AI is required to continue.",
+  "forceUpdateOpenLink": "Copy update link",
+  "forceUpdateLinkCopied": "Update link copied — open it in your browser or Play Store."
+}

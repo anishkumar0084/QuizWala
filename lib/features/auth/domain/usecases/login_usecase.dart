@@ -1,0 +1,17 @@
+import 'package:dartz/dartz.dart';
+import 'package:nebula_quiz_ai/core/error/failures.dart';
+import 'package:nebula_quiz_ai/features/auth/domain/entities/user_entity.dart';
+import 'package:nebula_quiz_ai/features/auth/domain/repositories/auth_repository.dart';
+
+class LoginUseCase {
+  LoginUseCase(this._repository);
+
+  final AuthRepository _repository;
+
+  Future<Either<Failure, UserEntity>> call({
+    required String email,
+    required String password,
+  }) {
+    return _repository.login(email: email, password: password);
+  }
+}

@@ -1,0 +1,757 @@
+{
+  "@@locale": "hi",
+  "appTitle": "NebulaQuiz AI",
+  "splashTagline": "बैटल। सीखो। जीतो।",
+  "loading": "लोड हो रहा है…",
+  "claimNow": "अभी लें",
+  "livesLeftTitle": "बची जान",
+  "livesAllReady": "सभी दिल तैयार",
+  "livesRefillPending": "अगला दिल जल्द भरेगा",
+  "livesGuestHint": "दिल और प्रोग्रेस के लिए साइन इन करें",
+  "homeLivesHonestNote": "दिल रिफिल अभी सर्वर से नहीं जुड़े — नीचे स्ट्रीक और जेम्स लाइव हैं।",
+  "livesNextHeartInMinutes": "अगला दिल ~{minutes} मिनट में",
+  "@livesNextHeartInMinutes": {
+    "placeholders": {
+      "minutes": {"type": "int"}
+    }
+  },
+  "profileStatGems": "जेम्स",
+  "dailyRewardClaimedSnack": "दैनिक इनाम मिल गया! अब आपके पास {total} जेम्स हैं।",
+  "@dailyRewardClaimedSnack": {
+    "placeholders": {
+      "total": {"type": "int"}
+    }
+  },
+  "dailyRewardAlreadyClaimed": "आज का इनाम आप ले चुके हैं। कल फिर आइए!",
+  "dailyRewardComeBackTomorrow": "कल फिर आइए",
+  "dailyRewardLoginToClaim": "रोज़ के जेम्स के लिए साइन इन करें",
+  "dailyRewardTitle": "दैनिक इनाम",
+  "homeGalaxySkillProgress": "स्किल प्रोग्रेस",
+  "homeGalaxyAchievements": "अचीवमेंट",
+  "homeGalaxyBattles": "दोस्तों की बैटल",
+  "homeGalaxyStreakDays": "{count} दिन!",
+  "@homeGalaxyStreakDays": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "errorGeneric": "कुछ गलत हो गया",
+  "retry": "फिर कोशिश करें",
+  "cancel": "रद्द करें",
+  "ok": "ठीक है",
+  "next": "आगे",
+  "skip": "छोड़ें",
+  "getStarted": "शुरू करें",
+  "onboardingTitle1": "तेज़ सीखें",
+  "onboardingBody1": "रोज़ की छोटी क्विज़—आप जिस भी परीक्षा की तैयारी करें।",
+  "onboardingTitle2": "स्ट्रीक ट्रैक करें",
+  "onboardingBody2": "स्ट्रीक और इनामों से रोज़ की आदत बनाएं।",
+  "onboardingTitle3": "फेयर कॉम्पिटिशन",
+  "onboardingBody3": "लीडरबोर्ड पर चढ़ें और दोस्तों को चुनौती दें।",
+  "loginTitle": "वापसी पर स्वागत",
+  "loginSubtitle": "जारी रखने के लिए साइन इन करें",
+  "registerTitle": "खाता बनाएं",
+  "registerSubtitle": "हज़ारों खिलाड़ियों में शामिल हों",
+  "emailLabel": "ईमेल",
+  "passwordLabel": "पासवर्ड",
+  "nameLabel": "नाम",
+  "loginButton": "साइन इन",
+  "registerButton": "साइन अप",
+  "noAccount": "खाता नहीं है?",
+  "haveAccount": "पहले से खाता है?",
+  "onboardingContinue": "आगे बढ़ें →",
+  "onboardingLetsGo": "चलें! 🚀",
+  "onboardingHtml1Line1": "स्मार्ट तरीके से सीखें,",
+  "onboardingHtml1Accent": "मेहनत कम",
+  "onboardingHtml1Body": "व्यक्तिगत क्विज़ जो आपकी कमज़ोर जगहों पर ध्यान देती हैं। AI लर्निंग पाथ के साथ हर दिन बेहतर बनें।",
+  "onboardingHtml2Line1": "दोस्तों से",
+  "onboardingHtml2Accent": "लाइव बैटल",
+  "onboardingHtml2Body": "दोस्तों या रैंडम खिलाड़ियों को लाइव 1v1 क्विज़ में चुनौती दें। XP जीतें, लीडरबोर्ड पर चढ़ें।",
+  "onboardingHtml3Line1": "इनाम कमाएँ,",
+  "onboardingHtml3Accent": "टॉप तक पहुँचें",
+  "onboardingHtml3Body": "डेली क्वेस्ट, स्ट्रीक बोनस, बैज। हर क्विज़ आपको जीत के करीब लाती है। तैयार हैं?",
+  "studyGoalTitle": "आप किस परीक्षा की तैयारी कर रहे हैं?",
+  "studyGoalSubtitle": "वह परीक्षा चुनें जिसकी आप तैयारी कर रहे हैं—होम पर विषय, लाइव बैटल और लीडरबोर्ड आपके लक्ष्य के अनुसार रहेंगे। नए लक्ष्य जोड़ते रहेंगे; प्रोफ़ाइल से कभी बदल सकते हैं।",
+  "studyGoalContinue": "आगे बढ़ें",
+  "registerHtmlTargetExam": "लक्ष्य परीक्षा",
+  "loginHtmlWelcomePrefix": "स्वागत है ",
+  "loginHtmlBrand": "NebulaQuiz",
+  "loginHtmlSubtitle": "अपनी यात्रा जारी रखने के लिए साइन इन करें",
+  "loginHtmlEmailHint": "ईमेल पता",
+  "loginHtmlPasswordHint": "पासवर्ड",
+  "loginHtmlForgot": "पासवर्ड भूल गए?",
+  "loginHtmlSignIn": "🚀 साइन इन",
+  "loginHtmlOrDivider": "या इससे जारी रखें",
+  "loginHtmlGoogle": "🌐 Google से जारी रखें",
+  "loginHtmlApple": "🍎 Apple से जारी रखें",
+  "loginHtmlSignupPrompt": "खाता नहीं है? ",
+  "loginHtmlSignupLink": "मुफ़्त साइन अप",
+  "registerHtmlTopTitle": "खाता बनाएं",
+  "registerHtmlJoinPrefix": "शामिल हों ",
+  "registerHtmlBrand": "NebulaQuiz",
+  "registerHtmlSub": "हमेशा मुफ़्त। कार्ड की ज़रूरत नहीं।",
+  "registerHtmlFirstName": "पहला नाम",
+  "registerHtmlLastName": "अंतिम नाम",
+  "registerHtmlMobile": "मोबाइल नंबर",
+  "registerHtmlCreatePassword": "पासवर्ड बनाएं",
+  "registerHtmlConfirmPassword": "पासवर्ड की पुष्टि",
+  "registerHtmlCreateAccount": "🚀 खाता बनाएं",
+  "registerHtmlOrDivider": "या इससे साइन अप",
+  "registerHtmlGoogle": "🌐 Google",
+  "registerHtmlApple": "🍎 Apple",
+  "registerHtmlAlreadyPrefix": "पहले से खाता है? ",
+  "registerHtmlSignInLink": "साइन इन",
+  "termsAgreePrefix": "मैं सहमत हूँ ",
+  "termsTos": "सेवा की शर्तें",
+  "termsMiddle": " और ",
+  "termsPrivacy": "गोपनीयता नीति",
+  "forgotHtmlTitle": "पासवर्ड भूल गए",
+  "forgotHtmlStep1Title": "अपना ईमेल डालें",
+  "forgotHtmlStep1Sub": "पासवर्ड रीसेट के लिए हम एक कोड भेजेंगे",
+  "forgotHtmlSendOtp": "📨 OTP भेजें",
+  "forgotHtmlStep2Title": "OTP डालें",
+  "forgotHtmlStep2Sub": "हमने आपके ईमेल पर 4 अंकों का कोड भेजा है",
+  "forgotHtmlResendPrefix": "नहीं मिला? ",
+  "forgotHtmlResendLink": "OTP दोबारा भेजें",
+  "forgotHtmlVerifyOtp": "✅ OTP सत्यापित करें",
+  "forgotHtmlStep3Title": "नया पासवर्ड",
+  "forgotHtmlStep3Sub": "मज़बूत नया पासवर्ड बनाएं",
+  "forgotHtmlResetPassword": "🔄 पासवर्ड रीसेट",
+  "forgotHtmlSuccessTitle": "पासवर्ड रीसेट!",
+  "forgotHtmlSuccessSub": "आपका पासवर्ड सफलतापूर्वक अपडेट हो गया",
+  "forgotHtmlBackToLogin": "🚀 लॉगिन पर वापस",
+  "homeTitle": "होम",
+  "greetingMorning": "सुप्रभात",
+  "greetingAfternoon": "नमस्कार",
+  "greetingEvening": "शुभ संध्या",
+  "homeWelcomeNamed": "{greeting}, {name}!",
+  "@homeWelcomeNamed": {
+    "placeholders": {
+      "greeting": {"type": "String"},
+      "name": {"type": "String"}
+    }
+  },
+  "homeWelcomeGuest": "{greeting}!",
+  "@homeWelcomeGuest": {
+    "placeholders": {
+      "greeting": {"type": "String"}
+    }
+  },
+  "homeSubtitle": "आपके अध्ययन लक्ष्य से विषय, बैटल और रैंक तय होते हैं। श्रेणी चुनें और XP बढ़ाते रहें।",
+  "homeSectionToday": "आज",
+  "homeSectionTogether": "साथ में खेलें",
+  "homeSectionImprove": "बेहतर बनें",
+  "homeHeroCategoriesCount": "{count} श्रेणियाँ",
+  "@homeHeroCategoriesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homePracticeFocusSeeAll": "प्रोफ़ाइल में सब देखें",
+  "categoriesTitle": "श्रेणियाँ",
+  "dailyChallenge": "डेली चैलेंज",
+  "dailyChallengeSubtitle": "कल के स्कोर को पीछे छोड़ें",
+  "dailyChallengeTimeLeftLabel": "समय बाकी",
+  "dailyChallengeComeBackTomorrow": "कल फिर आएं",
+  "leaderboardHomeGuestHint": "लीडरबोर्ड पर देखने के लिए साइन इन करें।",
+  "leaderboardHomeEmpty": "लीडरबोर्ड पर आने के लिए क्विज़ खेलें।",
+  "streakLabel": "दिन की स्ट्रीक",
+  "playTipTitle": "छोटी सलाह",
+  "playTip1": "अलग-अलग कैटेगरी मिलाएँ — एक ही टॉपिक से ज़्यादा फायदा विविधता से मिलता है।",
+  "playTip2": "गलत जवाब भी सीख हैं। जब समझ आए तो एक्सप्लेनेशन ज़रूर पढ़ें।",
+  "playTip3": "रोज़ थोड़ा समय बेहतर है कभी-कभी घंटों पढ़ने से। स्ट्रीक रोज़ आने की इनाम है।",
+  "playTip4": "टैप से पहले साफ़ गलत विकल्प हटाएँ — फोकस से स्पीड आती है।",
+  "playTip5": "पहले डेली चैलेंज आज़माएँ; सबको एक ही सेट मिलता है — फेयर मुकाबला।",
+  "startQuiz": "क्विज़ शुरू करें",
+  "questionCountLabel": "{count} सवाल",
+  "@questionCountLabel": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "leaderboardTab": "लीडरबोर्ड",
+  "profileTab": "प्रोफ़ाइल",
+  "quizTitle": "क्विज़",
+  "dailyQuizTitle": "डेली चैलेंज",
+  "explanationSheetTitle": "यह जवाब क्यों?",
+  "explanationSheetBadge": "AI समझ",
+  "gotIt": "समझ गया",
+  "dailyCompleteTitle": "आज आप खेल चुके हैं",
+  "dailyCompleteBody": "कल नया डेली चैलेंज के लिए वापस आएं।",
+  "dailySignInTitle": "डेली चैलेंज",
+  "dailySignInBody": "डेली चैलेंज और स्ट्रीक के लिए साइन इन करें या खाता बनाएं।",
+  "questionProgress": "सवाल {current} / {total}",
+  "@questionProgress": {
+    "placeholders": {
+      "current": {"type": "int"},
+      "total": {"type": "int"}
+    }
+  },
+  "timeLeft": "{seconds} सेकंड बाकी",
+  "@timeLeft": {
+    "placeholders": {
+      "seconds": {"type": "int"}
+    }
+  },
+  "nextQuestion": "अगला",
+  "finishQuiz": "समाप्त",
+  "resultTitle": "नतीजे",
+  "yourScore": "आपका स्कोर",
+  "correctAnswers": "सही: {count}",
+  "@correctAnswers": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "backToHome": "होम पर वापस",
+  "playAgain": "फिर खेलें",
+  "rewardedAdButton": "ऐड देखें — जेम्स पाएँ",
+  "rewardedAdThanks": "NebulaQuiz AI को सपोर्ट करने के लिए धन्यवाद!",
+  "rewardedAdGemsGranted": "+{gems} जेम्स आपके बैलेंस में जोड़े गए",
+  "@rewardedAdGemsGranted": {
+    "placeholders": {
+      "gems": {"type": "int"}
+    }
+  },
+  "rewardedAdLimitReached": "आज की ऐड रिवॉर्ड सीमा पूरी। कल फिर कोशिश करें।",
+  "shopWatchAdForGems": "बोनस जेम्स के लिए छोटी ऐड देखें",
+  "shopGemPacksComingSoon": "प्ले स्टोर जेम पैक — अगले अपडेट में।",
+  "resultBadgePerfect": "शानदार — पूरे अंक!",
+  "resultBadgeGreat": "बहुत अच्छा!",
+  "resultBadgeGood": "अच्छी कोशिश!",
+  "resultBadgeKeepGoing": "जारी रखें — अभ्यास से सब होगा",
+  "resultReviewTitle": "जवाब देखें",
+  "resultReviewSkipped": "छोड़ा / समय समाप्त",
+  "resultReviewYourPick": "आपकी पसंद",
+  "resultReviewCorrectAnswer": "सही जवाब",
+  "resultReviewShowWhy": "क्यों?",
+  "leaderboardTitle": "लीडरबोर्ड",
+  "leaderboardRankingsGradientWord": "रैंकिंग",
+  "leaderboardSeasonChip": "🌙 सीज़न 4",
+  "leaderboardTabGlobal": "ग्लोबल",
+  "leaderboardTabFriends": "दोस्त",
+  "leaderboardTabSchool": "स्कूल",
+  "leaderboardTabWeekly": "साप्ताहिक",
+  "leaderboardTabMonthly": "मासिक",
+  "leaderboardTop3Title": "🏅 टॉप 3 चैंपियन",
+  "leaderboardRankPosGlobal": "📍 वैश्विक रैंक #{rank}",
+  "@leaderboardRankPosGlobal": {
+    "placeholders": {
+      "rank": {"type": "int"}
+    }
+  },
+  "leaderboardRankChangePlaceholder": "▲ आज +2",
+  "leaderboardStatTotalXp": "कुल XP",
+  "leaderboardStatLevel": "लेवल",
+  "leaderboardStatStreak": "स्ट्रीक",
+  "leaderboardStatBadges": "बैज",
+  "leaderboardNextRankLine": "🎯 अगला: रैंक #{rank} ({name})",
+  "@leaderboardNextRankLine": {
+    "placeholders": {
+      "rank": {"type": "int"},
+      "name": {"type": "String"}
+    }
+  },
+  "leaderboardXpToGo": "{xp} XP बाकी",
+  "@leaderboardXpToGo": {
+    "placeholders": {
+      "xp": {"type": "String"}
+    }
+  },
+  "leaderboardTopRankMessage": "आप इस बोर्ड पर सबसे ऊपर हैं — बनाए रखें!",
+  "leaderboardYouSuffix": "(आप)",
+  "leaderboardLvShort": "⚡ LV.{level}",
+  "@leaderboardLvShort": {
+    "placeholders": {
+      "level": {"type": "int"}
+    }
+  },
+  "leaderboardStreakDays": "🔥 {days} दिन",
+  "@leaderboardStreakDays": {
+    "placeholders": {
+      "days": {"type": "int"}
+    }
+  },
+  "leaderboardYouTag": "YOU",
+  "leaderboardMetaTodayPlaceholder": "—",
+  "questsNavLabel": "क्वेस्ट",
+  "questsTitle": "क्वेस्ट",
+  "questsHeroSubtitle": "XP और इनाम पाने के लिए क्वेस्ट पूरे करें।",
+  "questsDoneTodayRatio": "{done}/{total}",
+  "@questsDoneTodayRatio": {
+    "placeholders": {
+      "done": {"type": "int"},
+      "total": {"type": "int"}
+    }
+  },
+  "questsDoneTodayLabel": "आज पूरे",
+  "questsStatCompleted": "पूरे हुए",
+  "questsStatXpEarned": "XP कमाया",
+  "questsStatActive": "सक्रिय",
+  "questsStatGems": "जीते गए जेम",
+  "questsTabDaily": "🔥 दैनिक",
+  "questsTabWeekly": "⚡ साप्ताहिक",
+  "questsTabSpecial": "🏆 खास",
+  "questsTabCompleted": "✅ पूरे",
+  "questsClaimReward": "🎁 इनाम लें",
+  "questsClaimToast": "इनाम मिल गया!",
+  "questsBattleComingSoon": "बैटल जल्द आ रहा है।",
+  "questCardBrainTitle": "ब्रेन वॉरियर",
+  "questCardBrainDesc": "लगातार 15 सवाल बिना गलती के सही करें",
+  "questCardSpeedTitle": "स्पीड डेमन",
+  "questCardSpeedDesc": "60 सेकंड में क्विज़ पूरा करें, 80% सटीकता के साथ",
+  "questCardStreakTitle": "स्ट्रीक कीपर",
+  "questCardStreakDesc": "लगातार 7 दिन डेली लॉगिन स्ट्रीक बनाए रखें",
+  "questCardChampionTitle": "गैलेक्सी चैंपियन",
+  "questCardChampionDesc": "लीडरबोर्ड पर टॉप 3 में रहें और आज 3 बैटल जीतें",
+  "questCardLegendary": "🌟 लीजेंडरी",
+  "questCardBattleTitle": "बैटल मास्टर",
+  "questCardBattleDesc": "ऊँची रैंक वाले खिलाड़ियों के खिलाफ लगातार 5 बैटल जीतें",
+  "questCardTimeLeft": "⏱ {hours} घं. बाकी",
+  "@questCardTimeLeft": {
+    "placeholders": {
+      "hours": {"type": "int"}
+    }
+  },
+  "questCardDone": "✅ हो गया!",
+  "questCardProgress": "प्रगति: {current}/{total}",
+  "@questCardProgress": {
+    "placeholders": {
+      "current": {"type": "int"},
+      "total": {"type": "int"}
+    }
+  },
+  "questsTabEmpty": "इस टैब में अभी कोई क्वेस्ट नहीं।",
+  "battleArenaTitle": "बैटल अरीना",
+  "battleArenaSubtitle": "दोस्तों को चुनौती दें या रैंडम प्रतिद्वंद्वी ढूँढें।",
+  "battleOnlinePulse": "अभी {count} खिलाड़ी ऑनलाइन",
+  "@battleOnlinePulse": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "battleSelectModeLabel": "मोड चुनें",
+  "battleChooseSubject": "विषय चुनें",
+  "battleSubjectRandom": "🎲 रैंडम",
+  "battleWagerTitle": "⚡ दाँव (XP)",
+  "battleStakeSafe": "सुरक्षित",
+  "battleStakeNormal": "सामान्य",
+  "battleStakeHigh": "ऊँचा",
+  "battleStakeAllIn": "🔥 ऑल-इन",
+  "battleFriendsTitle": "👥 दोस्त को चुनौती",
+  "battleChallenge": "चुनौती",
+  "battleOffline": "ऑफ़लाइन",
+  "battleFriendOfflineMeta": "👤 ऑफ़लाइन • 1 घं. पहले",
+  "battleInviteFriendCta": "फ्रेंड क्विज़ (इनवाइट / जॉइन)",
+  "battleFindMatch": "⚔️ मैच ढूँढें",
+  "battleFindingTitle": "प्रतिद्वंद्वी ढूँढ रहे हैं…",
+  "battleFindingSub": "{count} ऑनलाइन खिलाड़ियों में खोज",
+  "@battleFindingSub": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "battleCancel": "रद्द करें",
+  "battleMatchDemoToast": "डेमो: लाइव मैचमेकिंग अभी कनेक्ट नहीं है।",
+  "battleCategoriesLoading": "श्रेणियाँ लोड हो रही हैं…",
+  "battleModeQuickTitle": "क्विक बैटल",
+  "battleModeQuickDesc": "5 सवाल, प्रति सवाल 30 सेकंड",
+  "battleModeClassicTitle": "क्लासिक",
+  "battleModeClassicDesc": "10 सवाल, प्रति सवाल 45 सेकंड",
+  "battleModeRankedTitle": "रैंक्ड",
+  "battleModeRankedDesc": "15 सवाल, रैंक्ड मैच",
+  "battleModeSuddenTitle": "सडन डेथ",
+  "battleModeSuddenDesc": "एक गलत = खेल खत्म!",
+  "battleSignInForLive": "लाइव बैटल के लिए साइन इन करें।",
+  "battleRewardsSectionTitle": "इस मैच का XP",
+  "battleXpEarnUpTo": "अधिकतम {max} XP ({per} XP प्रति सही जवाब)।",
+  "@battleXpEarnUpTo": {
+    "placeholders": {
+      "max": {"type": "int"},
+      "per": {"type": "int"}
+    }
+  },
+  "battleModeXpUpTo": "अधिकतम {max} XP",
+  "@battleModeXpUpTo": {
+    "placeholders": {
+      "max": {"type": "int"}
+    }
+  },
+  "battleFriendInviteBlurb": "कोड से दोस्त को बुलाएँ या उनके कोड से जॉइन करें — एक ही क्विज़, दोनों के स्कोर।",
+  "battleLiveEmptyHint": "बैटल अरीना खोलें और लाइव ड्यूल के लिए मैच ढूँढें पर टैप करें।",
+  "battleResultYouWon": "आप जीते!",
+  "battleResultYouLost": "आप हारे",
+  "battleResultDraw": "बराबरी",
+  "battleXpEarnedLine": "XP मिला: {xp}",
+  "@battleXpEarnedLine": {
+    "placeholders": {
+      "xp": {"type": "int"}
+    }
+  },
+  "battleOpponentLeftSuffix": " · प्रतिद्वंदी चला गया",
+  "youLabel": "आप",
+  "rankLabel": "रैंक",
+  "profileTitle": "प्रोफ़ाइल",
+  "profileNudgeTitle": "आपकी प्रोफ़ाइल",
+  "profileNudgeBody": "डिफ़ॉल्ट नाम दिख रहा है। प्रोफ़ाइल खोलें और नाम बदलने के लिए नाम के पास एडिट पर टैप करें।",
+  "profileNudgeCta": "प्रोफ़ाइल खोलें",
+  "profileEditNameTitle": "डिस्प्ले नाम बदलें",
+  "profileSaveName": "सेव करें",
+  "profileNameUpdated": "नाम अपडेट हो गया",
+  "profilePracticeFocusTitle": "अभ्यास फोकस",
+  "profilePracticeFocusSubtitle": "जहाँ सटीकता सबसे कम है — अगली क्विज़ के लिए अच्छे टॉपिक।",
+  "profilePracticeFocusEmpty": "व्यक्तिगत फोकस देखने के लिए कुछ और क्विज़ खेलें।",
+  "profilePracticeFocusTapHint": "किसी पंक्ति पर टैप करके उस श्रेणी में क्विज़ शुरू करें।",
+  "friendQuizTitle": "दोस्तों के साथ क्विज़",
+  "friendQuizHomeSubtitle": "एक जैसे सवाल — स्कोर बाद में मिलाएँ",
+  "friendQuizSheetCreate": "बनाएँ",
+  "friendQuizSheetJoin": "कोड से जुड़ें",
+  "friendQuizSelectCategory": "श्रेणी",
+  "friendQuizInviteCode": "इनवाइट कोड",
+  "friendQuizCodeHint": "8 अक्षरों का कोड डालें",
+  "friendQuizStartPlay": "क्विज़ शुरू करें",
+  "friendQuizJoinPlay": "जुड़ें और खेलें",
+  "friendQuizCreating": "बन रहा है…",
+  "friendQuizJoining": "जुड़ रहा है…",
+  "friendQuizAlreadySubmitted": "आप पहले ही जमा कर चुके हैं।",
+  "friendQuizResultTitle": "फ्रेंड चैलेंज",
+  "friendQuizWaitingOpponent": "दोस्त के खत्म करने का इंतज़ार…",
+  "friendQuizTie": "बराबरी!",
+  "friendQuizYouWon": "आपका स्कोर ज़्यादा!",
+  "friendQuizTheyWon": "इस बार दोस्त का स्कोर ज़्यादा।",
+  "friendQuizTheirScore": "उनका स्कोर: {score}",
+  "@friendQuizTheirScore": {
+    "placeholders": {
+      "score": {
+        "type": "String"
+      }
+    }
+  },
+  "mistakesPracticeTitle": "गलतियाँ सुधारें",
+  "mistakesPracticeSubtitle": "जो {count} सवाल छूटे, उन्हें दोबारा देखें",
+  "@mistakesPracticeSubtitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "profilePracticeFocusUnknownCategory": "श्रेणी",
+  "profilePracticeFocusAccuracy": "{accuracy}% सही",
+  "@profilePracticeFocusAccuracy": {
+    "placeholders": {
+      "accuracy": {
+        "type": "String"
+      }
+    }
+  },
+  "validationProfileNameLength": "कम से कम 2 अक्षर लिखें",
+  "dailyReminderSettingTitle": "दैनिक क्विज़ रिमाइंडर",
+  "dailyReminderSettingSubtitle": "लगभग 9 बजे (स्थानीय समय) — स्ट्रीक बनाए रखें",
+  "dailyReminderNotificationTitle": "NebulaQuiz AI — दैनिक क्विज़",
+  "dailyReminderNotificationBody": "ऐप खोलें और अपनी स्ट्रीक जारी रखें!",
+  "fcmOpenAction": "खोलें",
+  "notificationsTitle": "सूचनाएँ",
+  "notificationsEmpty": "अभी कोई सूचना नहीं। जब हम अपडेट भेजेंगे, वह यहाँ दिखेगी।",
+  "notificationsOpenLink": "खोलें",
+  "notificationsTooltip": "सूचनाएँ",
+  "profileStatScore": "स्कोर",
+  "profileStatStreak": "स्ट्रीक",
+  "profileStatGames": "खेले गए",
+  "profileSectionSubjectMastery": "विषय में महारत",
+  "profileMasteryCardHead": "आपके स्किल",
+  "profileMasteryFullReport": "पूरी रिपोर्ट →",
+  "profileSectionActivity": "हाल की गतिविधि",
+  "profileActivityCardHead": "आज की गतिविधि",
+  "profileActivityRow1Title": "सैम के खिलाफ बैटल जीता",
+  "profileActivityRow1Sub": "साइंस क्विज़ • 2 घंटे पहले",
+  "profileActivityRow1Xp": "+120 XP",
+  "profileActivityRow2Title": "स्पीड चैलेंज",
+  "profileActivityRow2Sub": "गणित • स्कोर 9/10 • 4 घंटे पहले",
+  "profileActivityRow2Xp": "+200 XP",
+  "profileActivityRow3Title": "क्वेस्ट पूरा",
+  "profileActivityRow3Sub": "स्ट्रीक कीपर • 5 घंटे पहले",
+  "profileActivityRow3Xp": "+200 XP",
+  "profileActivityRow4Title": "जीव विज्ञान क्विज़",
+  "profileActivityRow4Sub": "स्कोर 8/10 • 7 घंटे पहले",
+  "profileActivityRow4Xp": "+80 XP",
+  "profileActivityEmpty": "अभी कोई क्विज़ नहीं — खेलें तो यहाँ इतिहास दिखेगा।",
+  "profileActivityQuizFallback": "क्विज़",
+  "profileActivityDailyBadge": "डेली",
+  "profileActivityQuizSubtitle": "{correct}/{total} सही · {when}",
+  "@profileActivityQuizSubtitle": {
+    "placeholders": {
+      "correct": {"type": "int"},
+      "total": {"type": "int"},
+      "when": {"type": "String"}
+    }
+  },
+  "profileSectionSettingsGalaxy": "सेटिंग्स",
+  "profileSettingsPreferences": "प्राथमिकताएँ",
+  "profileSettingsSound": "ध्वनि प्रभाव",
+  "profileSettingsPrivacy": "गोपनीयता",
+  "profileSettingsShare": "प्रोफ़ाइल शेयर करें",
+  "profileSettingsComingSoon": "जल्द आ रहा है",
+  "profileJoinedApp": "NebulaQuiz AI",
+  "profileJoinedSample": "जन 2024",
+  "profileJoinedUnknown": "हाल ही में",
+  "profileRankUnranked": "अनरैंक्ड",
+  "profileChangePhoto": "फ़ोटो बदलें",
+  "profileSaved": "प्रोफ़ाइल सेव हो गई",
+  "profileSaveFailed": "सेव नहीं हो सका",
+  "avatarUploadFailed": "फ़ोटो अपलोड नहीं हो सका",
+  "profileHandleJoined": "{handle} • शामिल {joined}",
+  "@profileHandleJoined": {
+    "placeholders": {
+      "handle": {"type": "String"},
+      "joined": {"type": "String"}
+    }
+  },
+  "profileTagLevel": "⚡ लेवल {n}",
+  "@profileTagLevel": {
+    "placeholders": {
+      "n": {"type": "int"}
+    }
+  },
+  "profileTagStreak": "🔥 {n} दिन की स्ट्रीक",
+  "@profileTagStreak": {
+    "placeholders": {
+      "n": {"type": "int"}
+    }
+  },
+  "profileTagExpert": "🧬 जैव विशेषज्ञ",
+  "profileStatQuizzes": "क्विज़",
+  "profileStatBadges": "बैज",
+  "profileStatGlobalRank": "वैश्विक रैंक",
+  "profileRankPlaceholder": "—",
+  "statsTitle": "आपके आँकड़े",
+  "achievementsTitle": "उपलब्धियाँ",
+  "logout": "लॉग आउट",
+  "difficultyEasy": "आसान",
+  "difficultyMedium": "मध्यम",
+  "difficultyHard": "कठिन",
+  "noCategories": "अभी कोई श्रेणी नहीं",
+  "emptyLeaderboard": "अभी कोई प्रविष्टि नहीं",
+  "networkError": "इंटरनेट कनेक्शन नहीं",
+  "authRequired": "कृपया साइन इन करें",
+  "accountRequiredTitle": "पूरी ऐप के लिए रजिस्टर करें",
+  "accountRequiredBody": "लीडरबोर्ड और प्रोफ़ाइल के लिए, और बिना सीमा क्विज़ खेलने के लिए कृपया खाता बनाएं या साइन इन करें।",
+  "validationEmail": "वैध ईमेल दर्ज करें",
+  "validationPassword": "पासवर्ड कम से कम 6 अक्षर",
+  "validationPasswordMismatch": "पासवर्ड मेल नहीं खाते",
+  "validationName": "अपना नाम दर्ज करें",
+  "validationTermsRequired": "जारी रखने के लिए शर्तें स्वीकार करें",
+  "navBattleLabel": "बैटल",
+  "galaxyMoreComingBody": "यह हिस्सा HTML प्रोटotype जैसा है। APIs और भुगतान बाद में जोड़ें।",
+  "galaxyUiStaticHint": "स्टैटिक UI — लाइव डेटा और भुगतान के लिए API जोड़ें।",
+  "shopWeekendSale": "वीकेंड सेल · 50% तक छूट",
+  "shopLivesHeader": "लाइव्स",
+  "shopRefill5Lives": "5 लाइव्स रिफिल",
+  "shopRefillPrice": "20 जेम्स",
+  "shopPowerupsHeader": "पावर-अप",
+  "shopPower5050": "50/50 लाइफलाइन",
+  "shopPower5050Price": "15 जेम्स",
+  "shopPowerFreeze": "टाइम फ्रीज़",
+  "shopPowerFreezePrice": "10 जेम्स",
+  "shopPowerXp": "2× XP बूस्टर (1 क्विज़)",
+  "shopPowerXpPrice": "30 जेम्स",
+  "shopPowerShield": "स्ट्रीक शील्ड",
+  "shopPowerShieldPrice": "25 जेम्स",
+  "shopPurchaseSuccess": "खरीदारी सफल!",
+  "shopInsufficientGems": "जेम्स कम हैं। विज्ञापन देखें या और क्विज़ खेलकर जेम्स कमाएँ।",
+  "shopOwnedCount": "मौजूद: {count}",
+  "@shopOwnedCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "shopGemsBalance": "आपके जेम्स: {gems}",
+  "@shopGemsBalance": {
+    "placeholders": {
+      "gems": { "type": "int" }
+    }
+  },
+  "shopSignInRequired": "शॉप के लिए साइन इन करें",
+  "quizXpBoosterActive": "इस क्विज़ के लिए 2× XP बूस्टर सक्रिय",
+  "shopPopularBadge": "लोकप्रिय",
+  "shopGem80": "80 जेम्स",
+  "shopGem500": "500 जेम्स",
+  "shopGem1200": "1200 जेम्स",
+  "shopPrice49": "₹49",
+  "shopPrice249": "₹249",
+  "shopPrice499": "₹499",
+  "shopBuyWebNote": "चेकआउट ब्राउज़र में खुलेगा (Razorpay)।",
+  "shopTestModeNote": "टेस्ट मोड: पैक टैप करने पर तुरंत जेम मिलेंगे (कोई चार्ज नहीं)।",
+  "subSubscribeCta": "सब्सक्राइब करें",
+  "shopGemPacks": "जेम पैक",
+  "searchHint": "खिलाड़ी, विषय, क्विज़ खोजें…",
+  "searchFilterAll": "सभी",
+  "searchFilterPlayers": "खिलाड़ी",
+  "searchFilterTopics": "विषय",
+  "searchSectionPlayers": "खिलाड़ी",
+  "searchSectionTopics": "लोकप्रिय विषय",
+  "searchSectionTrending": "ट्रेंडिंग क्विज़",
+  "searchDemoMetaSam": "Lv.9 · 🔥 7 दिन की स्ट्रीक",
+  "searchDemoMetaRiya": "Lv.12 · 🔥 12 दिन की स्ट्रीक",
+  "searchTrendQuiz1Title": "जीव विज्ञान स्प्रिंट",
+  "searchTrendQuiz1Sub": "1.2k आज · ★ 4.8",
+  "searchLoading": "खोज रहे हैं…",
+  "searchEmptyBrowse": "नीचे विषय देखें या नाम से खिलाड़ी खोजें।",
+  "searchEmptyQuery": "कोई परिणाम नहीं — दूसरा नाम या विषय आज़माएँ।",
+  "searchNoPlayers": "कोई खिलाड़ी नहीं मिला",
+  "searchNoTopics": "कोई विषय नहीं मिला",
+  "searchPlayerSubtitleRanked": "#{rank} · {score} XP · 🔥 {streak} दिन स्ट्रीक",
+  "@searchPlayerSubtitleRanked": {
+    "placeholders": {
+      "rank": { "type": "int" },
+      "score": { "type": "int" },
+      "streak": { "type": "int" }
+    }
+  },
+  "searchPlayerSubtitleUnranked": "{score} XP · 🔥 {streak} दिन स्ट्रीक",
+  "@searchPlayerSubtitleUnranked": {
+    "placeholders": {
+      "score": { "type": "int" },
+      "streak": { "type": "int" }
+    }
+  },
+  "searchTrendPlaysToday": "आज {count} बार खेला गया",
+  "@searchTrendPlaysToday": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "searchTrendPopular": "लोकप्रिय विषय",
+  "friendProfileNotFound": "यह खिलाड़ी लोड नहीं हो सका",
+  "friendRecentQuizLine": "{category} · {correct}/{total} सही · {score} XP",
+  "@friendRecentQuizLine": {
+    "placeholders": {
+      "category": { "type": "String" },
+      "correct": { "type": "int" },
+      "total": { "type": "int" },
+      "score": { "type": "int" }
+    }
+  },
+  "friendStatRank": "रैंक",
+  "friendNoRecentQuiz": "अभी तक कोई क्विज़ पूरी नहीं",
+  "friendAddFriendComingSoon": "फ्रेंड्स लिस्ट अगले अपडेट में",
+  "friendActionChallenge": "बैटल",
+  "friendActionAddFriend": "दोस्त जोड़ें",
+  "friendRecentTitle": "आपके खिलाफ हाल ही में",
+  "friendDemoRecentLine": "साइंस ड्यूल जीता · +120 XP · 2 घंटे पहले",
+  "liveBattleYou": "आप",
+  "liveBattleOpponent": "प्रतिद्वंदी",
+  "liveBattleRoundLine": "राउंड {n}/{total} · {subject}",
+  "@liveBattleRoundLine": {
+    "placeholders": {
+      "n": {"type": "int"},
+      "total": {"type": "int"},
+      "subject": {"type": "String"}
+    }
+  },
+  "liveBattleDemoQuestion": "प्रोटीन संश्लेषण कौन-सा कोशिकांक अंग करता है?",
+  "liveBattleDemoSubject": "जीव विज्ञान",
+  "statsPeriodWeek": "सप्ताह",
+  "statsPeriodMonth": "महीना",
+  "statsPeriodAll": "अब तक",
+  "statsQuizzesPlayed": "क्विज़ खेले",
+  "statsAccuracy": "सटीकता",
+  "statsAvgTime": "औसत समय / प्रश्न",
+  "statsBattleTitle": "बैटल रिकॉर्ड",
+  "statsWins": "जीत",
+  "statsLosses": "हार",
+  "statsWinRate": "जीत %",
+  "statsActivity7d": "दैनिक गतिविधि (7 दिन)",
+  "statsActivityDemoNote": "नमूना चार्ट — असली डेटा API से आएगा।",
+  "achievementsTotalBadges": "कुल बैज",
+  "achievementsGold": "स्वर्ण",
+  "achievementsSilver": "रजत",
+  "achievementsBronze": "कांस्य",
+  "achievementsLocked": "लॉक",
+  "achievementsUnlocked": "अनलॉक",
+  "achievementsInProgress": "प्रगति में",
+  "legalTabTerms": "शर्तें",
+  "legalTabPrivacy": "गोपनीयता",
+  "legalLastUpdated": "अंतिम अपडेट: अप्रैल 2026",
+  "legalVersionLine": "संस्करण 1.0",
+  "legalTermsStub": "NebulaQuiz AI में आपका स्वागत है। ऐप उपयोग करने पर आप इन शर्तों से सहमत हैं।\n\n1. पात्रता: स्थानीय कानूनों का पालन।\n2. खाता: क्रेडेंशियल की जिम्मेदारी आपकी।\n3. सामग्री: क्विज़ शिक्षण के लिए; हम सुविधाएँ बदल सकते हैं।\n4. वर्चुअल वस्तुएँ: जेम्स/XP का नकद मूल्य नहीं।\n5. समाप्ति: दुरुपयोग पर निलंबन।\n\nप्रोडक्शन से पहले वकील से मंज़ूर टेक्स्ट लगाएँ।",
+  "legalPrivacyStub": "हम आपकी गोपनीयता का सम्मान करते हैं।\n\n1. डेटा: खाता जानकारी, उपयोग विश्लेषण, सूचनाओं हेतु टोकन।\n2. उपयोग: सेवा, गुणवत्ता, कानून।\n3. साझाकरण: अनुबंधित प्रदाता।\n4. अधिकार: पहुँच, सुधार, हटाव (DPDP आदि)।\n\nअंतिम नीति और URL स्टोर पर होस्ट करें।",
+  "faqPasswordQ": "पासवर्ड रीसेट कैसे करें?",
+  "faqPasswordA": "लॉग इन → भूल गए → ईमेल → OTP → नया पासवर्ड।",
+  "faqLivesQ": "लाइव्स कैसे काम करते हैं?",
+  "faqLivesA": "हार्ट्स तब खर्च होते हैं जब आप किसी कैटगरी क्विज़ पूरा करते हैं (जब तक आप अधिकतम तक नहीं पहुँचते, हर पूरा होने पर एक हार्ट)। समय के साथ ये अपने आप भरते हैं — टाइमर प्रोफ़ाइल पर देखें। डेली चैलेंज और गलतियों की समीक्षा में हार्ट्स नहीं लगते।",
+  "faqPremiumQ": "प्रीमियम और प्रो में क्या अंतर?",
+  "faqPremiumA": "प्रीमियम: सभी विषय व ऊँची सीमा। प्रो: पावर यूज़र फीचर — योजना अंतिम करने पर कॉपी अपडेट करें।",
+  "faqBattleQ": "लाइव बैटल कैसे?",
+  "faqBattleA": "दोनों को एक ही प्रश्न; सर्वर उत्तर और टाइमर जाँचता है।",
+  "faqDataQ": "खाता कैसे हटाएँ?",
+  "faqDataA": "सेटिंग्स में हटाएँ (जब जुड़े) या सपोर्ट ईमेल — DPDP चेकलिस्ट के अनुसार।",
+  "helpChipAll": "सभी",
+  "helpChipAccount": "खाता",
+  "helpChipQuiz": "क्विज़",
+  "helpChipBattle": "बैटल",
+  "helpChipPayment": "भुगतान",
+  "editProfileFullName": "पूरा नाम",
+  "editProfileUsername": "यूज़रनेम",
+  "editProfileBio": "बायो",
+  "editProfileExam": "लक्ष्य परीक्षा",
+  "editProfileState": "राज्य / केंद्रशासित",
+  "editProfileSave": "सहेजें",
+  "editProfileSavedDemo": "स्थानीय सहेजा — अगला API सिंक।",
+  "examNeet": "NEET",
+  "examJee": "JEE",
+  "examSsc": "SSC",
+  "examUpsc": "UPSC",
+  "examPlacement": "प्लेसमेंट",
+  "examGeneral": "सामान्य",
+  "stateSelectHint": "राज्य चुनें",
+  "subscriptionHeadline": "असीमित क्विज़ और बैटल के लिए प्रीमियम",
+  "subscriptionWebNote": "भुगतान वेबसाइट पर Razorpay से; वेबहुक के बाद ऐप अनलॉक।",
+  "subPlanPremium": "प्रीमियम",
+  "subPlanPro": "प्रो",
+  "subPremiumPrice": "₹99 / महीना",
+  "subProPrice": "₹199 / महीना",
+  "subBulletPrem1": "असीमित प्रश्न",
+  "subBulletPrem2": "सभी विषय",
+  "subBulletPrem3": "प्राथमिकता लीडरबोर्ड",
+  "subBulletPro1": "प्रीमियम की सब कुछ",
+  "subBulletPro2": "2× XP बूस्टर (जब चालू)",
+  "shareInviteCopyBody": "मैं NebulaQuiz AI पर हूँ — डेली क्विज़ और लाइव बैटल। ऐप इंस्टॉल करो और चलो खेलते हैं!",
+  "shareProfileCopied": "निमंत्रण संदेश कॉपी हो गया",
+  "rateSelectStars": "स्टार चुनें",
+  "shopTitle": "जेम शॉप",
+  "searchTitle": "खोजें",
+  "friendProfileTitle": "खिलाड़ी",
+  "liveBattleTitle": "लाइव बैटल",
+  "languageTitle": "भाषा",
+  "termsScreenTitle": "नियम और गोपनीयता",
+  "helpScreenTitle": "मदद व प्रश्न",
+  "editProfileTitle": "प्रोफ़ाइल संपादित करें",
+  "subscriptionTitle": "प्रीमियम",
+  "profileSettingsLanguage": "भाषा",
+  "profileSettingsHelp": "मदद व प्रश्न",
+  "profileSettingsStats": "आपके आँकड़े",
+  "profileSettingsShop": "जेम शॉप",
+  "profileSettingsAchievements": "उपलब्धियाँ",
+  "profileSettingsSubscription": "प्रीमियम और प्लान",
+  "profileSettingsRateApp": "ऐप रेट करें",
+  "rateAppTitle": "NebulaQuiz AI पसंद आ रहा है?",
+  "rateAppSubtitle": "स्टार चुनें, फिर स्टोर पर फीडबैक दें।",
+  "rateAppButton": "Play Store पर रेट करें",
+  "rateAppLater": "बाद में",
+  "rateAppThanksFeedback": "फीडबैक के लिए धन्यवाद!",
+  "rateAppStoreUnavailable": "स्टोर नहीं खुल सका। प्रोफ़ाइल → ऐप रेट करें से दोबारा कोशिश करें।",
+  "subjectPickTitle": "विषय चुनें",
+  "subjectPickStart": "क्विज़ शुरू करें",
+  "battleOpenLiveDemo": "लाइव बैटल (डेमो) खोलें",
+  "profileLanguageSystem": "डिवाइस की भाषा",
+  "maintenanceTitle": "रखरखाव जारी",
+  "maintenanceBody": "NebulaQuiz AI अस्थायी रूप से उपलब्ध नहीं है। कुछ मिनट बाद फिर कोशिश करें।",
+  "maintenanceRetry": "फिर जाँचें",
+  "forceUpdateTitle": "अपडेट ज़रूरी",
+  "forceUpdateBody": "आगे बढ़ने के लिए NebulaQuiz AI का नया वर्ज़न चाहिए।",
+  "forceUpdateOpenLink": "अपडेट लिंक कॉपी करें",
+  "forceUpdateLinkCopied": "लिंक कॉपी हो गया — Play Store या ब्राउज़र में खोलें।"
+}
