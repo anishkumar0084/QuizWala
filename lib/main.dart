@@ -17,28 +17,46 @@ Future<void> main() async {
   
   // Configure RevenueCat Purchases SDK
   if (Platform.isAndroid || Platform.isIOS) {
-    await Purchases.configure(
-      PurchasesConfiguration(
-        Platform.isAndroid
-            ? ApiConstants.revenueCatApiKeyAndroid
-            : ApiConstants.revenueCatApiKeyIOS,
-      ),
-    );
+    try {
+      await Purchases.configure(
+        PurchasesConfiguration(
+          Platform.isAndroid
+              ? ApiConstants.revenueCatApiKeyAndroid
+              : ApiConstants.revenueCatApiKeyIOS,
+        ),
+      );
+    } catch (e) {
+      debugPrint('RevenueCat initialization failed: $e');
+    }
   }
 
   await bootstrapFirebase();
   final ProviderContainer container = await bootstrapRiverpodContainer();
   final AdRuntimeConfig adRuntime = container.read(adRuntimeConfigProvider);
+  
+  // Load local configurations immediately for instant startup
   adRuntime.loadFromPrefs();
-  await adRuntime.refreshFromApi(container.read(apiClientProvider));
-  await syncDefaultFcmTopic(
-    topic: adRuntime.defaultFcmTopic,
-    prefs: container.read(sharedPreferencesProvider),
-  );
+
+  // Run network configurations in background
+  adRuntime.refreshFromApi(container.read(apiClientProvider)).then((_) {
+    syncDefaultFcmTopic(
+      topic: adRuntime.defaultFcmTopic,
+      prefs: container.read(sharedPreferencesProvider),
+    );
+  }).catchError((e) {
+    debugPrint('Config refresh failed: $e');
+  });
+
   if (adRuntime.adsEnabled) {
-    await MobileAds.instance.initialize();
+    MobileAds.instance.initialize().catchError((e) {
+      debugPrint('MobileAds initialization failed: $e');
+    });
   }
-  await container.read(dailyReminderServiceProvider).ensureScheduled();
+  
+  container.read(dailyReminderServiceProvider).ensureScheduled().catchError((e) {
+    debugPrint('DailyReminder scheduling failed: $e');
+  });
+
   await SystemChrome.setPreferredOrientations(<DeviceOrientation>[DeviceOrientation.portraitUp]);
   SystemChrome.setSystemUIOverlayStyle(
     const SystemUiOverlayStyle(
