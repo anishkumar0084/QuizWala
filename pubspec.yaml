@@ -90,6 +90,8 @@ flutter_launcher_icons:
   android: "launcher_icon"
   ios: true
   image_path: "assets/images/app_icon_source.png"
+  adaptive_icon_background: "#000000"
+  adaptive_icon_foreground: "assets/images/app_icon_source.png"
 
 dependency_overrides:
   freezed_annotation: ^2.4.4
