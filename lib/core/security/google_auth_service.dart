@@ -21,7 +21,7 @@ class GoogleAuthService {
       );
 
   static const String _webClientId =
-      '297306013345-l619hcfjikssdifrpba3g7l1kvepj36l.apps.googleusercontent.com'; // TODO: replace
+      '461324171939-ccj54tv7f3328t66g2bsbi7531orbgih.apps.googleusercontent.com';
 
   final GoogleSignIn _googleSignIn;
 
