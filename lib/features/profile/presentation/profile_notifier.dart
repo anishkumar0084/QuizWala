@@ -55,7 +55,15 @@ class ProfileNotifier extends _$ProfileNotifier {
 
   @override
   ProfileState build() {
-    final AuthState auth = ref.watch(authNotifierProvider);
+    ref.listen<AuthState>(authNotifierProvider, (previous, next) {
+      if (previous is! AuthAuthenticated && next is AuthAuthenticated) {
+        Future<void>.microtask(load);
+      } else if (next is AuthUnauthenticated) {
+        state = _guestPreview;
+      }
+    });
+
+    final AuthState auth = ref.read(authNotifierProvider);
     if (auth is AuthLoading) {
       return const ProfileLoading();
     }
@@ -95,13 +103,11 @@ class ProfileNotifier extends _$ProfileNotifier {
   }
 
   void _applyProfileToAuthCache(ProfileEntity profile) {
-    unawaited(
-      ref.read(authRepositoryProvider).mergeCachedProfileFields(
-            name: profile.name,
-            targetExam: profile.targetExam,
-            avatarUrl: profile.avatarUrl,
-          ),
-    );
+    ref.read(authNotifierProvider.notifier).syncProfileFields(
+          name: profile.name,
+          targetExam: profile.targetExam,
+          avatarUrl: profile.avatarUrl,
+        );
     unawaited(
       ref.read(localStorageProvider).setString(StorageKeys.userTargetExam, profile.targetExam),
     );
@@ -215,7 +221,7 @@ class ProfileNotifier extends _$ProfileNotifier {
         leaderboardTotalPlayers: cur.leaderboardTotalPlayers,
       );
       if (auth is AuthAuthenticated) {
-        ref.read(authNotifierProvider.notifier).syncDisplayNameFromProfile(updated.name);
+        _applyProfileToAuthCache(updated);
       }
       return true;
     }
@@ -243,7 +249,6 @@ class ProfileNotifier extends _$ProfileNotifier {
           leaderboardRank: cur.leaderboardRank,
           leaderboardTotalPlayers: cur.leaderboardTotalPlayers,
         );
-        ref.read(authNotifierProvider.notifier).syncDisplayNameFromProfile(profile.name);
         _applyProfileToAuthCache(profile);
         return true;
       },
@@ -295,7 +300,6 @@ class ProfileNotifier extends _$ProfileNotifier {
         return false;
       },
       (ProfileEntity profile) async {
-        ref.read(authNotifierProvider.notifier).syncDisplayNameFromProfile(profile.name);
         _applyProfileToAuthCache(profile);
         if (examChanged) {
           await ref.read(homeNotifierProvider.notifier).loadCategories(silent: true);
@@ -367,6 +371,32 @@ class ProfileNotifier extends _$ProfileNotifier {
       (int gems) async {
         await load(silent: true);
         return gems;
+      },
+    );
+  }
+
+  Future<bool> claimRewardedAdLife() async {
+    if (ref.read(authNotifierProvider) is! AuthAuthenticated || kAuthDesignBypass) {
+      return false;
+    }
+    final result = await ref.read(profileRepositoryProvider).claimRewardedAdLife();
+    return result.fold(
+      (_) => false,
+      (ProfileEntity profile) async {
+        if (state is ProfileLoaded) {
+          final cur = state as ProfileLoaded;
+          state = ProfileLoaded(
+            profile,
+            weakCategories: cur.weakCategories,
+            recentQuizHistory: cur.recentQuizHistory,
+            achievements: cur.achievements,
+            leaderboardRank: cur.leaderboardRank,
+            leaderboardTotalPlayers: cur.leaderboardTotalPlayers,
+          );
+        } else {
+          await load(silent: true);
+        }
+        return true;
       },
     );
   }

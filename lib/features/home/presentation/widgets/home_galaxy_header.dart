@@ -15,6 +15,7 @@ import 'package:nebula_quiz_ai/core/notifications/stored_push_notification.dart'
 import 'package:nebula_quiz_ai/core/providers/dependency_providers.dart';
 import 'package:nebula_quiz_ai/features/auth/presentation/state/auth_state.dart';
 import 'package:nebula_quiz_ai/l10n/app_localizations.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 
 /// HTML `.header` — avatar, welcome + XP bar, notif + points chip.
 class HomeGalaxyHeader extends ConsumerWidget {
@@ -77,6 +78,7 @@ class HomeGalaxyHeader extends ConsumerWidget {
           _AvatarWithLevel(
             initials: auth is AuthAuthenticated ? _initials(auth.user.name) : '?',
             level: level,
+            avatarUrl: auth is AuthAuthenticated ? auth.user.avatar : null,
             onTap: () {
               HapticFeedback.lightImpact();
               if (auth is AuthAuthenticated) {
@@ -205,14 +207,17 @@ class _AvatarWithLevel extends StatelessWidget {
     required this.initials,
     required this.level,
     required this.onTap,
+    this.avatarUrl,
   });
 
   final String initials;
   final int level;
   final VoidCallback onTap;
+  final String? avatarUrl;
 
   @override
   Widget build(BuildContext context) {
+    final bool hasAvatar = avatarUrl != null && avatarUrl!.trim().startsWith('http');
     return GestureDetector(
       onTap: onTap,
       child: Stack(
@@ -224,21 +229,29 @@ class _AvatarWithLevel extends StatelessWidget {
             alignment: Alignment.center,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              gradient: const LinearGradient(
+              gradient: hasAvatar ? null : const LinearGradient(
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
                 colors: <Color>[QuizGalaxyTokens.purple, QuizGalaxyTokens.pink],
               ),
               border: Border.all(color: QuizGalaxyTokens.pink.withValues(alpha: 0.6), width: 2.5),
+              image: hasAvatar
+                  ? DecorationImage(
+                      image: CachedNetworkImageProvider(avatarUrl!.trim()),
+                      fit: BoxFit.cover,
+                    )
+                  : null,
             ),
-            child: Text(
-              initials,
-              style: GoogleFonts.exo2(
-                fontSize: 20,
-                fontWeight: FontWeight.w900,
-                color: Colors.white,
-              ),
-            ),
+            child: hasAvatar
+                ? const SizedBox.shrink()
+                : Text(
+                    initials,
+                    style: GoogleFonts.exo2(
+                      fontSize: 20,
+                      fontWeight: FontWeight.w900,
+                      color: Colors.white,
+                    ),
+                  ),
           ),
           Positioned(
             bottom: -5,

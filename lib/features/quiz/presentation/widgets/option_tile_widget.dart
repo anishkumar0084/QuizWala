@@ -4,6 +4,7 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:nebula_quiz_ai/app/theme/app_dimensions.dart';
 import 'package:nebula_quiz_ai/app/theme/quiz_galaxy_tokens.dart';
+import 'package:nebula_quiz_ai/core/utils/formula_formatter.dart';
 
 /// HTML `.qs-opt` — glass option row with letter badge.
 class OptionTileWidget extends StatelessWidget {
@@ -81,7 +82,7 @@ class OptionTileWidget extends StatelessWidget {
                   ],
                   Expanded(
                     child: Text(
-                      label,
+                      FormulaFormatter.format(label),
                       style: GoogleFonts.exo2(
                         fontSize: 14,
                         fontWeight: FontWeight.w700,

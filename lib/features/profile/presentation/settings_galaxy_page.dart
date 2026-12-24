@@ -23,7 +23,8 @@ class SettingsGalaxyPage extends ConsumerWidget {
         children: <Widget>[
           Expanded(
             child: ListView(
-              padding: const EdgeInsets.only(top: 8),
+              physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
+              padding: const EdgeInsets.only(top: 8, bottom: 20),
               children: <Widget>[
                 GalaxyProfileSettingsCard(saving: saving),
               ],

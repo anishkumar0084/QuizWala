@@ -5,6 +5,7 @@ import 'package:nebula_quiz_ai/app/theme/app_dimensions.dart';
 import 'package:nebula_quiz_ai/app/theme/app_gradients.dart';
 import 'package:nebula_quiz_ai/app/theme/quiz_galaxy_tokens.dart';
 import 'package:nebula_quiz_ai/core/widgets/common/galaxy_primary_button.dart';
+import 'package:nebula_quiz_ai/core/utils/formula_formatter.dart';
 
 Future<void> showQuizExplanationSheet(
   BuildContext context, {
@@ -94,7 +95,7 @@ Future<void> showQuizExplanationSheet(
                   ),
                   child: SingleChildScrollView(
                     child: Text(
-                      explanation,
+                      FormulaFormatter.format(explanation),
                       style: GoogleFonts.rajdhani(
                         fontSize: 14,
                         fontWeight: FontWeight.w600,

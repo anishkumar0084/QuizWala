@@ -37,6 +37,7 @@ class BattleLiveState {
     this.opponentDisconnected = false,
     this.opponentDisconnectSecondsLeft = 0,
     this.isReconnecting = false,
+    this.inviteOpponentName,
   });
 
   final BattleLivePhase phase;
@@ -46,6 +47,7 @@ class BattleLiveState {
   final String? opponentUserId;
   final String? categoryName;
   final String? mode;
+  final String? inviteOpponentName;
 
   final int questionCount;
   final int secondsPerQuestion;
@@ -101,6 +103,7 @@ class BattleLiveState {
     bool? opponentDisconnected,
     int? opponentDisconnectSecondsLeft,
     bool? isReconnecting,
+    String? inviteOpponentName,
   }) {
     return BattleLiveState(
       phase: phase ?? this.phase,
@@ -128,6 +131,7 @@ class BattleLiveState {
       opponentDisconnected: opponentDisconnected ?? this.opponentDisconnected,
       opponentDisconnectSecondsLeft: opponentDisconnectSecondsLeft ?? this.opponentDisconnectSecondsLeft,
       isReconnecting: isReconnecting ?? this.isReconnecting,
+      inviteOpponentName: inviteOpponentName ?? this.inviteOpponentName,
     );
   }
 }

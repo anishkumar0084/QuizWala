@@ -97,6 +97,18 @@ class ProfileRepositoryImpl implements ProfileRepository {
   }
 
   @override
+  Future<Either<Failure, ProfileEntity>> claimRewardedAdLife() async {
+    try {
+      final ProfileEntity profile = await _remote.claimRewardedAdLife();
+      return Right<Failure, ProfileEntity>(profile);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(message: e.message, code: e.code));
+    } catch (e) {
+      return Left(ServerFailure(message: e.toString()));
+    }
+  }
+
+  @override
   Future<Either<Failure, ProfileEntity>> purchaseShopItem(String itemId) async {
     try {
       final profile = await _remote.purchaseShopItem(itemId);
@@ -113,6 +125,30 @@ class ProfileRepositoryImpl implements ProfileRepository {
     try {
       final ProfileInventory inventory = await _remote.consumePowerUp(itemId);
       return Right<Failure, ProfileInventory>(inventory);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(message: e.message, code: e.code));
+    } catch (e) {
+      return Left(ServerFailure(message: e.toString()));
+    }
+  }
+
+  @override
+  Future<Either<Failure, Map<String, dynamic>>> fetchMonetizationNudge() async {
+    try {
+      final Map<String, dynamic> nudge = await _remote.fetchMonetizationNudge();
+      return Right<Failure, Map<String, dynamic>>(nudge);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(message: e.message, code: e.code));
+    } catch (e) {
+      return Left(ServerFailure(message: e.toString()));
+    }
+  }
+
+  @override
+  Future<Either<Failure, void>> trackMonetizationAction(String action) async {
+    try {
+      await _remote.trackMonetizationAction(action);
+      return const Right<Failure, void>(null);
     } on ServerException catch (e) {
       return Left(ServerFailure(message: e.message, code: e.code));
     } catch (e) {

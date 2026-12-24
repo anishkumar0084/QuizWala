@@ -1,4 +1,4 @@
-import 'dart:async' show unawaited;
+import 'dart:async' show unawaited, Timer;
 import 'dart:math' as math;
 import 'dart:ui' show ImageFilter;
 
@@ -27,6 +27,23 @@ class QuestsScreen extends ConsumerStatefulWidget {
 
 class _QuestsScreenState extends ConsumerState<QuestsScreen> {
   int _tabIndex = 0;
+  Timer? _timer;
+
+  @override
+  void initState() {
+    super.initState();
+    _timer = Timer.periodic(const Duration(seconds: 1), (Timer t) {
+      if (mounted) {
+        setState(() {});
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
 
   Widget _gap() => const SizedBox(height: 10);
 
@@ -108,11 +125,35 @@ class _QuestsScreenState extends ConsumerState<QuestsScreen> {
       if (d.inSeconds <= 0) {
         return l10n.questCardDone;
       }
-      final int hours = math.max(1, d.inHours > 0 ? d.inHours : 1);
-      return l10n.questCardTimeLeft(hours);
+      final String timeStr = _formatQuestDuration(d);
+      final String locale = Localizations.localeOf(context).languageCode;
+      if (locale == 'hi') {
+        return "⏱ $timeStr बाकी";
+      }
+      return "⏱ $timeStr left";
     } catch (_) {
       return l10n.questCardDone;
     }
+  }
+
+  String _formatQuestDuration(Duration d) {
+    if (d <= Duration.zero) {
+      return '00:00:00';
+    }
+    final int days = d.inDays;
+    final int hours = d.inHours % 24;
+    final int minutes = d.inMinutes % 60;
+    final int seconds = d.inSeconds % 60;
+
+    final String hStr = hours.toString().padLeft(2, '0');
+    final String mStr = minutes.toString().padLeft(2, '0');
+    final String sStr = seconds.toString().padLeft(2, '0');
+
+    if (days > 0) {
+      final String dLabel = Localizations.localeOf(context).languageCode == 'hi' ? 'दि' : 'd';
+      return '$days$dLabel $hStr:$mStr:$sStr';
+    }
+    return '$hStr:$mStr:$sStr';
   }
 
   Future<void> _claim(QuestItem q, AppLocalizations l10n) async {
@@ -173,127 +214,132 @@ class _QuestsScreenState extends ConsumerState<QuestsScreen> {
           bottom: false,
           child: questsAsync.when(
             data: (QuestsOverview overview) {
-              return RefreshIndicator(
-                color: QuizGalaxyTokens.green,
-                onRefresh: () => ref.refresh(questsOverviewProvider.future),
-                child: ListView(
-                  physics: const AlwaysScrollableScrollPhysics(),
-                  padding: const EdgeInsets.only(bottom: 24),
-                  children: <Widget>[
-                    _QuestHero(l10n: l10n, summary: overview.summary),
-                    Builder(
-                      builder: (BuildContext ctx) {
-                        final List<QuestItem> claimable =
-                            overview.quests.where((QuestItem q) => q.claimable).toList();
-                        if (claimable.isEmpty) {
-                          return const SizedBox.shrink();
-                        }
-                        return Padding(
-                          padding: const EdgeInsets.fromLTRB(14, 0, 14, 14),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            children: <Widget>[
-                              Text(
-                                '🎁 UNCLAIMED REWARDS (${claimable.length})',
-                                style: GoogleFonts.exo2(
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.w900,
-                                  color: QuizGalaxyTokens.green,
-                                  letterSpacing: 1.0,
+              return Column(
+                children: <Widget>[
+                  Expanded(
+                    child: RefreshIndicator(
+                      color: QuizGalaxyTokens.green,
+                      onRefresh: () => ref.refresh(questsOverviewProvider.future),
+                      child: ListView(
+                        physics: const AlwaysScrollableScrollPhysics(),
+                        padding: const EdgeInsets.only(bottom: 24),
+                        children: <Widget>[
+                          _QuestHero(l10n: l10n, summary: overview.summary),
+                          Builder(
+                            builder: (BuildContext ctx) {
+                              final List<QuestItem> claimable =
+                                  overview.quests.where((QuestItem q) => q.claimable).toList();
+                              if (claimable.isEmpty) {
+                                return const SizedBox.shrink();
+                              }
+                              return Padding(
+                                padding: const EdgeInsets.fromLTRB(14, 0, 14, 14),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                                  children: <Widget>[
+                                    Text(
+                                      '🎁 UNCLAIMED REWARDS (${claimable.length})',
+                                      style: GoogleFonts.exo2(
+                                        fontSize: 12,
+                                        fontWeight: FontWeight.w900,
+                                        color: QuizGalaxyTokens.green,
+                                        letterSpacing: 1.0,
+                                      ),
+                                    ),
+                                    const SizedBox(height: 8),
+                                    ...List<Widget>.generate(claimable.length, (int index) {
+                                      return Padding(
+                                        padding: const EdgeInsets.only(bottom: 8),
+                                        child: _questCard(l10n, claimable[index]),
+                                      );
+                                    }),
+                                  ],
                                 ),
-                              ),
-                              const SizedBox(height: 8),
-                              ...List<Widget>.generate(claimable.length, (int index) {
-                                return Padding(
-                                  padding: const EdgeInsets.only(bottom: 8),
-                                  child: _questCard(l10n, claimable[index]),
-                                );
-                              }),
-                            ],
+                              );
+                            },
                           ),
-                        );
-                      },
-                    ),
-                    SizedBox(
-                      height: 44,
-                      child: ListView.separated(
-                        scrollDirection: Axis.horizontal,
-                        padding: const EdgeInsets.fromLTRB(14, 0, 14, 14),
-                        itemCount: tabs.length,
-                        separatorBuilder: (_, __) => const SizedBox(width: 8),
-                        itemBuilder: (BuildContext context, int i) {
-                          final bool active = i == _tabIndex;
-                          return GestureDetector(
-                            onTap: () => setState(() => _tabIndex = i),
-                            child: AnimatedContainer(
-                              duration: const Duration(milliseconds: 200),
-                              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(30),
-                                border: Border.all(
-                                  color: active
-                                      ? QuizGalaxyTokens.green.withValues(alpha: 0.6)
-                                      : QuizGalaxyTokens.glassBorder,
-                                  width: 1.5,
-                                ),
-                                gradient: active
-                                    ? const LinearGradient(
-                                        colors: <Color>[
-                                          Color(0x6610B981),
-                                          Color(0x4D06B6D4),
-                                        ],
-                                      )
-                                    : null,
-                                color: active ? null : QuizGalaxyTokens.glassFill,
-                              ),
-                              child: Text(
-                                tabs[i],
-                                style: GoogleFonts.exo2(
-                                  fontSize: 11,
-                                  fontWeight: FontWeight.w700,
-                                  color:
-                                      active ? QuizGalaxyTokens.textPrimary : QuizGalaxyTokens.textMuted,
-                                ),
-                              ),
+                          SizedBox(
+                            height: 44,
+                            child: ListView.separated(
+                              scrollDirection: Axis.horizontal,
+                              padding: const EdgeInsets.fromLTRB(14, 0, 14, 14),
+                              itemCount: tabs.length,
+                              separatorBuilder: (_, __) => const SizedBox(width: 8),
+                              itemBuilder: (BuildContext context, int i) {
+                                final bool active = i == _tabIndex;
+                                return GestureDetector(
+                                  onTap: () => setState(() => _tabIndex = i),
+                                  child: AnimatedContainer(
+                                    duration: const Duration(milliseconds: 200),
+                                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
+                                    decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(30),
+                                      border: Border.all(
+                                        color: active
+                                            ? QuizGalaxyTokens.green.withValues(alpha: 0.6)
+                                            : QuizGalaxyTokens.glassBorder,
+                                        width: 1.5,
+                                      ),
+                                      gradient: active
+                                          ? const LinearGradient(
+                                              colors: <Color>[
+                                                Color(0x6610B981),
+                                                Color(0x4D06B6D4),
+                                              ],
+                                            )
+                                          : null,
+                                      color: active ? null : QuizGalaxyTokens.glassFill,
+                                    ),
+                                    child: Text(
+                                      tabs[i],
+                                      style: GoogleFonts.exo2(
+                                        fontSize: 11,
+                                        fontWeight: FontWeight.w700,
+                                        color:
+                                            active ? QuizGalaxyTokens.textPrimary : QuizGalaxyTokens.textMuted,
+                                      ),
+                                    ),
+                                  ),
+                                );
+                              },
                             ),
-                          );
-                        },
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 14),
+                            child: Builder(
+                              builder: (BuildContext ctx) {
+                                final List<QuestItem> filtered = _filtered(l10n, overview);
+                                if (filtered.isEmpty) {
+                                  return Padding(
+                                    padding: const EdgeInsets.symmetric(vertical: 32),
+                                    child: Text(
+                                      l10n.questsTabEmpty,
+                                      textAlign: TextAlign.center,
+                                      style: const TextStyle(
+                                        fontSize: 13,
+                                        fontWeight: FontWeight.w600,
+                                        color: QuizGalaxyTokens.textMuted,
+                                      ),
+                                    ),
+                                  );
+                                }
+                                return Column(
+                                  children: <Widget>[
+                                    for (int i = 0; i < filtered.length; i++) ...<Widget>[
+                                      if (i > 0) _gap(),
+                                      _questCard(l10n, filtered[i]),
+                                    ],
+                                  ],
+                                );
+                              },
+                            ),
+                          ),
+                        ],
                       ),
                     ),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 14),
-                      child: Builder(
-                        builder: (BuildContext ctx) {
-                          final List<QuestItem> filtered = _filtered(l10n, overview);
-                          if (filtered.isEmpty) {
-                            return Padding(
-                              padding: const EdgeInsets.symmetric(vertical: 32),
-                              child: Text(
-                                l10n.questsTabEmpty,
-                                textAlign: TextAlign.center,
-                                style: const TextStyle(
-                                  fontSize: 13,
-                                  fontWeight: FontWeight.w600,
-                                  color: QuizGalaxyTokens.textMuted,
-                                ),
-                              ),
-                            );
-                          }
-                          return Column(
-                            children: <Widget>[
-                              for (int i = 0; i < filtered.length; i++) ...<Widget>[
-                                if (i > 0) _gap(),
-                                _questCard(l10n, filtered[i]),
-                              ],
-                            ],
-                          );
-                        },
-                      ),
-                    ),
-                    const AdBannerSlot(placement: AdPlacementPolicy.bannerQuests),
-                    const SizedBox(height: 24),
-                  ],
-                ),
+                  ),
+                  const AdBannerSlot(placement: AdPlacementPolicy.bannerQuests),
+                ],
               );
             },
             loading: () => const Center(

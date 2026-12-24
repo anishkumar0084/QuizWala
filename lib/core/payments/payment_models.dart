@@ -13,7 +13,7 @@ class GemPackConfig {
       gems: (json['gems'] as num?)?.toInt() ?? 0,
       priceInr: (json['priceInr'] as num?)?.toInt() ?? 0,
       label: json['label'] as String?,
-      playProductId: json['playProductId'] as String?,
+      playProductId: (json['playProductId'] as String?)?.trim(),
     );
   }
 
@@ -41,7 +41,7 @@ class SubscriptionPlanConfig {
       priceInr: (json['priceInr'] as num?)?.toInt() ?? 0,
       durationDays: (json['durationDays'] as num?)?.toInt() ?? 30,
       planType: json['planType'] as String? ?? 'premium',
-      playProductId: json['playProductId'] as String?,
+      playProductId: (json['playProductId'] as String?)?.trim(),
     );
   }
 

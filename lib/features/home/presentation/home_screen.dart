@@ -29,6 +29,7 @@ import 'package:nebula_quiz_ai/features/home/presentation/widgets/home_play_tip_
 import 'package:nebula_quiz_ai/features/home/presentation/widgets/home_shimmer_loading.dart';
 import 'package:nebula_quiz_ai/features/home/presentation/widgets/profile_completion_banner.dart';
 import 'package:nebula_quiz_ai/features/home/presentation/widgets/remote_announcement_banner.dart';
+import 'package:nebula_quiz_ai/features/home/presentation/widgets/telegram_community_banner.dart';
 import 'package:nebula_quiz_ai/features/profile/domain/entities/profile_entity.dart';
 import 'package:nebula_quiz_ai/features/profile/presentation/profile_notifier.dart';
 import 'package:nebula_quiz_ai/features/profile/presentation/widgets/practice_focus_section.dart';
@@ -214,6 +215,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                                 },
                               ),
                             ],
+
+                            const TelegramCommunityBanner(),
 
                             // —— Social & Competition Arena ——
                             const SizedBox(height: 8),

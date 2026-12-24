@@ -9,16 +9,35 @@ import 'package:nebula_quiz_ai/core/widgets/decor/galaxy_bottom_nav.dart';
 import 'package:nebula_quiz_ai/core/widgets/decor/galaxy_icons.dart';
 
 class HomeShell extends ConsumerWidget {
-  const HomeShell({super.key, required this.child});
+  const HomeShell({
+    super.key,
+    required this.child,
+    required this.location,
+  });
 
   final Widget child;
+  final String location;
 
   bool _hideNav(String location) {
-    return location.contains('/quiz/') ||
-        location.contains('/daily-quiz') ||
-        location.contains('/friend-quiz') ||
-        location.contains('/practice-mistakes') ||
-        location.endsWith('/result');
+    final List<String> hiddenRoutes = <String>[
+      '/quiz/',
+      '/daily-quiz',
+      '/friend-quiz',
+      '/practice-mistakes',
+      '/result',
+      '/home/settings',
+      '/home/language',
+      '/home/stats',
+      '/home/shop',
+      '/home/achievements',
+      '/home/terms',
+      '/home/help',
+      '/home/subscription',
+      '/home/edit-profile',
+      '/home/search',
+      '/home/notifications',
+    ];
+    return hiddenRoutes.any((String route) => location.contains(route));
   }
 
   int _indexForLocation(String location, {required bool questsEnabled}) {
@@ -71,7 +90,6 @@ class HomeShell extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final AppLocalizations l10n = AppLocalizations.of(context);
-    final String location = GoRouterState.of(context).uri.path;
     final bool hide = _hideNav(location);
     final AdRuntimeConfig cfg = ref.watch(adRuntimeConfigProvider);
     final bool battleEnabled = cfg.battleEnabled;

@@ -109,6 +109,7 @@ final class QuizError extends QuizState {
     this.message, {
     this.requiresRegistration = false,
     this.insufficientLives = false,
+    this.dailyLimitExceeded = false,
   });
 
   final String message;
@@ -117,6 +118,9 @@ final class QuizError extends QuizState {
   /// `GET /quiz/questions` returned `403` + code `INSUFFICIENT_LIVES`.
   final bool insufficientLives;
 
+  /// `GET /quiz/questions` returned `403` + code `DAILY_LIMIT_EXCEEDED`.
+  final bool dailyLimitExceeded;
+
   @override
-  List<Object?> get props => <Object?>[message, requiresRegistration, insufficientLives];
+  List<Object?> get props => <Object?>[message, requiresRegistration, insufficientLives, dailyLimitExceeded];
 }

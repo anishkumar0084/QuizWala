@@ -36,7 +36,7 @@ android {
 
     defaultConfig {
         applicationId = "com.nebulaquiz.ai"
-        minSdk = maxOf(21, flutter.minSdkVersion)
+        minSdk = maxOf(24, flutter.minSdkVersion)
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName

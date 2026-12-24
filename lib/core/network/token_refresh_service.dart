@@ -4,25 +4,36 @@ import 'package:nebula_quiz_ai/core/constants/app_constants.dart';
 import 'package:nebula_quiz_ai/core/constants/storage_keys.dart';
 import 'package:nebula_quiz_ai/core/storage/secure_storage.dart';
 
+enum TokenRefreshStatus {
+  success,
+  invalidToken,
+  networkError,
+}
+
 /// Refreshes the access JWT via `POST /auth/refresh-token` using a plain [Dio]
 /// (no app interceptors) and updates secure storage. Coalesces concurrent calls.
 class TokenRefreshService {
   TokenRefreshService(this._secure);
 
   final SecureStorage _secure;
-  Future<bool>? _inFlight;
+  Future<TokenRefreshStatus>? _inFlightStatus;
 
-  Future<bool> refreshAccessToken() {
-    _inFlight ??= _perform().whenComplete(() {
-      _inFlight = null;
-    });
-    return _inFlight!;
+  Future<bool> refreshAccessToken() async {
+    final TokenRefreshStatus status = await refreshWithStatus();
+    return status == TokenRefreshStatus.success;
   }
 
-  Future<bool> _perform() async {
+  Future<TokenRefreshStatus> refreshWithStatus() {
+    _inFlightStatus ??= _performStatus().whenComplete(() {
+      _inFlightStatus = null;
+    });
+    return _inFlightStatus!;
+  }
+
+  Future<TokenRefreshStatus> _performStatus() async {
     final String? rt = await _secure.read(StorageKeys.refreshToken);
     if (rt == null || rt.isEmpty) {
-      return false;
+      return TokenRefreshStatus.invalidToken;
     }
     try {
       final Dio dio = Dio(
@@ -43,16 +54,22 @@ class TokenRefreshService {
       );
       final Object? data = res.data;
       if (data is! Map<String, dynamic>) {
-        return false;
+        return TokenRefreshStatus.invalidToken;
       }
       final String? at = data['accessToken'] as String?;
       if (at == null || at.isEmpty) {
-        return false;
+        return TokenRefreshStatus.invalidToken;
       }
       await _secure.write(StorageKeys.authToken, at);
-      return true;
+      return TokenRefreshStatus.success;
+    } on DioException catch (e) {
+      final int? code = e.response?.statusCode;
+      if (code == 401 || code == 403 || code == 400) {
+        return TokenRefreshStatus.invalidToken;
+      }
+      return TokenRefreshStatus.networkError;
     } on Object {
-      return false;
+      return TokenRefreshStatus.networkError;
     }
   }
 }

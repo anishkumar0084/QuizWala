@@ -19,8 +19,8 @@ class SplashScreen extends ConsumerStatefulWidget {
 }
 
 class _SplashScreenState extends ConsumerState<SplashScreen> with SingleTickerProviderStateMixin {
-  static const Duration _docNavDelay = Duration(milliseconds: 3000);
-  static const Duration _progressFill = Duration(milliseconds: 2200);
+  static const Duration _docNavDelay = Duration(milliseconds: 1000);
+  static const Duration _progressFill = Duration(milliseconds: 900);
 
   late final AnimationController _progress = AnimationController(vsync: this, duration: _progressFill);
 
@@ -68,14 +68,8 @@ class _SplashScreenState extends ConsumerState<SplashScreen> with SingleTickerPr
                     Container(
                       width: 90,
                       height: 90,
-                      alignment: Alignment.center,
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(28),
-                        gradient: const LinearGradient(
-                          begin: Alignment.topLeft,
-                          end: Alignment.bottomRight,
-                          colors: <Color>[QuizGalaxyTokens.purple, QuizGalaxyTokens.pink],
-                        ),
                         boxShadow: <BoxShadow>[
                           BoxShadow(
                             color: QuizGalaxyTokens.purple.withValues(alpha: 0.55),
@@ -89,10 +83,12 @@ class _SplashScreenState extends ConsumerState<SplashScreen> with SingleTickerPr
                           ),
                         ],
                       ),
-                      child: const Icon(
-                        Icons.bolt_rounded,
-                        size: 42,
-                        color: QuizGalaxyTokens.textPrimary,
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(28),
+                        child: Image.asset(
+                          'assets/images/app_icon_source.png',
+                          fit: BoxFit.cover,
+                        ),
                       ),
                     )
                         .animate()

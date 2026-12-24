@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:nebula_quiz_ai/app/theme/app_dimensions.dart';
@@ -8,6 +9,13 @@ import 'package:nebula_quiz_ai/app/theme/quiz_galaxy_tokens.dart';
 import 'package:nebula_quiz_ai/core/widgets/common/galaxy_primary_button.dart';
 import 'package:nebula_quiz_ai/features/home/domain/entities/category_entity.dart';
 import 'package:nebula_quiz_ai/l10n/app_localizations.dart';
+import 'package:nebula_quiz_ai/features/auth/presentation/state/auth_state.dart';
+import 'package:nebula_quiz_ai/features/profile/presentation/profile_notifier.dart';
+import 'package:nebula_quiz_ai/features/profile/presentation/state/profile_state.dart';
+import 'package:nebula_quiz_ai/features/home/presentation/widgets/limit_block_sheets.dart';
+import 'package:nebula_quiz_ai/core/widgets/ads/rewarded_ad_flow.dart';
+import 'package:nebula_quiz_ai/core/ads/ad_placement_policy.dart';
+import 'package:nebula_quiz_ai/core/providers/dependency_providers.dart';
 
 /// HTML subject bottom sheet — difficulty tabs + start CTA.
 Future<void> showSubjectStartSheet({
@@ -25,17 +33,17 @@ Future<void> showSubjectStartSheet({
   );
 }
 
-class _SubjectStartSheetBody extends StatefulWidget {
+class _SubjectStartSheetBody extends ConsumerStatefulWidget {
   const _SubjectStartSheetBody({required this.l10n, required this.category});
 
   final AppLocalizations l10n;
   final CategoryEntity category;
 
   @override
-  State<_SubjectStartSheetBody> createState() => _SubjectStartSheetBodyState();
+  ConsumerState<_SubjectStartSheetBody> createState() => _SubjectStartSheetBodyState();
 }
 
-class _SubjectStartSheetBodyState extends State<_SubjectStartSheetBody> {
+class _SubjectStartSheetBodyState extends ConsumerState<_SubjectStartSheetBody> {
   int _difficulty = 1; // 0 easy 1 med 2 hard
 
   String get _diffParam {
@@ -56,7 +64,7 @@ class _SubjectStartSheetBodyState extends State<_SubjectStartSheetBody> {
       padding: EdgeInsets.fromLTRB(12, 0, 12, MediaQuery.paddingOf(context).bottom + 12),
       child: DecoratedBox(
         decoration: BoxDecoration(
-          borderRadius: const BorderRadius.vertical(top: Radius.circular(22)),
+          borderRadius: const BorderRadius.vertical(top: Radius.circular(22), bottom: Radius.circular(22)),
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
@@ -139,8 +147,80 @@ class _SubjectStartSheetBodyState extends State<_SubjectStartSheetBody> {
               const SizedBox(height: 18),
               GalaxyPrimaryButton(
                 label: widget.l10n.subjectPickStart,
-                onPressed: () {
+                onPressed: () async {
                   HapticFeedback.mediumImpact();
+                  
+                  final auth = ref.read(authNotifierProvider);
+                  final profileState = ref.read(profileNotifierProvider);
+
+                  if (auth is AuthAuthenticated && profileState is ProfileLoaded) {
+                    final profile = profileState.profile;
+                    
+                    if (!profile.isPremium) {
+                      // 1. Check lives first
+                      if (profile.livesCurrent < 1) {
+                        Navigator.of(context).pop(); // Close subject start sheet
+                        
+                        final refilled = await showOutOfLivesSheet(
+                          context,
+                          currentGems: profile.gems,
+                          onWatchAd: () async {
+                            await runRewardedAdForGems(
+                              context: context,
+                              ref: ref,
+                              placement: AdPlacementPolicy.rewardedShopGems,
+                            );
+                            // Call API to claim ad life
+                            final success = await ref.read(profileNotifierProvider.notifier).claimRewardedAdLife();
+                            return success;
+                          },
+                          onUnlockWithGems: () => ref.read(profileNotifierProvider.notifier).purchaseShopItem('lives_refill'),
+                        );
+                        
+                        if (refilled) {
+                          if (context.mounted) {
+                            context.push('/home/quiz/${c.id}?difficulty=$_diffParam');
+                          }
+                        }
+                        return;
+                      }
+
+                      // 2. Fetch daily question limit status
+
+                      final repo = ref.read(profileRepositoryProvider);
+                      final nudgeRes = await repo.fetchMonetizationNudge();
+
+                      bool questionsLimitReached = false;
+                      nudgeRes.fold(
+                        (_) {},
+                        (data) {
+                          if (data['action'] == 'trigger_limit_block' && data['limitType'] == 'questions') {
+                            questionsLimitReached = true;
+                          }
+                        }
+                      );
+
+                      if (questionsLimitReached) {
+                        if (!context.mounted) return;
+                        Navigator.of(context).pop(); // Close subject start sheet
+                        
+                        final unlocked = await showDailyQuestionLimitSheet(
+                          context,
+                          currentGems: profile.gems,
+                          onUnlockWithGems: () => ref.read(profileNotifierProvider.notifier).purchaseShopItem('extra_questions_pack'),
+                        );
+                        
+                        if (unlocked) {
+                          if (context.mounted) {
+                            context.push('/home/quiz/${c.id}?difficulty=$_diffParam');
+                          }
+                        }
+                        return;
+                      }
+                    }
+                  }
+
+                  if (!context.mounted) return;
                   Navigator.of(context).pop();
                   context.push('/home/quiz/${c.id}?difficulty=$_diffParam');
                 },

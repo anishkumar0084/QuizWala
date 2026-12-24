@@ -1,3 +1,4 @@
+import 'dart:async' show Timer;
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -11,18 +12,9 @@ Duration _timeLeftUntilLocalMidnight(DateTime now) {
   return end.difference(now);
 }
 
-String _formatHhMm(Duration d) {
-  if (d <= Duration.zero) {
-    return '00:00';
-  }
-  final int totalMin = d.inMinutes;
-  final int h = totalMin ~/ 60;
-  final int m = totalMin % 60;
-  return '${h.toString().padLeft(2, '0')}:${m.toString().padLeft(2, '0')}';
-}
-
 /// HTML `.challenge-card` — bordered glass panel + reward chips + primary CTA.
-class DailyChallengeBanner extends StatelessWidget {
+/// Now ticks down every second showing HH:MM:SS format.
+class DailyChallengeBanner extends StatefulWidget {
   const DailyChallengeBanner({
     super.key,
     this.onTap,
@@ -39,14 +31,59 @@ class DailyChallengeBanner extends StatelessWidget {
   final bool? alreadyCompletedForToday;
 
   @override
+  State<DailyChallengeBanner> createState() => _DailyChallengeBannerState();
+}
+
+class _DailyChallengeBannerState extends State<DailyChallengeBanner> {
+  Timer? _timer;
+  late Duration _untilMidnight;
+
+  @override
+  void initState() {
+    super.initState();
+    _calculateTimeLeft();
+    _startTimer();
+  }
+
+  void _calculateTimeLeft() {
+    _untilMidnight = _timeLeftUntilLocalMidnight(DateTime.now());
+  }
+
+  void _startTimer() {
+    _timer?.cancel();
+    _timer = Timer.periodic(const Duration(seconds: 1), (Timer t) {
+      if (mounted) {
+        setState(() {
+          _calculateTimeLeft();
+        });
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
+
+  String _formatHhMmSs(Duration d) {
+    if (d <= Duration.zero) {
+      return '00:00:00';
+    }
+    final int totalSec = d.inSeconds;
+    final int h = totalSec ~/ 3600;
+    final int m = (totalSec % 3600) ~/ 60;
+    final int s = totalSec % 60;
+    return '${h.toString().padLeft(2, '0')}:${m.toString().padLeft(2, '0')}:${s.toString().padLeft(2, '0')}';
+  }
+
+  @override
   Widget build(BuildContext context) {
     final AppLocalizations l10n = AppLocalizations.of(context);
-    final DateTime now = DateTime.now();
-    final Duration untilMidnight = _timeLeftUntilLocalMidnight(now);
-    final String clock = _formatHhMm(untilMidnight);
+    final String clock = _formatHhMmSs(_untilMidnight);
 
-    final bool doneToday = alreadyCompletedForToday == true;
-    final String subtitle = !isAuthenticated
+    final bool doneToday = widget.alreadyCompletedForToday == true;
+    final String subtitle = !widget.isAuthenticated
         ? l10n.dailySignInBody
         : doneToday
             ? l10n.dailyCompleteBody
@@ -77,7 +114,7 @@ class DailyChallengeBanner extends StatelessWidget {
       ],
     );
 
-    final Widget timerOrSpacer = isAuthenticated
+    final Widget timerOrSpacer = widget.isAuthenticated
         ? Container(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
             decoration: BoxDecoration(
@@ -190,7 +227,7 @@ class DailyChallengeBanner extends StatelessWidget {
                       label: doneToday
                           ? l10n.dailyChallengeComeBackTomorrow.toUpperCase()
                           : '⚡ ${l10n.startQuiz.toUpperCase()}',
-                      onPressed: doneToday ? null : onTap,
+                      onPressed: doneToday ? null : widget.onTap,
                       enabled: !doneToday,
                     ),
                   ],
@@ -237,3 +274,4 @@ class _RewardChip extends StatelessWidget {
     );
   }
 }
+

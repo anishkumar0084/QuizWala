@@ -1,12 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:nebula_quiz_ai/app/theme/quiz_galaxy_tokens.dart';
+import 'package:nebula_quiz_ai/core/providers/dependency_providers.dart';
+import 'package:nebula_quiz_ai/features/auth/presentation/state/auth_state.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:nebula_quiz_ai/features/leaderboard/domain/entities/leaderboard_entity.dart';
 import 'package:nebula_quiz_ai/features/leaderboard/presentation/widgets/galaxy_leaderboard_helpers.dart';
 import 'package:nebula_quiz_ai/l10n/app_localizations.dart';
 
-/// HTML `.rl-row` — rank list row (used for entries with rank &gt; 3).
-class RankTileWidget extends StatelessWidget {
+/// HTML `.rl-row` — rank list row (used for entries with rank > 3).
+class RankTileWidget extends ConsumerWidget {
   const RankTileWidget({
     super.key,
     required this.entry,
@@ -17,11 +21,16 @@ class RankTileWidget extends StatelessWidget {
   final int? userStreak;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final AppLocalizations l10n = AppLocalizations.of(context);
     final bool me = entry.isCurrentUser;
-    final String initials = galaxyInitials(entry.name);
-    final LinearGradient g = galaxyAvatarGradient(entry.name);
+    final AuthState auth = ref.watch(authNotifierProvider);
+    final String displayName = me && auth is AuthAuthenticated ? auth.user.name : entry.name;
+    final String? avatarUrl = me && auth is AuthAuthenticated ? auth.user.avatar : null;
+    final bool hasAvatar = avatarUrl != null && avatarUrl.trim().startsWith('http');
+
+    final String initials = galaxyInitials(displayName);
+    final LinearGradient g = galaxyAvatarGradient(displayName);
     final int lv = galaxyLevelFromXp(entry.score);
     final Color nameColor = me ? QuizGalaxyTokens.cyan : QuizGalaxyTokens.textPrimary;
     final Color scoreColor = me ? QuizGalaxyTokens.cyan : QuizGalaxyTokens.gold;
@@ -61,16 +70,24 @@ class RankTileWidget extends StatelessWidget {
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  gradient: g,
+                  gradient: hasAvatar ? null : g,
+                  image: hasAvatar
+                      ? DecorationImage(
+                          image: CachedNetworkImageProvider(avatarUrl.trim()),
+                          fit: BoxFit.cover,
+                        )
+                      : null,
                 ),
-                child: Text(
-                  initials,
-                  style: GoogleFonts.exo2(
-                    fontSize: 18,
-                    fontWeight: FontWeight.w900,
-                    color: QuizGalaxyTokens.textPrimary,
-                  ),
-                ),
+                child: hasAvatar
+                    ? const SizedBox.shrink()
+                    : Text(
+                        initials,
+                        style: GoogleFonts.exo2(
+                          fontSize: 18,
+                          fontWeight: FontWeight.w900,
+                          color: QuizGalaxyTokens.textPrimary,
+                        ),
+                      ),
               ),
               const SizedBox(width: 10),
               Expanded(
@@ -81,7 +98,7 @@ class RankTileWidget extends StatelessWidget {
                       children: <Widget>[
                         Flexible(
                           child: Text(
-                            me ? '${entry.name} ✨' : entry.name,
+                            me ? '$displayName ✨' : entry.name,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: GoogleFonts.exo2(

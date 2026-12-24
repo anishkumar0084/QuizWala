@@ -8,6 +8,7 @@ abstract class AuthRepository {
     required String name,
     required String email,
     required String password,
+    String? targetExam,
   });
   Future<Either<Failure, Unit>> logout();
   Future<Either<Failure, UserEntity?>> currentUser();
@@ -31,7 +32,7 @@ abstract class AuthRepository {
 
   // ── Social auth ──────────────────────────────────────────────────────────
   /// Exchanges a Google idToken for a backend JWT.
-  Future<Either<Failure, UserEntity>> googleSignIn(String idToken);
+  Future<Either<Failure, UserEntity>> googleSignIn(String idToken, {String? targetExam});
 
   // ── Forgot-password flow ────────────────────────────────────────────────
   Future<Either<Failure, Unit>> sendForgotPasswordOtp(String email);

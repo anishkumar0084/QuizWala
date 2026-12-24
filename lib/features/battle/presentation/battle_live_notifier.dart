@@ -54,6 +54,7 @@ class BattleLiveNotifier extends Notifier<BattleLiveState> {
   Future<void> findMatch({
     required String mode,
     required String? categoryId,
+    String? inviteOpponentName,
   }) async {
     final AuthLocalDataSource authLocal = ref.read(authLocalDataSourceProvider);
     final String? token = await authLocal.getToken();
@@ -71,15 +72,21 @@ class BattleLiveNotifier extends Notifier<BattleLiveState> {
     state = state.copyWith(
       phase: BattleLivePhase.connecting,
       myUserId: myId,
+      inviteOpponentName: inviteOpponentName,
       clearError: true,
       clearQuestion: true,
       clearLastResult: true,
     );
 
+    final String socketPath = ApiConstants.baseUrl.contains('apncodix.com')
+        ? '/v1/socket.io/'
+        : '/socket.io/';
+
     _disposeSocket();
     final io.Socket socket = io.io(
       _socketUrl(),
       io.OptionBuilder()
+          .setPath(socketPath)
           .setTransports(<String>['websocket'])
           .setAuth(<String, dynamic>{'token': token})
           .enableAutoConnect()

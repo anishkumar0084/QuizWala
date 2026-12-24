@@ -623,13 +623,13 @@ abstract class AppLocalizations {
   /// No description provided for @termsTos.
   ///
   /// In en, this message translates to:
-  /// **'Terms of Service'**
+  /// **''**
   String get termsTos;
 
   /// No description provided for @termsMiddle.
   ///
   /// In en, this message translates to:
-  /// **' and '**
+  /// **''**
   String get termsMiddle;
 
   /// No description provided for @termsPrivacy.
@@ -2102,6 +2102,12 @@ abstract class AppLocalizations {
   /// **'Settings'**
   String get profileSectionSettingsGalaxy;
 
+  /// No description provided for @profileSectionShopAndPremium.
+  ///
+  /// In en, this message translates to:
+  /// **'Shop & Premium'**
+  String get profileSectionShopAndPremium;
+
   /// No description provided for @profileSettingsPreferences.
   ///
   /// In en, this message translates to:
@@ -2117,13 +2123,13 @@ abstract class AppLocalizations {
   /// No description provided for @profileSettingsPrivacy.
   ///
   /// In en, this message translates to:
-  /// **'Privacy'**
+  /// **'Privacy Policy'**
   String get profileSettingsPrivacy;
 
   /// No description provided for @profileSettingsShare.
   ///
   /// In en, this message translates to:
-  /// **'Share Profile'**
+  /// **'Share App'**
   String get profileSettingsShare;
 
   /// No description provided for @profileSettingsComingSoon.
@@ -2240,6 +2246,24 @@ abstract class AppLocalizations {
   /// **'Log out'**
   String get logout;
 
+  /// No description provided for @logoutConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Log Out'**
+  String get logoutConfirmTitle;
+
+  /// No description provided for @logoutConfirmMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to log out? You will need to sign in again to access your progress.'**
+  String get logoutConfirmMessage;
+
+  /// No description provided for @logoutConfirmButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Log Out'**
+  String get logoutConfirmButton;
+
   /// No description provided for @difficultyEasy.
   ///
   /// In en, this message translates to:
@@ -2321,7 +2345,7 @@ abstract class AppLocalizations {
   /// No description provided for @validationTermsRequired.
   ///
   /// In en, this message translates to:
-  /// **'Please accept the terms to continue'**
+  /// **'Please accept the Privacy Policy to continue'**
   String get validationTermsRequired;
 
   /// No description provided for @navBattleLabel.
@@ -2335,12 +2359,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This area matches the HTML prototype. Hook up APIs and payments when ready.'**
   String get galaxyMoreComingBody;
-
-  /// No description provided for @galaxyUiStaticHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Static UI — connect APIs for live data and payments.'**
-  String get galaxyUiStaticHint;
 
   /// No description provided for @shopWeekendSale.
   ///
@@ -3094,32 +3112,62 @@ abstract class AppLocalizations {
   /// No description provided for @subBulletPrem1.
   ///
   /// In en, this message translates to:
-  /// **'Unlimited questions'**
+  /// **'Unlimited questions (50,000+ AI-generated quizzes)'**
   String get subBulletPrem1;
 
   /// No description provided for @subBulletPrem2.
   ///
   /// In en, this message translates to:
-  /// **'All subjects'**
+  /// **'Unlock all subjects & categories'**
   String get subBulletPrem2;
 
   /// No description provided for @subBulletPrem3.
   ///
   /// In en, this message translates to:
-  /// **'Priority leaderboard'**
+  /// **'Priority placement on global leaderboards'**
   String get subBulletPrem3;
+
+  /// No description provided for @subBulletPrem4.
+  ///
+  /// In en, this message translates to:
+  /// **'Ad-free experience with zero distractions'**
+  String get subBulletPrem4;
+
+  /// No description provided for @subBulletPrem5.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlimited daily live battles with friends'**
+  String get subBulletPrem5;
 
   /// No description provided for @subBulletPro1.
   ///
   /// In en, this message translates to:
-  /// **'Everything in Premium'**
+  /// **'Everything included in Premium plan'**
   String get subBulletPro1;
 
   /// No description provided for @subBulletPro2.
   ///
   /// In en, this message translates to:
-  /// **'2× XP booster (when enabled)'**
+  /// **'2× XP Booster (Level up twice as fast)'**
   String get subBulletPro2;
+
+  /// No description provided for @subBulletPro3.
+  ///
+  /// In en, this message translates to:
+  /// **'Exclusive Pro verified badge on profile'**
+  String get subBulletPro3;
+
+  /// No description provided for @subBulletPro4.
+  ///
+  /// In en, this message translates to:
+  /// **'Early access to new game modes & custom themes'**
+  String get subBulletPro4;
+
+  /// No description provided for @subBulletPro5.
+  ///
+  /// In en, this message translates to:
+  /// **'Deep performance analytics & mistake reviews'**
+  String get subBulletPro5;
 
   /// No description provided for @shareInviteCopyBody.
   ///
@@ -3172,7 +3220,7 @@ abstract class AppLocalizations {
   /// No description provided for @termsScreenTitle.
   ///
   /// In en, this message translates to:
-  /// **'Terms & Privacy'**
+  /// **'Privacy Policy'**
   String get termsScreenTitle;
 
   /// No description provided for @helpScreenTitle.
@@ -3336,6 +3384,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Update link copied — open it in your browser or Play Store.'**
   String get forceUpdateLinkCopied;
+
+  /// No description provided for @limitOutOfLivesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Out of Lives! ❤️'**
+  String get limitOutOfLivesTitle;
+
+  /// No description provided for @limitOutOfLivesMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Practice requires at least 1 heart. Upgrade to Premium for unlimited lives, or refill instantly using gems.'**
+  String get limitOutOfLivesMessage;
+
+  /// No description provided for @limitOutOfLivesUpgrade.
+  ///
+  /// In en, this message translates to:
+  /// **'Upgrade to Premium 👑'**
+  String get limitOutOfLivesUpgrade;
+
+  /// No description provided for @limitOutOfLivesWatchAd.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch Ad for 1 Life 📺'**
+  String get limitOutOfLivesWatchAd;
+
+  /// No description provided for @limitOutOfLivesGems.
+  ///
+  /// In en, this message translates to:
+  /// **'Refill Lives (20 Gems) 💎'**
+  String get limitOutOfLivesGems;
+
+  /// No description provided for @limitQuestionsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily Limit Reached! 🛑'**
+  String get limitQuestionsTitle;
+
+  /// No description provided for @limitQuestionsMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'You have completed your daily practice quota of 20 questions. Upgrade to Premium for unlimited questions, or buy a daily boost.'**
+  String get limitQuestionsMessage;
+
+  /// No description provided for @limitQuestionsUpgrade.
+  ///
+  /// In en, this message translates to:
+  /// **'Upgrade to Premium 👑'**
+  String get limitQuestionsUpgrade;
+
+  /// No description provided for @limitQuestionsGems.
+  ///
+  /// In en, this message translates to:
+  /// **'Get +10 Questions (10 Gems) 💎'**
+  String get limitQuestionsGems;
+
+  /// No description provided for @limitQuestionsNeedGems.
+  ///
+  /// In en, this message translates to:
+  /// **'Need 10 Gems 💎'**
+  String get limitQuestionsNeedGems;
+
+  /// No description provided for @limitBattlesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily Battle Limit Reached! ⚔️'**
+  String get limitBattlesTitle;
+
+  /// No description provided for @limitBattlesMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'You have reached your daily limit of 2 live battles. Upgrade to Premium for unlimited battles, or buy a daily boost.'**
+  String get limitBattlesMessage;
+
+  /// No description provided for @limitBattlesUpgrade.
+  ///
+  /// In en, this message translates to:
+  /// **'Upgrade to Premium 👑'**
+  String get limitBattlesUpgrade;
+
+  /// No description provided for @limitBattlesGems.
+  ///
+  /// In en, this message translates to:
+  /// **'Get +2 Battles (15 Gems) 💎'**
+  String get limitBattlesGems;
+
+  /// No description provided for @limitBattlesNeedGems.
+  ///
+  /// In en, this message translates to:
+  /// **'Need 15 Gems 💎'**
+  String get limitBattlesNeedGems;
+
+  /// No description provided for @limitGemsRefilled.
+  ///
+  /// In en, this message translates to:
+  /// **'Refill purchase successful!'**
+  String get limitGemsRefilled;
+
+  /// No description provided for @limitGemsNotEnough.
+  ///
+  /// In en, this message translates to:
+  /// **'Insufficient gems. Please buy gems from the shop.'**
+  String get limitGemsNotEnough;
 }
 
 class _AppLocalizationsDelegate

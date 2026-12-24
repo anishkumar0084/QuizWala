@@ -18,7 +18,13 @@ abstract class ProfileRepository {
 
   Future<Either<Failure, int>> claimRewardedAdBonus();
 
+  Future<Either<Failure, ProfileEntity>> claimRewardedAdLife();
+
   Future<Either<Failure, ProfileEntity>> purchaseShopItem(String itemId);
 
   Future<Either<Failure, ProfileInventory>> consumePowerUp(String itemId);
+
+  Future<Either<Failure, Map<String, dynamic>>> fetchMonetizationNudge();
+
+  Future<Either<Failure, void>> trackMonetizationAction(String action);
 }

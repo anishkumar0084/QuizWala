@@ -9,6 +9,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:nebula_quiz_ai/core/ads/ad_runtime_config.dart';
 import 'package:nebula_quiz_ai/core/analytics/analytics_service.dart';
 import 'package:nebula_quiz_ai/core/app_rating/app_rating_service.dart';
+import 'package:nebula_quiz_ai/core/constants/storage_keys.dart';
 import 'package:nebula_quiz_ai/core/device/device_id_service.dart';
 import 'package:nebula_quiz_ai/core/network/api_client.dart';
 import 'package:nebula_quiz_ai/core/network/interceptors/auth_interceptor.dart';
@@ -175,7 +176,7 @@ class AuthNotifier extends _$AuthNotifier {
     );
   }
 
-  Future<void> register(String name, String email, String password) async {
+  Future<void> register(String name, String email, String password, {String? targetExam}) async {
     if (kAuthDesignBypass) {
       state = const AuthLoading();
       await Future<void>.delayed(const Duration(milliseconds: 220));
@@ -192,7 +193,7 @@ class AuthNotifier extends _$AuthNotifier {
       return;
     }
     state = const AuthLoading();
-    final result = await _registerUseCase(name: name, email: email, password: password);
+    final result = await _registerUseCase(name: name, email: email, password: password, targetExam: targetExam);
     result.fold(
       (failure) => state = AuthError(failure.message),
       (user) {
@@ -219,13 +220,13 @@ class AuthNotifier extends _$AuthNotifier {
     if (kAuthDesignBypass) {
       state = const AuthLoading();
       await Future<void>.delayed(const Duration(milliseconds: 300));
-      final UserEntity mockUser = UserEntity(
+      const UserEntity mockUser = UserEntity(
         id: 'design-preview-google',
         name: 'Google User',
         email: 'google@quizgalaxy.app',
         targetExam: 'neet',
       );
-      state = AuthAuthenticated(mockUser);
+      state = const AuthAuthenticated(mockUser);
       unawaited(Purchases.logIn(mockUser.id));
       return;
     }
@@ -238,7 +239,9 @@ class AuthNotifier extends _$AuthNotifier {
       return;
     }
     
-    final repoResult = await _authRepository.googleSignIn(result.idToken);
+    final String? pendingExam = await ref.read(localStorageProvider).getString(StorageKeys.pendingTargetExam) ??
+        await ref.read(localStorageProvider).getString(StorageKeys.userTargetExam);
+    final repoResult = await _authRepository.googleSignIn(result.idToken, targetExam: pendingExam);
     repoResult.fold(
       (failure) => state = AuthError(failure.message),
       (user) {
@@ -260,6 +263,32 @@ class AuthNotifier extends _$AuthNotifier {
       }
     });
   }
+
+  void syncProfileFields({
+    required String name,
+    required String targetExam,
+    String? avatarUrl,
+  }) {
+    unawaited(_applyProfileFields(name: name, targetExam: targetExam, avatarUrl: avatarUrl));
+  }
+
+  Future<void> _applyProfileFields({
+    required String name,
+    required String targetExam,
+    String? avatarUrl,
+  }) async {
+    final result = await _authRepository.mergeCachedProfileFields(
+      name: name,
+      targetExam: targetExam,
+      avatarUrl: avatarUrl,
+    );
+    result.fold((_) {}, (user) {
+      if (state is AuthAuthenticated) {
+        state = AuthAuthenticated(user);
+      }
+    });
+  }
+
 
   /// Updates cached user after `POST /quiz/submit` or `GET /profile/me` so streak/XP match the server.
   Future<void> applyServerUserStats({required int totalScore, required int streak}) async {

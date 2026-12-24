@@ -51,4 +51,7 @@ class StorageKeys {
 
   /// Epoch ms when the rating dialog was last shown automatically.
   static const String appRatingLastPromptMs = 'app_rating_last_prompt_ms_v1';
+
+  /// When true, user joined or dismissed the Telegram banner on home screen.
+  static const String telegramBannerDismissed = 'telegram_banner_dismissed_v1';
 }

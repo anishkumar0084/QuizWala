@@ -7,6 +7,8 @@ abstract class ShopItemIds {
   static const String timeFreeze = 'time_freeze';
   static const String xpBooster = 'xp_booster';
   static const String streakShield = 'streak_shield';
+  static const String extraQuestionsPack = 'extra_questions_pack';
+  static const String extraBattlesPack = 'extra_battles_pack';
 }
 
 abstract class ShopGemCosts {
@@ -17,6 +19,8 @@ abstract class ShopGemCosts {
   static const int timeFreeze = 10;
   static const int xpBooster = 30;
   static const int streakShield = 25;
+  static const int extraQuestionsPack = 10;
+  static const int extraBattlesPack = 15;
 }
 
 /// Extra seconds added when time-freeze power-up is used.

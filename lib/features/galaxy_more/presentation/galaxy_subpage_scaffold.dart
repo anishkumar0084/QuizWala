@@ -24,33 +24,49 @@ class GalaxySubpageScaffold extends StatelessWidget {
       extendBodyBehindAppBar: true,
       body: GalaxyShellBackground(
         child: SafeArea(
-          bottom: false,
+          bottom: true,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: <Widget>[
               Padding(
                 padding: const EdgeInsets.fromLTRB(6, 4, 8, 8),
-                child: Row(
-                  children: <Widget>[
-                    IconButton(
-                      onPressed: () => context.pop(),
-                      icon: const Icon(Icons.arrow_back_ios_new_rounded, color: QuizGalaxyTokens.textPrimary, size: 20),
-                      tooltip: MaterialLocalizations.of(context).backButtonTooltip,
-                    ),
-                    Expanded(
-                      child: Text(
-                        title,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: GoogleFonts.exo2(
-                          fontSize: 18,
-                          fontWeight: FontWeight.w800,
-                          color: QuizGalaxyTokens.textPrimary,
+                child: SizedBox(
+                  height: 48,
+                  child: Stack(
+                    alignment: Alignment.center,
+                    children: <Widget>[
+                      Positioned(
+                        left: 0,
+                        child: IconButton(
+                          onPressed: () => context.pop(),
+                          icon: const Icon(Icons.arrow_back_ios_new_rounded, color: QuizGalaxyTokens.textPrimary, size: 20),
+                          tooltip: MaterialLocalizations.of(context).backButtonTooltip,
                         ),
                       ),
-                    ),
-                    if (actions != null) ...actions!,
-                  ],
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 48),
+                        child: Text(
+                          title,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          textAlign: TextAlign.center,
+                          style: GoogleFonts.exo2(
+                            fontSize: 18,
+                            fontWeight: FontWeight.w800,
+                            color: QuizGalaxyTokens.textPrimary,
+                          ),
+                        ),
+                      ),
+                      if (actions != null)
+                        Positioned(
+                          right: 0,
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: actions!,
+                          ),
+                        ),
+                    ],
+                  ),
                 ),
               ),
               Expanded(

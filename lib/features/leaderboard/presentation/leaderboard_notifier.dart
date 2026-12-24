@@ -52,7 +52,15 @@ class LeaderboardNotifier extends _$LeaderboardNotifier {
 
     }
 
-    final AuthState auth = ref.watch(authNotifierProvider);
+    ref.listen<AuthState>(authNotifierProvider, (previous, next) {
+      if (previous is! AuthAuthenticated && next is AuthAuthenticated) {
+        Future<void>.microtask(load);
+      } else if (next is AuthUnauthenticated) {
+        state = LeaderboardLoaded(_designDummyEntries());
+      }
+    });
+
+    final AuthState auth = ref.read(authNotifierProvider);
 
     if (auth is AuthAuthenticated) {
 

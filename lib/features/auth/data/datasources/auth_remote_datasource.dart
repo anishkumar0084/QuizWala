@@ -18,6 +18,7 @@ abstract class AuthRemoteDataSource {
     required String name,
     required String email,
     required String password,
+    String? targetExam,
   });
 
   /// Best-effort server revoke; uses [accessToken] in headers (not secure storage).
@@ -29,7 +30,7 @@ abstract class AuthRemoteDataSource {
 
   // ── Social auth ──────────────────────────────────────────────────────────
   /// POST { idToken } → backend verifies with Google, returns JWT.
-  Future<AuthRemoteResult> googleSignIn({required String idToken});
+  Future<AuthRemoteResult> googleSignIn({required String idToken, String? targetExam});
 
   // ── Forgot-password flow ────────────────────────────────────────────────
   /// Step 1: POST { email } → backend sends OTP to email inbox.
@@ -86,6 +87,7 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
     required String name,
     required String email,
     required String password,
+    String? targetExam,
   }) async {
     try {
       final Response<dynamic> res = await _apiClient.post<dynamic>(
@@ -94,6 +96,7 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
           'name': name,
           'email': email,
           'password': password,
+          if (targetExam != null && targetExam.isNotEmpty) 'targetExam': targetExam,
         },
       );
       final data = res.data;
@@ -145,11 +148,14 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
   // ── Social auth ───────────────────────────────────────────────────────────
 
   @override
-  Future<AuthRemoteResult> googleSignIn({required String idToken}) async {
+  Future<AuthRemoteResult> googleSignIn({required String idToken, String? targetExam}) async {
     try {
       final Response<dynamic> res = await _apiClient.post<dynamic>(
         ApiConstants.authGoogle,
-        data: <String, dynamic>{'idToken': idToken},
+        data: <String, dynamic>{
+          'idToken': idToken,
+          if (targetExam != null && targetExam.isNotEmpty) 'targetExam': targetExam,
+        },
       );
       final data = res.data;
       if (data is Map<String, dynamic>) {

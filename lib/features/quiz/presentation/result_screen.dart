@@ -25,6 +25,9 @@ import 'package:nebula_quiz_ai/features/quiz/presentation/quiz_result_args.dart'
 import 'package:nebula_quiz_ai/features/quiz/presentation/quiz_review_item.dart';
 import 'package:nebula_quiz_ai/features/quiz/presentation/widgets/explanation_bottom_sheet.dart';
 import 'package:nebula_quiz_ai/core/widgets/common/galaxy_snackbar.dart';
+import 'package:share_plus/share_plus.dart';
+import 'package:nebula_quiz_ai/core/constants/api_constants.dart';
+import 'package:nebula_quiz_ai/features/home/presentation/widgets/telegram_community_banner.dart';
 import 'package:nebula_quiz_ai/core/widgets/common/qw_button.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -475,6 +478,21 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
                             label: l10n.backToHome,
                             onPressed: () => _goHome(context),
                           ),
+                          const SizedBox(height: AppDimensions.paddingSm),
+                          QwButton(
+                            variant: QwButtonVariant.secondary,
+                            label: Localizations.localeOf(context).languageCode == 'hi'
+                                ? 'दोस्तों को चैलेंज करें 📲'
+                                : 'Challenge Friends 📲',
+                            onPressed: () async {
+                              final String msg = Localizations.localeOf(context).languageCode == 'hi'
+                                  ? '🔥 मैंने QuizWala पर $correct/$total स्कोर किया! क्या आप मेरा स्कोर बीट कर सकते हैं? खेलें: ${ApiConstants.telegramChannelUrl}'
+                                  : '🔥 I just scored $correct/$total on QuizWala! Can you beat my score? Play here: ${ApiConstants.telegramChannelUrl}';
+                              await Share.share(msg);
+                            },
+                          ),
+                          const SizedBox(height: AppDimensions.paddingSm),
+                          const TelegramCommunityBanner(dense: true),
                         ],
                       ),
                     ),

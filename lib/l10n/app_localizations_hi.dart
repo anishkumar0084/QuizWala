@@ -280,16 +280,16 @@ class AppLocalizationsHi extends AppLocalizations {
   String get registerHtmlSignInLink => 'साइन इन';
 
   @override
-  String get termsAgreePrefix => 'मैं सहमत हूँ ';
+  String get termsAgreePrefix => 'मैं ';
 
   @override
-  String get termsTos => 'सेवा की शर्तें';
+  String get termsTos => '';
 
   @override
-  String get termsMiddle => ' और ';
+  String get termsMiddle => '';
 
   @override
-  String get termsPrivacy => 'गोपनीयता नीति';
+  String get termsPrivacy => 'गोपनीयता नीति से सहमत हूँ';
 
   @override
   String get forgotHtmlTitle => 'पासवर्ड भूल गए';
@@ -1098,16 +1098,19 @@ class AppLocalizationsHi extends AppLocalizations {
   String get profileSectionSettingsGalaxy => 'सेटिंग्स';
 
   @override
+  String get profileSectionShopAndPremium => 'शॉप और प्रीमियम';
+
+  @override
   String get profileSettingsPreferences => 'प्राथमिकताएँ';
 
   @override
   String get profileSettingsSound => 'ध्वनि प्रभाव';
 
   @override
-  String get profileSettingsPrivacy => 'गोपनीयता';
+  String get profileSettingsPrivacy => 'गोपनीयता नीति';
 
   @override
-  String get profileSettingsShare => 'प्रोफ़ाइल शेयर करें';
+  String get profileSettingsShare => 'ऐप शेयर करें';
 
   @override
   String get profileSettingsComingSoon => 'जल्द आ रहा है';
@@ -1173,6 +1176,16 @@ class AppLocalizationsHi extends AppLocalizations {
   String get logout => 'लॉग आउट';
 
   @override
+  String get logoutConfirmTitle => 'लॉग आउट करें';
+
+  @override
+  String get logoutConfirmMessage =>
+      'क्या आप लॉग आउट करना चाहते हैं? अपनी प्रगति को एक्सेस करने के लिए आपको फिर से साइन इन करना होगा।';
+
+  @override
+  String get logoutConfirmButton => 'लॉग आउट';
+
+  @override
   String get difficultyEasy => 'आसान';
 
   @override
@@ -1213,7 +1226,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get validationName => 'अपना नाम दर्ज करें';
 
   @override
-  String get validationTermsRequired => 'जारी रखने के लिए शर्तें स्वीकार करें';
+  String get validationTermsRequired =>
+      'जारी रखने के लिए गोपनीयता नीति स्वीकार करें';
 
   @override
   String get navBattleLabel => 'बैटल';
@@ -1221,10 +1235,6 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get galaxyMoreComingBody =>
       'यह हिस्सा HTML प्रोटotype जैसा है। APIs और भुगतान बाद में जोड़ें।';
-
-  @override
-  String get galaxyUiStaticHint =>
-      'स्टैटिक UI — लाइव डेटा और भुगतान के लिए API जोड़ें।';
 
   @override
   String get shopWeekendSale => 'वीकेंड सेल · 50% तक छूट';
@@ -1628,19 +1638,35 @@ class AppLocalizationsHi extends AppLocalizations {
   String get subProPrice => '₹199 / महीना';
 
   @override
-  String get subBulletPrem1 => 'असीमित प्रश्न';
+  String get subBulletPrem1 => 'असीमित प्रश्न (50,000+ AI-निर्मित क्विज़)';
 
   @override
-  String get subBulletPrem2 => 'सभी विषय';
+  String get subBulletPrem2 => 'सभी विषयों और श्रेणियों को अनलॉक करें';
 
   @override
-  String get subBulletPrem3 => 'प्राथमिकता लीडरबोर्ड';
+  String get subBulletPrem3 => 'वैश्विक लीडरबोर्ड पर प्राथमिकता स्थान';
 
   @override
-  String get subBulletPro1 => 'प्रीमियम की सब कुछ';
+  String get subBulletPrem4 => 'बिना किसी विज्ञापन के सीखें (विज्ञापन-मुक्त)';
 
   @override
-  String get subBulletPro2 => '2× XP बूस्टर (जब चालू)';
+  String get subBulletPrem5 => 'दोस्तों के साथ असीमित दैनिक लाइव बैटल';
+
+  @override
+  String get subBulletPro1 => 'प्रीमियम प्लान की सभी सुविधाएं शामिल';
+
+  @override
+  String get subBulletPro2 => '2× XP बूस्टर (दोगुनी तेजी से लेवल अप करें)';
+
+  @override
+  String get subBulletPro3 => 'प्रोफ़ाइल पर विशेष प्रो सत्यापित (Verified) बैज';
+
+  @override
+  String get subBulletPro4 => 'नए गेम मोड और कस्टम थीम तक शुरुआती पहुंच';
+
+  @override
+  String get subBulletPro5 =>
+      'गहन प्रदर्शन विश्लेषण और गलतियों की विस्तृत समीक्षा';
 
   @override
   String get shareInviteCopyBody =>
@@ -1668,7 +1694,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get languageTitle => 'भाषा';
 
   @override
-  String get termsScreenTitle => 'नियम और गोपनीयता';
+  String get termsScreenTitle => 'गोपनीयता नीति';
 
   @override
   String get helpScreenTitle => 'मदद व प्रश्न';
@@ -1753,5 +1779,60 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get forceUpdateLinkCopied =>
-      'लिंक कॉपी हो गया — Play Store या ब्राउज़र में खोलें।';
+      'लिंक कॉपी हो गया — Play Store या ब्राउज़र में खोलें.';
+
+  @override
+  String get limitOutOfLivesTitle => 'हार्ट्स समाप्त! ❤️';
+
+  @override
+  String get limitOutOfLivesMessage =>
+      'प्रैक्टिस करने के लिए कम से कम 1 हार्ट चाहिए। असीमित लाइव्स के लिए प्रीमियम लें, या तुरंत जेम्स से रिफिल करें।';
+
+  @override
+  String get limitOutOfLivesUpgrade => 'Premium लें 👑';
+
+  @override
+  String get limitOutOfLivesWatchAd => 'विज्ञापन देखें (1 Life) 📺';
+
+  @override
+  String get limitOutOfLivesGems => 'लाइव्स रीफिल (20 Gems) 💎';
+
+  @override
+  String get limitQuestionsTitle => 'दैनिक सीमा समाप्त! 🛑';
+
+  @override
+  String get limitQuestionsMessage =>
+      'आपने आज के 20 मुफ्त प्रश्नों की प्रैक्टिस सीमा पूरी कर ली है। असीमित प्रैक्टिस के लिए प्रीमियम लें, या जेम्स से एक्स्ट्रा प्रश्न जोड़ें।';
+
+  @override
+  String get limitQuestionsUpgrade => 'Premium में अपग्रेड करें 👑';
+
+  @override
+  String get limitQuestionsGems => '+10 प्रश्न पाएं (10 Gems) 💎';
+
+  @override
+  String get limitQuestionsNeedGems => '10 जेम्स चाहिए 💎';
+
+  @override
+  String get limitBattlesTitle => 'दैनिक बैटल सीमा समाप्त! ⚔️';
+
+  @override
+  String get limitBattlesMessage =>
+      'आपने आज की 2 लाइव बैटल्स की सीमा पूरी कर ली है। असीमित बैटल्स के लिए प्रीमियम लें, या जेम्स से एक्स्ट्रा बैटल जोड़ें।';
+
+  @override
+  String get limitBattlesUpgrade => 'Premium में अपग्रेड करें 👑';
+
+  @override
+  String get limitBattlesGems => '+2 बैटल्स पाएं (15 Gems) 💎';
+
+  @override
+  String get limitBattlesNeedGems => '15 जेम्स चाहिए 💎';
+
+  @override
+  String get limitGemsRefilled => 'रीफिल सफल रहा!';
+
+  @override
+  String get limitGemsNotEnough =>
+      'जेम्स की कमी है। कृपया जेम शॉप से जेम्स खरीदें।';
 }

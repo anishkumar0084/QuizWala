@@ -28,7 +28,7 @@ class ApiConstants {
       ? 'https://quizapi.apncodix.com/v1'
       : String.fromEnvironment(
           'API_BASE_URL',
-          defaultValue: 'http://10.72.132.225:3001/v1',
+          defaultValue: 'http://192.168.29.28:3001/v1',
         );
 
   static const String login = '/auth/login';
@@ -100,9 +100,17 @@ class ApiConstants {
   static const String paymentsOrders = '/payments/orders';
   static const String paymentsTestComplete = '/payments/test-complete';
 
+  // ── Monetization ─────────────────────────────────────────────────────────
+  static const String monetizationNudge = '/monetization/nudge';
+  static const String monetizationTrack = '/monetization/track';
+
   // ── RevenueCat Config ──────────────────────────────────────────────────
   /// RevenueCat Public API Key for Android. Replace with real key from RevenueCat dashboard.
   static const String revenueCatApiKeyAndroid = 'goog_AbhqATFFpagmymUFOASkwzImldm';
   /// RevenueCat Public API Key for iOS. Replace with real key from RevenueCat dashboard.
   static const String revenueCatApiKeyIOS = 'appl_placeholder_api_key';
+
+  // ── Community Links ──────────────────────────────────────────────────────
+  /// Official Telegram Community channel for quizzes, notes, and announcements.
+  static const String telegramChannelUrl = 'https://t.me/nebulaquizai';
 }

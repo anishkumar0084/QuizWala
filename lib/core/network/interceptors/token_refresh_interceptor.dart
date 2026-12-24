@@ -2,7 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:nebula_quiz_ai/core/constants/api_constants.dart';
 import 'package:nebula_quiz_ai/core/network/token_refresh_service.dart';
 
-/// Added after [ErrorInterceptor] so Dio invokes this [onError] before [ErrorInterceptor]'s.
+/// Registered before [ErrorInterceptor] so on 401 it refreshes the token and retries cleanly.
 /// On 401, attempts one token refresh and retries the request; otherwise forwards the error.
 class TokenRefreshInterceptor extends Interceptor {
   TokenRefreshInterceptor({

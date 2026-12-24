@@ -3,17 +3,19 @@ import 'dart:io' show Platform;
 
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:share_plus/share_plus.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:nebula_quiz_ai/app/theme/app_gradients.dart';
 import 'package:nebula_quiz_ai/app/theme/quiz_galaxy_tokens.dart';
 import 'package:nebula_quiz_ai/core/app_rating/rate_app_dialog.dart';
 import 'package:nebula_quiz_ai/core/constants/feature_flags.dart';
+import 'package:nebula_quiz_ai/features/profile/presentation/widgets/logout_confirm_dialog.dart';
+import 'package:nebula_quiz_ai/core/constants/api_constants.dart';
 import 'package:nebula_quiz_ai/core/constants/storage_keys.dart';
 import 'package:nebula_quiz_ai/core/providers/dependency_providers.dart';
-import 'package:nebula_quiz_ai/core/widgets/common/galaxy_snackbar.dart';
 import 'package:nebula_quiz_ai/l10n/app_localizations.dart';
 
 /// HTML `.settings-card` — notifications (daily reminder), placeholders, logout row.
@@ -42,6 +44,10 @@ class _GalaxyProfileSettingsCardState extends ConsumerState<GalaxyProfileSetting
   Widget build(BuildContext context) {
     final AppLocalizations l10n = AppLocalizations.of(context);
     final bool mobile = !kIsWeb && (Platform.isAndroid || Platform.isIOS);
+    final bool shopEnabled = ref.watch(adRuntimeConfigProvider).shopEnabled;
+    final bool premiumEnabled = FeatureFlags.premiumSubscriptionEnabled ||
+        ref.watch(adRuntimeConfigProvider).premiumSubscriptionEnabled;
+    final bool showShopSection = shopEnabled || premiumEnabled;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
@@ -90,15 +96,6 @@ class _GalaxyProfileSettingsCardState extends ConsumerState<GalaxyProfileSetting
               label: l10n.profileSettingsStats,
               onTap: () => context.push('/home/stats'),
             ),
-            if (ref.watch(adRuntimeConfigProvider).shopEnabled) ...<Widget>[
-              const _SettingsDivider(),
-              _GalaxyArrowSetRow(
-                emoji: '💎',
-                emojiBg: const Color(0x33F59E0B),
-                label: l10n.profileSettingsShop,
-                onTap: () => context.push('/home/shop'),
-              ),
-            ],
             const _SettingsDivider(),
             _GalaxyArrowSetRow(
               emoji: '🏅',
@@ -109,32 +106,65 @@ class _GalaxyProfileSettingsCardState extends ConsumerState<GalaxyProfileSetting
           ],
         ),
 
-        // Section 3: Help & Support
+        // Section 3: Shop & Premium
+        if (showShopSection) ...<Widget>[
+          _SettingsSection(
+            title: l10n.profileSectionShopAndPremium,
+            children: <Widget>[
+              if (shopEnabled)
+                _GalaxyArrowSetRow(
+                  emoji: '💎',
+                  emojiBg: const Color(0x33F59E0B),
+                  label: l10n.profileSettingsShop,
+                  onTap: () => context.push('/home/shop'),
+                ),
+              if (shopEnabled && premiumEnabled) const _SettingsDivider(),
+              if (premiumEnabled)
+                _GalaxyArrowSetRow(
+                  emoji: '💳',
+                  emojiBg: const Color(0x33A855F7),
+                  label: l10n.profileSettingsSubscription,
+                  onTap: () => context.push('/home/subscription'),
+                ),
+            ],
+          ),
+        ],
+
+        // Section 4: Help & Support
         _SettingsSection(
           title: l10n.profileSettingsHelp,
           children: <Widget>[
+            _GalaxyArrowSetRow(
+              emoji: '✈️',
+              emojiBg: const Color(0x330288D1),
+              label: Localizations.localeOf(context).languageCode == 'hi'
+                  ? 'ऑफिशियल टेलीग्राम कम्युनिटी'
+                  : 'Official Telegram Community',
+              onTap: () async {
+                final Uri url = Uri.parse(ApiConstants.telegramChannelUrl);
+                if (await canLaunchUrl(url)) {
+                  await launchUrl(url, mode: LaunchMode.externalApplication);
+                }
+              },
+            ),
+            const _SettingsDivider(),
             _GalaxyArrowSetRow(
               emoji: '🆘',
               emojiBg: const Color(0x3310B981),
               label: l10n.profileSettingsHelp,
               onTap: () => context.push('/home/help'),
             ),
-            if (FeatureFlags.premiumSubscriptionEnabled ||
-                ref.watch(adRuntimeConfigProvider).premiumSubscriptionEnabled) ...<Widget>[
-              const _SettingsDivider(),
-              _GalaxyArrowSetRow(
-                emoji: '💳',
-                emojiBg: const Color(0x33A855F7),
-                label: l10n.profileSettingsSubscription,
-                onTap: () => context.push('/home/subscription'),
-              ),
-            ],
             const _SettingsDivider(),
             _GalaxyArrowSetRow(
               emoji: '🔒',
               emojiBg: const Color(0x3310B981),
               label: l10n.profileSettingsPrivacy,
-              onTap: () => context.push('/home/terms'),
+              onTap: () async {
+                final Uri url = Uri.parse('https://apncodix.com/site/nebulaquiz-ai');
+                if (await canLaunchUrl(url)) {
+                  await launchUrl(url, mode: LaunchMode.externalApplication);
+                }
+              },
             ),
             const _SettingsDivider(),
             _GalaxyArrowSetRow(
@@ -142,10 +172,9 @@ class _GalaxyProfileSettingsCardState extends ConsumerState<GalaxyProfileSetting
               emojiBg: const Color(0x33EC4899),
               label: l10n.profileSettingsShare,
               onTap: () async {
-                await Clipboard.setData(ClipboardData(text: l10n.shareInviteCopyBody));
-                if (context.mounted) {
-                  showGalaxySnackBar(context, l10n.shareProfileCopied);
-                }
+                const String downloadUrl = 'https://apncodix.com/site/nebulaquiz-ai';
+                final String shareMessage = '${l10n.shareInviteCopyBody} $downloadUrl';
+                await Share.share(shareMessage);
               },
             ),
             const _SettingsDivider(),
@@ -169,9 +198,12 @@ class _GalaxyProfileSettingsCardState extends ConsumerState<GalaxyProfileSetting
               onTap: widget.saving
                   ? null
                   : () async {
-                      await ref.read(authNotifierProvider.notifier).logout();
-                      if (context.mounted) {
-                        context.go('/home');
+                      final bool? confirm = await showLogoutConfirmDialog(context);
+                      if (confirm == true) {
+                        await ref.read(authNotifierProvider.notifier).logout();
+                        if (context.mounted) {
+                          context.go('/home');
+                        }
                       }
                     },
             ),

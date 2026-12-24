@@ -55,6 +55,11 @@ GoRouter createAppRouter(Ref ref, Listenable refreshListenable) {
           !FeatureFlags.globalSearchEnabled) {
         return '/home';
       }
+      if (path == '/home/subscription' &&
+          !remote.premiumSubscriptionEnabled &&
+          !FeatureFlags.premiumSubscriptionEnabled) {
+        return '/home';
+      }
 
       final bool publicAuthScreens = path == '/login' ||
           path == '/register' ||
@@ -132,7 +137,10 @@ GoRouter createAppRouter(Ref ref, Listenable refreshListenable) {
       ),
       ShellRoute(
         builder: (BuildContext context, GoRouterState state, Widget child) {
-          return HomeShell(child: child);
+          return HomeShell(
+            location: state.uri.path,
+            child: child,
+          );
         },
         routes: <RouteBase>[
           GoRoute(
@@ -143,24 +151,28 @@ GoRouter createAppRouter(Ref ref, Listenable refreshListenable) {
             routes: <RouteBase>[
               GoRoute(
                 path: 'quiz/:categoryId',
+                parentNavigatorKey: appRootNavigatorKey,
                 pageBuilder: (BuildContext context, GoRouterState state) {
                   return _fadeSlidePage(state: state, child: const QuizScreen());
                 },
               ),
               GoRoute(
                 path: 'daily-quiz',
+                parentNavigatorKey: appRootNavigatorKey,
                 pageBuilder: (BuildContext context, GoRouterState state) {
                   return _fadeSlidePage(state: state, child: const QuizScreen());
                 },
               ),
               GoRoute(
                 path: 'practice-mistakes',
+                parentNavigatorKey: appRootNavigatorKey,
                 pageBuilder: (BuildContext context, GoRouterState state) {
                   return _fadeSlidePage(state: state, child: const QuizScreen());
                 },
               ),
               GoRoute(
                 path: 'friend-quiz',
+                parentNavigatorKey: appRootNavigatorKey,
                 pageBuilder: (BuildContext context, GoRouterState state) {
                   final Object? extra = state.extra;
                   if (extra is! FriendQuizLaunchArgs) {
@@ -176,6 +188,7 @@ GoRouter createAppRouter(Ref ref, Listenable refreshListenable) {
               ),
               GoRoute(
                 path: 'result',
+                parentNavigatorKey: appRootNavigatorKey,
                 pageBuilder: (BuildContext context, GoRouterState state) {
                   return _fadeSlidePage(state: state, child: const ResultScreen());
                 },
@@ -206,42 +219,49 @@ GoRouter createAppRouter(Ref ref, Listenable refreshListenable) {
               ),
               GoRoute(
                 path: 'settings',
+                parentNavigatorKey: appRootNavigatorKey,
                 pageBuilder: (BuildContext context, GoRouterState state) {
                   return _fadeSlidePage(state: state, child: const SettingsGalaxyPage());
                 },
               ),
               GoRoute(
                 path: 'notifications',
+                parentNavigatorKey: appRootNavigatorKey,
                 pageBuilder: (BuildContext context, GoRouterState state) {
                   return _fadeSlidePage(state: state, child: const NotificationsScreen());
                 },
               ),
               GoRoute(
                 path: 'shop',
+                parentNavigatorKey: appRootNavigatorKey,
                 pageBuilder: (BuildContext context, GoRouterState state) {
                   return _fadeSlidePage(state: state, child: const ShopGalaxyPage());
                 },
               ),
               GoRoute(
                 path: 'search',
+                parentNavigatorKey: appRootNavigatorKey,
                 pageBuilder: (BuildContext context, GoRouterState state) {
                   return _fadeSlidePage(state: state, child: const SearchGalaxyPage());
                 },
               ),
               GoRoute(
                 path: 'achievements',
+                parentNavigatorKey: appRootNavigatorKey,
                 pageBuilder: (BuildContext context, GoRouterState state) {
                   return _fadeSlidePage(state: state, child: const AchievementsGalaxyPage());
                 },
               ),
               GoRoute(
                 path: 'stats',
+                parentNavigatorKey: appRootNavigatorKey,
                 pageBuilder: (BuildContext context, GoRouterState state) {
                   return _fadeSlidePage(state: state, child: const StatsGalaxyPage());
                 },
               ),
               GoRoute(
                 path: 'friend-profile/:userId',
+                parentNavigatorKey: appRootNavigatorKey,
                 pageBuilder: (BuildContext context, GoRouterState state) {
                   final String userId = state.pathParameters['userId'] ?? '';
                   return _fadeSlidePage(state: state, child: FriendProfileGalaxyPage(userId: userId));
@@ -249,42 +269,46 @@ GoRouter createAppRouter(Ref ref, Listenable refreshListenable) {
               ),
               GoRoute(
                 path: 'live-battle',
+                parentNavigatorKey: appRootNavigatorKey,
                 pageBuilder: (BuildContext context, GoRouterState state) {
                   return _fadeSlidePage(state: state, child: const LiveBattlePlayScreen());
                 },
               ),
               GoRoute(
                 path: 'language',
+                parentNavigatorKey: appRootNavigatorKey,
                 pageBuilder: (BuildContext context, GoRouterState state) {
                   return _fadeSlidePage(state: state, child: const LanguageGalaxyPage());
                 },
               ),
               GoRoute(
                 path: 'terms',
+                parentNavigatorKey: appRootNavigatorKey,
                 pageBuilder: (BuildContext context, GoRouterState state) {
                   return _fadeSlidePage(state: state, child: const TermsGalaxyPage());
                 },
               ),
               GoRoute(
                 path: 'help',
+                parentNavigatorKey: appRootNavigatorKey,
                 pageBuilder: (BuildContext context, GoRouterState state) {
                   return _fadeSlidePage(state: state, child: const HelpGalaxyPage());
                 },
               ),
               GoRoute(
                 path: 'edit-profile',
+                parentNavigatorKey: appRootNavigatorKey,
                 pageBuilder: (BuildContext context, GoRouterState state) {
                   return _fadeSlidePage(state: state, child: const EditProfileGalaxyPage());
                 },
               ),
-      if (FeatureFlags.premiumSubscriptionEnabled ||
-          ref.read(adRuntimeConfigProvider).premiumSubscriptionEnabled)
-        GoRoute(
-                  path: 'subscription',
-                  pageBuilder: (BuildContext context, GoRouterState state) {
-                    return _fadeSlidePage(state: state, child: const SubscriptionGalaxyPage());
-                  },
-                ),
+              GoRoute(
+                path: 'subscription',
+                parentNavigatorKey: appRootNavigatorKey,
+                pageBuilder: (BuildContext context, GoRouterState state) {
+                  return _fadeSlidePage(state: state, child: const SubscriptionGalaxyPage());
+                },
+              ),
             ],
           ),
         ],

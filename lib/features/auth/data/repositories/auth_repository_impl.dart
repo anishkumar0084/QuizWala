@@ -51,9 +51,10 @@ class AuthRepositoryImpl implements AuthRepository {
     required String name,
     required String email,
     required String password,
+    String? targetExam,
   }) async {
     try {
-      final result = await _remote.register(name: name, email: email, password: password);
+      final result = await _remote.register(name: name, email: email, password: password, targetExam: targetExam);
       await _local.cacheToken(result.token);
       if (result.refreshToken != null && result.refreshToken!.isNotEmpty) {
         await _local.cacheRefreshToken(result.refreshToken!);
@@ -129,11 +130,14 @@ class AuthRepositoryImpl implements AuthRepository {
           await _local.clearUser();
           return const Right(null);
         }
-        final bool refreshed = await _tokenRefresh.refreshAccessToken();
-        if (!refreshed) {
+        final TokenRefreshStatus status = await _tokenRefresh.refreshWithStatus();
+        if (status == TokenRefreshStatus.invalidToken) {
           await _local.clearToken();
           await _local.clearUser();
           return const Right(null);
+        } else if (status == TokenRefreshStatus.networkError) {
+          final user = await _local.getCachedUser();
+          return Right(user);
         }
         token = await _local.getToken();
         if (token == null || isAccessTokenExpiredOrInvalid(token)) {
@@ -214,9 +218,9 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   @override
-  Future<Either<Failure, UserEntity>> googleSignIn(String idToken) async {
+  Future<Either<Failure, UserEntity>> googleSignIn(String idToken, {String? targetExam}) async {
     try {
-      final result = await _remote.googleSignIn(idToken: idToken);
+      final result = await _remote.googleSignIn(idToken: idToken, targetExam: targetExam);
       await _local.cacheToken(result.token);
       if (result.refreshToken != null && result.refreshToken!.isNotEmpty) {
         await _local.cacheRefreshToken(result.refreshToken!);

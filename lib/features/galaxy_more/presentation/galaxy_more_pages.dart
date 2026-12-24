@@ -1,4 +1,5 @@
 import 'dart:async' show Timer, unawaited;
+import 'package:url_launcher/url_launcher.dart';
 
 import 'package:nebula_quiz_ai/features/profile/presentation/profile_notifier.dart';
 import 'package:cached_network_image/cached_network_image.dart';
@@ -30,10 +31,13 @@ import 'package:nebula_quiz_ai/features/search/domain/entities/search_entities.d
 import 'package:nebula_quiz_ai/features/search/presentation/search_providers.dart';
 import 'package:nebula_quiz_ai/features/profile/presentation/state/profile_state.dart';
 import 'package:nebula_quiz_ai/features/profile/presentation/widgets/achievement_tile_widget.dart';
+import 'package:nebula_quiz_ai/features/home/domain/entities/category_entity.dart';
+import 'package:nebula_quiz_ai/features/battle/presentation/battle_live_notifier.dart';
+import 'package:nebula_quiz_ai/core/network/api_client.dart';
+import 'package:nebula_quiz_ai/features/home/presentation/home_notifier.dart';
+import 'package:nebula_quiz_ai/features/home/presentation/state/home_state.dart';
 import 'package:nebula_quiz_ai/features/galaxy_more/presentation/galaxy_subpage_scaffold.dart';
 import 'package:nebula_quiz_ai/l10n/app_localizations.dart';
-
-String _hint(AppLocalizations l10n) => l10n.galaxyUiStaticHint;
 
 /// Gem shop — rewarded ads for gems; IAP packs deferred to a later release.
 class ShopGalaxyPage extends ConsumerStatefulWidget {
@@ -105,161 +109,220 @@ class _ShopGalaxyPageState extends ConsumerState<ShopGalaxyPage> {
       }
     }
 
-    return GalaxySubpageScaffold(
-      title: l10n.shopTitle,
-      body: ListView(
-        children: <Widget>[
-          if (profileState is ProfileLoaded)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 12),
-              child: Text(
-                l10n.shopGemsBalance(gems),
-                style: GoogleFonts.exo2(fontWeight: FontWeight.w800, color: QuizGalaxyTokens.cyan),
+    final bool isHi = Localizations.localeOf(context).languageCode == 'hi';
+
+    return DefaultTabController(
+      length: 2,
+      child: GalaxySubpageScaffold(
+        title: l10n.shopTitle,
+        body: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: <Widget>[
+            if (profileState is ProfileLoaded)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 12),
+                child: Text(
+                  l10n.shopGemsBalance(gems),
+                  style: GoogleFonts.exo2(fontWeight: FontWeight.w800, color: QuizGalaxyTokens.cyan),
+                ),
               ),
-            ),
-          GalaxyMoreGlassCard(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: <Widget>[
-                Text(
-                  l10n.shopWatchAdForGems,
-                  style: GoogleFonts.exo2(fontWeight: FontWeight.w800, color: QuizGalaxyTokens.textPrimary),
-                ),
-                const SizedBox(height: 12),
-                FilledButton.icon(
-                  onPressed: () => unawaited(
-                    runRewardedAdForGems(
-                      context: context,
-                      ref: ref,
-                      placement: AdPlacementPolicy.rewardedShopGems,
-                    ),
-                  ),
-                  icon: const Icon(Icons.play_circle_outline_rounded),
-                  label: Text(l10n.rewardedAdButton),
-                ),
+            TabBar(
+              labelStyle: GoogleFonts.exo2(fontWeight: FontWeight.w800, fontSize: 13),
+              unselectedLabelStyle: GoogleFonts.exo2(fontWeight: FontWeight.w800, fontSize: 13),
+              indicatorColor: QuizGalaxyTokens.cyan,
+              labelColor: QuizGalaxyTokens.textPrimary,
+              unselectedLabelColor: QuizGalaxyTokens.textMuted,
+              dividerColor: Colors.transparent,
+              tabs: <Widget>[
+                Tab(text: isHi ? 'रत्न खरीदें' : 'Buy Gems'),
+                Tab(text: isHi ? 'रत्न का उपयोग' : 'Use Gems'),
               ],
             ),
-          ),
-          const SizedBox(height: 16),
-          Text(
-            l10n.shopLivesHeader,
-            style: GoogleFonts.exo2(fontSize: 12, fontWeight: FontWeight.w800, color: QuizGalaxyTokens.textMuted),
-          ),
-          const SizedBox(height: 8),
-          Material(
-            color: Colors.transparent,
-            child: InkWell(
-              borderRadius: BorderRadius.circular(QuizGalaxyTokens.radiusCard),
-              onTap: busy ? null : () => unawaited(_buy(ShopItemIds.livesRefill)),
-              child: GalaxyMoreGlassCard(
-                child: Row(
-                  children: <Widget>[
-                    const Text('❤️', style: TextStyle(fontSize: 28)),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: <Widget>[
-                          Text(l10n.shopRefill5Lives, style: GoogleFonts.exo2(fontWeight: FontWeight.w800, color: QuizGalaxyTokens.textPrimary)),
-                          Text(l10n.shopRefillPrice, style: const TextStyle(color: QuizGalaxyTokens.textMuted, fontSize: 12)),
-                        ],
+            const SizedBox(height: 12),
+            Expanded(
+              child: TabBarView(
+                children: <Widget>[
+                  // Tab 1: Buy Gems
+                  ListView(
+                    padding: const EdgeInsets.only(bottom: 24),
+                    children: <Widget>[
+                      GalaxyMoreGlassCard(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: <Widget>[
+                            Text(
+                              l10n.shopWatchAdForGems,
+                              style: GoogleFonts.exo2(fontWeight: FontWeight.w800, color: QuizGalaxyTokens.textPrimary),
+                            ),
+                            const SizedBox(height: 12),
+                            FilledButton.icon(
+                              onPressed: () => unawaited(
+                                runRewardedAdForGems(
+                                  context: context,
+                                  ref: ref,
+                                  placement: AdPlacementPolicy.rewardedShopGems,
+                                ),
+                              ),
+                              icon: const Icon(Icons.play_circle_outline_rounded),
+                              label: Text(l10n.rewardedAdButton),
+                            ),
+                          ],
+                        ),
                       ),
-                    ),
-                    if (_purchasingItemId == ShopItemIds.livesRefill)
-                      const SizedBox(
-                        width: 20,
-                        height: 20,
-                        child: CircularProgressIndicator(strokeWidth: 2, color: QuizGalaxyTokens.cyan),
-                      )
-                    else
-                      Icon(Icons.arrow_forward_ios_rounded, size: 14, color: QuizGalaxyTokens.cyan.withValues(alpha: 0.8)),
-                  ],
-                ),
+                      const SizedBox(height: 16),
+                      Text(
+                        l10n.shopGemPacks,
+                        style: GoogleFonts.exo2(fontSize: 12, fontWeight: FontWeight.w800, color: QuizGalaxyTokens.textMuted),
+                      ),
+                      const SizedBox(height: 8),
+                      if (!payments.hasAnyPaymentMethod)
+                        Text(
+                          l10n.shopGemPacksComingSoon,
+                          style: const TextStyle(color: QuizGalaxyTokens.textMuted, height: 1.45, fontSize: 12),
+                        )
+                      else if (packs.isEmpty)
+                        Text(
+                          l10n.shopGemPacksComingSoon,
+                          style: const TextStyle(color: QuizGalaxyTokens.textMuted, height: 1.45, fontSize: 12),
+                        )
+                      else
+                        ...packs.asMap().entries.map((MapEntry<int, GemPackConfig> e) {
+                          final GemPackConfig pack = e.value;
+                          final String emoji = e.key == 0 ? '💎' : e.key == 1 ? '💎💎' : '💎💎💎';
+                          return _GemRow(
+                            emoji: emoji,
+                            title: pack.label ?? '${pack.gems} Gems',
+                            price: '₹${pack.priceInr}',
+                            highlight: e.key == 1,
+                            loading: _purchasingGemPackId == pack.id,
+                            onTap: () => unawaited(buyGemPack(pack.id)),
+                          );
+                        }),
+                      if (payments.paymentsTestMode && payments.hasAnyPaymentMethod)
+                        Padding(
+                          padding: const EdgeInsets.only(top: 8),
+                          child: Text(
+                            l10n.shopTestModeNote,
+                            style: const TextStyle(color: QuizGalaxyTokens.textMuted, fontSize: 11, height: 1.4),
+                          ),
+                        )
+                      else if (payments.razorpayEnabled && payments.hasAnyPaymentMethod)
+                        Padding(
+                          padding: const EdgeInsets.only(top: 8),
+                          child: Text(
+                            l10n.shopBuyWebNote,
+                            style: const TextStyle(color: QuizGalaxyTokens.textMuted, fontSize: 11, height: 1.4),
+                          ),
+                        ),
+                      const SizedBox(height: 16),
+                      const AdBannerSlot(placement: AdPlacementPolicy.bannerShop),
+                    ],
+                  ),
+                  // Tab 2: Use Gems
+                  ListView(
+                    padding: const EdgeInsets.only(bottom: 24),
+                    children: <Widget>[
+                      Text(
+                        l10n.shopLivesHeader,
+                        style: GoogleFonts.exo2(fontSize: 12, fontWeight: FontWeight.w800, color: QuizGalaxyTokens.textMuted),
+                      ),
+                      const SizedBox(height: 8),
+                      Material(
+                        color: Colors.transparent,
+                        child: InkWell(
+                          borderRadius: BorderRadius.circular(QuizGalaxyTokens.radiusCard),
+                          onTap: busy ? null : () => unawaited(_buy(ShopItemIds.livesRefill)),
+                          child: GalaxyMoreGlassCard(
+                            child: Row(
+                              children: <Widget>[
+                                const Text('❤️', style: TextStyle(fontSize: 28)),
+                                const SizedBox(width: 12),
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: <Widget>[
+                                      Text(l10n.shopRefill5Lives, style: GoogleFonts.exo2(fontWeight: FontWeight.w800, color: QuizGalaxyTokens.textPrimary)),
+                                      Text(l10n.shopRefillPrice, style: const TextStyle(color: QuizGalaxyTokens.textMuted, fontSize: 12)),
+                                    ],
+                                  ),
+                                ),
+                                if (_purchasingItemId == ShopItemIds.livesRefill)
+                                  const SizedBox(
+                                    width: 20,
+                                    height: 20,
+                                    child: CircularProgressIndicator(strokeWidth: 2, color: QuizGalaxyTokens.cyan),
+                                  )
+                                else
+                                  Icon(Icons.arrow_forward_ios_rounded, size: 14, color: QuizGalaxyTokens.cyan.withValues(alpha: 0.8)),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 16),
+                      Text(
+                        l10n.shopPowerupsHeader,
+                        style: GoogleFonts.exo2(fontSize: 12, fontWeight: FontWeight.w800, color: QuizGalaxyTokens.textMuted),
+                      ),
+                      const SizedBox(height: 8),
+                      _ShopPowerRow(
+                        title: l10n.shopPower5050,
+                        price: l10n.shopPower5050Price,
+                        owned: inv.fiftyFifty,
+                        loading: _purchasingItemId == ShopItemIds.fiftyFifty,
+                        onTap: busy ? null : () => unawaited(_buy(ShopItemIds.fiftyFifty)),
+                      ),
+                      _ShopPowerRow(
+                        title: l10n.shopPowerFreeze,
+                        price: l10n.shopPowerFreezePrice,
+                        owned: inv.timeFreeze,
+                        loading: _purchasingItemId == ShopItemIds.timeFreeze,
+                        onTap: busy ? null : () => unawaited(_buy(ShopItemIds.timeFreeze)),
+                      ),
+                      _ShopPowerRow(
+                        title: l10n.shopPowerXp,
+                        price: l10n.shopPowerXpPrice,
+                        badge: l10n.shopPopularBadge,
+                        owned: inv.xpBooster,
+                        loading: _purchasingItemId == ShopItemIds.xpBooster,
+                        onTap: busy ? null : () => unawaited(_buy(ShopItemIds.xpBooster)),
+                      ),
+                      _ShopPowerRow(
+                        title: l10n.shopPowerShield,
+                        price: l10n.shopPowerShieldPrice,
+                        owned: inv.streakShield,
+                        loading: _purchasingItemId == ShopItemIds.streakShield,
+                        onTap: busy ? null : () => unawaited(_buy(ShopItemIds.streakShield)),
+                      ),
+                      const SizedBox(height: 16),
+                      Text(
+                        isHi ? 'दैनिक सीमा बूस्ट' : 'Daily Limit Boosts',
+                        style: GoogleFonts.exo2(fontSize: 12, fontWeight: FontWeight.w800, color: QuizGalaxyTokens.textMuted),
+                      ),
+                      const SizedBox(height: 8),
+                      _ShopPowerRow(
+                        title: isHi ? '+10 अतिरिक्त प्रश्न' : '+10 Extra Questions',
+                        price: '10 Gems',
+                        owned: 0,
+                        loading: _purchasingItemId == ShopItemIds.extraQuestionsPack,
+                        onTap: busy ? null : () => unawaited(_buy(ShopItemIds.extraQuestionsPack)),
+                      ),
+                      _ShopPowerRow(
+                        title: isHi ? '+2 लाइव बैटल' : '+2 Live Battles',
+                        price: '15 Gems',
+                        owned: 0,
+                        loading: _purchasingItemId == ShopItemIds.extraBattlesPack,
+                        onTap: busy ? null : () => unawaited(_buy(ShopItemIds.extraBattlesPack)),
+                      ),
+                      const SizedBox(height: 16),
+                      const AdBannerSlot(placement: AdPlacementPolicy.bannerShop),
+                    ],
+                  ),
+                ],
               ),
             ),
-          ),
-          const SizedBox(height: 16),
-          Text(
-            l10n.shopPowerupsHeader,
-            style: GoogleFonts.exo2(fontSize: 12, fontWeight: FontWeight.w800, color: QuizGalaxyTokens.textMuted),
-          ),
-          const SizedBox(height: 8),
-          _ShopPowerRow(
-            title: l10n.shopPower5050,
-            price: l10n.shopPower5050Price,
-            owned: inv.fiftyFifty,
-            loading: _purchasingItemId == ShopItemIds.fiftyFifty,
-            onTap: busy ? null : () => unawaited(_buy(ShopItemIds.fiftyFifty)),
-          ),
-          _ShopPowerRow(
-            title: l10n.shopPowerFreeze,
-            price: l10n.shopPowerFreezePrice,
-            owned: inv.timeFreeze,
-            loading: _purchasingItemId == ShopItemIds.timeFreeze,
-            onTap: busy ? null : () => unawaited(_buy(ShopItemIds.timeFreeze)),
-          ),
-          _ShopPowerRow(
-            title: l10n.shopPowerXp,
-            price: l10n.shopPowerXpPrice,
-            badge: l10n.shopPopularBadge,
-            owned: inv.xpBooster,
-            loading: _purchasingItemId == ShopItemIds.xpBooster,
-            onTap: busy ? null : () => unawaited(_buy(ShopItemIds.xpBooster)),
-          ),
-          _ShopPowerRow(
-            title: l10n.shopPowerShield,
-            price: l10n.shopPowerShieldPrice,
-            owned: inv.streakShield,
-            loading: _purchasingItemId == ShopItemIds.streakShield,
-            onTap: busy ? null : () => unawaited(_buy(ShopItemIds.streakShield)),
-          ),
-          const SizedBox(height: 16),
-          Text(
-            l10n.shopGemPacks,
-            style: GoogleFonts.exo2(fontSize: 12, fontWeight: FontWeight.w800, color: QuizGalaxyTokens.textMuted),
-          ),
-          const SizedBox(height: 8),
-          if (!payments.hasAnyPaymentMethod)
-            Text(
-              l10n.shopGemPacksComingSoon,
-              style: const TextStyle(color: QuizGalaxyTokens.textMuted, height: 1.45, fontSize: 12),
-            )
-          else if (packs.isEmpty)
-            Text(
-              l10n.shopGemPacksComingSoon,
-              style: const TextStyle(color: QuizGalaxyTokens.textMuted, height: 1.45, fontSize: 12),
-            )
-          else
-            ...packs.asMap().entries.map((MapEntry<int, GemPackConfig> e) {
-              final GemPackConfig pack = e.value;
-              final String emoji = e.key == 0 ? '💎' : e.key == 1 ? '💎💎' : '💎💎💎';
-              return _GemRow(
-                emoji: emoji,
-                title: pack.label ?? '${pack.gems} Gems',
-                price: '₹${pack.priceInr}',
-                highlight: e.key == 1,
-                loading: _purchasingGemPackId == pack.id,
-                onTap: () => unawaited(buyGemPack(pack.id)),
-              );
-            }),
-          if (payments.paymentsTestMode && payments.hasAnyPaymentMethod)
-            Padding(
-              padding: const EdgeInsets.only(top: 8),
-              child: Text(
-                l10n.shopTestModeNote,
-                style: const TextStyle(color: QuizGalaxyTokens.textMuted, fontSize: 11, height: 1.4),
-              ),
-            )
-          else if (payments.razorpayEnabled && payments.hasAnyPaymentMethod)
-            Padding(
-              padding: const EdgeInsets.only(top: 8),
-              child: Text(
-                l10n.shopBuyWebNote,
-                style: const TextStyle(color: QuizGalaxyTokens.textMuted, fontSize: 11, height: 1.4),
-              ),
-            ),
-          const AdBannerSlot(placement: AdPlacementPolicy.bannerShop),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -523,6 +586,7 @@ class _SearchGalaxyPageState extends ConsumerState<SearchGalaxyPage> {
                       const SizedBox(height: 8),
                       ...players.map(
                         (SearchPlayer p) => _SearchPlayerTile(
+                          playerId: p.id,
                           initials: p.initials(),
                           name: p.name,
                           sub: _playerSubtitle(l10n, p),
@@ -694,8 +758,9 @@ class _TopicChip extends StatelessWidget {
   }
 }
 
-class _SearchPlayerTile extends StatelessWidget {
+class _SearchPlayerTile extends ConsumerWidget {
   const _SearchPlayerTile({
+    required this.playerId,
     required this.initials,
     required this.name,
     required this.sub,
@@ -703,6 +768,7 @@ class _SearchPlayerTile extends StatelessWidget {
     this.avatarUrl,
   });
 
+  final String playerId;
   final String initials;
   final String name;
   final String sub;
@@ -710,7 +776,25 @@ class _SearchPlayerTile extends StatelessWidget {
   final String? avatarUrl;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final AuthState auth = ref.watch(authNotifierProvider);
+    final bool me = auth is AuthAuthenticated && auth.user.id == playerId;
+    final String displayName = me ? auth.user.name : name;
+    final String? avatar = me ? auth.user.avatar : avatarUrl;
+    final String displayInitials;
+    if (me) {
+      final List<String> parts = displayName.trim().split(RegExp(r'\s+')).where((String s) => s.isNotEmpty).toList();
+      if (parts.isEmpty) {
+        displayInitials = '?';
+      } else if (parts.length == 1) {
+        displayInitials = parts.first.substring(0, 1).toUpperCase();
+      } else {
+        displayInitials = '${parts[0].substring(0, 1)}${parts[1].substring(0, 1)}'.toUpperCase();
+      }
+    } else {
+      displayInitials = initials;
+    }
+
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
       child: Material(
@@ -729,11 +813,11 @@ class _SearchPlayerTile extends StatelessWidget {
               children: <Widget>[
                 CircleAvatar(
                   backgroundColor: QuizGalaxyTokens.purple.withValues(alpha: 0.4),
-                  backgroundImage: avatarUrl != null && avatarUrl!.trim().isNotEmpty
-                      ? CachedNetworkImageProvider(avatarUrl!.trim())
+                  backgroundImage: avatar != null && avatar.trim().isNotEmpty
+                      ? CachedNetworkImageProvider(avatar.trim())
                       : null,
-                  child: avatarUrl == null || avatarUrl!.trim().isEmpty
-                      ? Text(initials, style: GoogleFonts.exo2(fontWeight: FontWeight.w900, color: QuizGalaxyTokens.textPrimary))
+                  child: avatar == null || avatar.trim().isEmpty
+                      ? Text(displayInitials, style: GoogleFonts.exo2(fontWeight: FontWeight.w900, color: QuizGalaxyTokens.textPrimary))
                       : null,
                 ),
                 const SizedBox(width: 12),
@@ -741,7 +825,7 @@ class _SearchPlayerTile extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: <Widget>[
-                      Text(name, style: GoogleFonts.exo2(fontWeight: FontWeight.w800, color: QuizGalaxyTokens.textPrimary)),
+                      Text(displayName, style: GoogleFonts.exo2(fontWeight: FontWeight.w800, color: QuizGalaxyTokens.textPrimary)),
                       Text(sub, style: const TextStyle(fontSize: 12, color: QuizGalaxyTokens.textMuted)),
                     ],
                   ),
@@ -772,6 +856,7 @@ class FriendProfileGalaxyPage extends ConsumerWidget {
     }
 
     final AsyncValue<PublicUserProfile> async = ref.watch(publicUserProfileProvider(userId.trim()));
+    final HomeState home = ref.watch(homeNotifierProvider);
 
     return GalaxySubpageScaffold(
       title: l10n.friendProfileTitle,
@@ -848,7 +933,13 @@ class FriendProfileGalaxyPage extends ConsumerWidget {
                 children: <Widget>[
                   Expanded(
                     child: OutlinedButton(
-                      onPressed: () => context.push('/home/live-battle'),
+                      onPressed: () {
+                        if (home is HomeLoaded && home.categories.isNotEmpty) {
+                          _showCategorySelector(context, ref, home.categories, profile.id, profile.name);
+                        } else {
+                          showGalaxySnackBar(context, l10n.battleCategoriesLoading);
+                        }
+                      },
                       style: OutlinedButton.styleFrom(
                         foregroundColor: QuizGalaxyTokens.textPrimary,
                         side: BorderSide(color: QuizGalaxyTokens.cyan.withValues(alpha: 0.5)),
@@ -908,6 +999,138 @@ class FriendProfileGalaxyPage extends ConsumerWidget {
         },
       ),
     );
+  }
+
+  void _showCategorySelector(
+    BuildContext context,
+    WidgetRef ref,
+    List<CategoryEntity> categories,
+    String opponentId,
+    String opponentName,
+  ) {
+    showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: Colors.transparent,
+      builder: (BuildContext ctx) {
+        return Container(
+          decoration: const BoxDecoration(
+            color: Color(0xFF0F0638),
+            borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+            border: Border(top: BorderSide(color: QuizGalaxyTokens.glassBorder)),
+          ),
+          padding: const EdgeInsets.fromLTRB(16, 20, 16, 32),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: <Widget>[
+              Center(
+                child: Container(
+                  width: 36,
+                  height: 4,
+                  decoration: BoxDecoration(
+                    color: QuizGalaxyTokens.textMuted.withValues(alpha: 0.3),
+                    borderRadius: BorderRadius.circular(2),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 16),
+              Text(
+                'Choose Category to Challenge',
+                textAlign: TextAlign.center,
+                style: GoogleFonts.exo2(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w800,
+                  color: QuizGalaxyTokens.textPrimary,
+                ),
+              ),
+              const SizedBox(height: 16),
+              ConstrainedBox(
+                constraints: BoxConstraints(
+                  maxHeight: MediaQuery.of(ctx).size.height * 0.4,
+                ),
+                child: ListView.builder(
+                  shrinkWrap: true,
+                  itemCount: categories.length,
+                  itemBuilder: (BuildContext _, int idx) {
+                    final CategoryEntity cat = categories[idx];
+                    return Card(
+                      color: Colors.white.withValues(alpha: 0.05),
+                      margin: const EdgeInsets.only(bottom: 8),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                        side: const BorderSide(color: QuizGalaxyTokens.glassBorder),
+                      ),
+                      child: ListTile(
+                         onTap: () {
+                           Navigator.of(ctx).pop();
+                           _triggerChallenge(context, ref, cat, opponentId, opponentName);
+                         },
+                         title: Text(
+                           cat.title,
+                           style: GoogleFonts.exo2(
+                             fontWeight: FontWeight.w700,
+                             color: QuizGalaxyTokens.textPrimary,
+                           ),
+                         ),
+                         trailing: const Icon(Icons.arrow_forward_ios_rounded, size: 16, color: QuizGalaxyTokens.cyan),
+                       ),
+                    );
+                  },
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  Future<void> _triggerChallenge(
+    BuildContext context,
+    WidgetRef ref,
+    CategoryEntity category,
+    String opponentId,
+    String opponentName,
+  ) async {
+    final String inviteCode = 'invite_${category.id}_${DateTime.now().millisecondsSinceEpoch}';
+
+    // Show loading overlay
+    showDialog<void>(
+      context: context,
+      barrierDismissible: false,
+      builder: (BuildContext ctx) => const Center(
+        child: CircularProgressIndicator(color: QuizGalaxyTokens.cyan),
+      ),
+    );
+
+    try {
+      final ApiClient client = ref.read(apiClientProvider);
+      await client.post<dynamic>(
+        '/v1/battle/challenge',
+        data: <String, dynamic>{
+          'opponentId': opponentId,
+          'categoryId': category.id,
+          'inviteCode': inviteCode,
+        },
+      );
+
+      if (!context.mounted) return;
+      Navigator.of(context).pop(); // dismiss loading indicator
+
+      // Navigate to BattleScreen and start matchmaking!
+      context.go('/home/battle');
+      
+      // Start matchmaking using our notifier
+      await ref.read(battleLiveNotifierProvider.notifier).findMatch(
+        mode: 'quick',
+        categoryId: inviteCode,
+        inviteOpponentName: opponentName,
+      );
+    } catch (e) {
+      if (!context.mounted) return;
+      Navigator.of(context).pop(); // dismiss loading
+      showGalaxySnackBar(context, 'Failed to send challenge: ${e.toString()}');
+    }
   }
 }
 
@@ -985,9 +1208,9 @@ class _StatsGalaxyPageState extends State<StatsGalaxyPage> {
   String _activityTitle(AppLocalizations l10n) {
     switch (_period) {
       case 1:
-        return '${l10n.statsPeriodMonth} · ${l10n.statsActivityDemoNote}';
+        return l10n.statsPeriodMonth;
       case 2:
-        return '${l10n.statsPeriodAll} · ${l10n.statsActivityDemoNote}';
+        return l10n.statsPeriodAll;
       default:
         return l10n.statsActivity7d;
     }
@@ -1010,7 +1233,11 @@ class _StatsGalaxyPageState extends State<StatsGalaxyPage> {
               ),
             ),
             data: (StatsOverview stats) {
-              final List<int> buckets = stats.activityLast7Days;
+              final List<int> buckets = _period == 1
+                  ? stats.activityLast30Days
+                  : _period == 2
+                      ? stats.activityAllTime
+                      : stats.activityLast7Days;
               final int maxBar = buckets.fold<int>(1, (int a, int b) => a > b ? a : b);
               return ListView(
                 children: <Widget>[
@@ -1220,8 +1447,6 @@ class LanguageGalaxyPage extends ConsumerWidget {
           ),
           row('en', 'English', '🇮🇳'),
           row('hi', 'हिन्दी', '🇮🇳'),
-          const SizedBox(height: 8),
-          Text(_hint(l10n), style: const TextStyle(color: QuizGalaxyTokens.textMuted, height: 1.45)),
         ],
       ),
     );
@@ -1234,51 +1459,79 @@ class TermsGalaxyPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l10n = AppLocalizations.of(context);
-    return DefaultTabController(
-      length: 2,
-      child: GalaxySubpageScaffold(
-        title: l10n.termsScreenTitle,
-        body: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: <Widget>[
-            TabBar(
-              labelStyle: GoogleFonts.exo2(fontWeight: FontWeight.w800, fontSize: 12),
-              indicatorColor: QuizGalaxyTokens.cyan,
-              tabs: <Widget>[
-                Tab(text: l10n.legalTabTerms),
-                Tab(text: l10n.legalTabPrivacy),
+    final bool isHindi = Localizations.localeOf(context).languageCode == 'hi';
+    final String description = isHindi
+        ? 'हम आपकी गोपनीयता का सम्मान करते हैं। आप नीचे दिए गए बटन पर क्लिक करके हमारी आधिकारिक वेबसाइट पर हमारी पूरी गोपनीयता नीति और सेवा की शर्तें पढ़ सकते हैं।'
+        : 'We value your privacy. You can read our complete Privacy Policy and Terms of Service on our official website by clicking the button below.';
+    final String buttonLabel = isHindi ? 'गोपनीयता नीति खोलें' : 'Open Privacy Policy';
+
+    return GalaxySubpageScaffold(
+      title: l10n.termsScreenTitle,
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
+        child: GalaxyMoreGlassCard(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: <Widget>[
+                const Center(
+                  child: Icon(
+                    Icons.privacy_tip_outlined,
+                    size: 64,
+                    color: QuizGalaxyTokens.cyan,
+                  ),
+                ),
+                const SizedBox(height: 24),
+                Text(
+                  l10n.termsPrivacy,
+                  textAlign: TextAlign.center,
+                  style: GoogleFonts.exo2(
+                    color: Colors.white,
+                    fontSize: 22,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+                const SizedBox(height: 16),
+                Text(
+                  description,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    color: QuizGalaxyTokens.textPrimary.withValues(alpha: 0.88),
+                    fontSize: 14,
+                    height: 1.6,
+                  ),
+                ),
+                const SizedBox(height: 32),
+                ElevatedButton.icon(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: QuizGalaxyTokens.purple,
+                    foregroundColor: Colors.white,
+                    padding: const EdgeInsets.symmetric(vertical: 16),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    elevation: 2,
+                  ),
+                  onPressed: () async {
+                    final Uri url = Uri.parse('https://apncodix.com/site/nebulaquiz-ai');
+                    if (await canLaunchUrl(url)) {
+                      await launchUrl(url, mode: LaunchMode.externalApplication);
+                    }
+                  },
+                  icon: const Icon(Icons.open_in_new_rounded),
+                  label: Text(
+                    buttonLabel,
+                    style: const TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
               ],
             ),
-            Expanded(
-              child: TabBarView(
-                children: <Widget>[
-                  _LegalScroll(
-                    text: '${l10n.termsTos}\n\n${l10n.legalTermsStub}\n\n${l10n.legalLastUpdated}',
-                  ),
-                  _LegalScroll(
-                    text: '${l10n.termsPrivacy}\n\n${l10n.legalPrivacyStub}\n\n${l10n.legalVersionLine}',
-                  ),
-                ],
-              ),
-            ),
-          ],
+          ),
         ),
-      ),
-    );
-  }
-}
-
-class _LegalScroll extends StatelessWidget {
-  const _LegalScroll({required this.text});
-
-  final String text;
-
-  @override
-  Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      padding: const EdgeInsets.only(top: 12, bottom: 24),
-      child: GalaxyMoreGlassCard(
-        child: Text(text, style: TextStyle(color: QuizGalaxyTokens.textPrimary.withValues(alpha: 0.88), height: 1.5)),
       ),
     );
   }
@@ -1361,8 +1614,6 @@ class _HelpGalaxyPageState extends State<HelpGalaxyPage> {
               onTap: () => setState(() => _open = _open == globalIndex ? null : globalIndex),
             );
           }),
-          const SizedBox(height: 8),
-          Text(_hint(l10n), style: const TextStyle(color: QuizGalaxyTokens.textMuted, height: 1.45, fontSize: 12)),
         ],
       ),
     );
@@ -1591,24 +1842,42 @@ class _SubscriptionGalaxyPageState extends ConsumerState<SubscriptionGalaxyPage>
     return GalaxySubpageScaffold(
       title: l10n.subscriptionTitle,
       body: ListView(
+        padding: const EdgeInsets.only(top: 24, bottom: 24),
         children: <Widget>[
-          GalaxyMoreGlassCard(
+          Center(
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
+                Container(
+                  padding: const EdgeInsets.all(12),
+                  decoration: BoxDecoration(
+                    color: QuizGalaxyTokens.purple.withValues(alpha: 0.15),
+                    shape: BoxShape.circle,
+                    border: Border.all(
+                      color: QuizGalaxyTokens.purple.withValues(alpha: 0.3),
+                      width: 2,
+                    ),
+                  ),
+                  child: const Icon(
+                    Icons.workspace_premium_rounded,
+                    size: 36,
+                    color: QuizGalaxyTokens.gold,
+                  ),
+                ),
+                const SizedBox(height: 12),
                 Text(
                   l10n.subscriptionHeadline,
-                  style: GoogleFonts.exo2(fontSize: 16, fontWeight: FontWeight.w900, color: QuizGalaxyTokens.textPrimary, height: 1.25),
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  payments.hasAnyPaymentMethod ? l10n.subscriptionWebNote : l10n.shopGemPacksComingSoon,
-                  style: const TextStyle(color: QuizGalaxyTokens.textMuted, height: 1.45),
+                  textAlign: TextAlign.center,
+                  style: GoogleFonts.exo2(
+                    fontSize: 18,
+                    fontWeight: FontWeight.w900,
+                    color: QuizGalaxyTokens.textPrimary,
+                    height: 1.25,
+                  ),
                 ),
               ],
             ),
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: 24),
           if (plans.isEmpty)
             Text(
               l10n.shopGemPacksComingSoon,
@@ -1616,19 +1885,32 @@ class _SubscriptionGalaxyPageState extends ConsumerState<SubscriptionGalaxyPage>
             )
           else
             ...plans.map((SubscriptionPlanConfig plan) {
-            final List<String> bullets = plan.planType == 'pro'
-                ? <String>[l10n.subBulletPro1, l10n.subBulletPro2]
-                : <String>[l10n.subBulletPrem1, l10n.subBulletPrem2, l10n.subBulletPrem3];
-            return _PlanCard(
-              title: plan.name,
-              price: '₹${plan.priceInr}',
-              bullets: bullets,
-              loading: _buyingPlanId == plan.id,
-              onSubscribe: payments.hasAnyPaymentMethod
-                  ? () => unawaited(_buyPlan(plan.id))
-                  : null,
-            );
-          }),
+              final List<String> bullets = plan.planType == 'pro'
+                  ? <String>[
+                      l10n.subBulletPro1,
+                      l10n.subBulletPro2,
+                      l10n.subBulletPro3,
+                      l10n.subBulletPro4,
+                      l10n.subBulletPro5,
+                    ]
+                  : <String>[
+                      l10n.subBulletPrem1,
+                      l10n.subBulletPrem2,
+                      l10n.subBulletPrem3,
+                      l10n.subBulletPrem4,
+                      l10n.subBulletPrem5,
+                    ];
+              return _PlanCard(
+                title: plan.planType == 'pro' ? l10n.subPlanPro : l10n.subPlanPremium,
+                price: '₹${plan.priceInr}',
+                bullets: bullets,
+                planType: plan.planType,
+                loading: _buyingPlanId == plan.id,
+                onSubscribe: payments.hasAnyPaymentMethod
+                    ? () => unawaited(_buyPlan(plan.id))
+                    : null,
+              );
+            }),
         ],
       ),
     );
@@ -1660,6 +1942,7 @@ class _PlanCard extends StatelessWidget {
     required this.title,
     required this.price,
     required this.bullets,
+    required this.planType,
     this.loading = false,
     this.onSubscribe,
   });
@@ -1667,52 +1950,224 @@ class _PlanCard extends StatelessWidget {
   final String title;
   final String price;
   final List<String> bullets;
+  final String planType;
   final bool loading;
   final VoidCallback? onSubscribe;
 
   @override
   Widget build(BuildContext context) {
+    final bool isPro = planType == 'pro';
+    final Color primaryColor = isPro ? QuizGalaxyTokens.pink : QuizGalaxyTokens.purple;
+    final Color accentColor = isPro ? QuizGalaxyTokens.gold : QuizGalaxyTokens.cyan;
+
     return Padding(
-      padding: const EdgeInsets.only(bottom: 12),
-      child: GalaxyMoreGlassCard(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: <Widget>[
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: <Widget>[
-                Text(title, style: GoogleFonts.exo2(fontSize: 18, fontWeight: FontWeight.w900, color: QuizGalaxyTokens.textPrimary)),
-                Text(price, style: GoogleFonts.exo2(fontWeight: FontWeight.w800, color: QuizGalaxyTokens.cyan)),
+      padding: const EdgeInsets.only(bottom: 20),
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: <Widget>[
+          Container(
+            width: double.infinity,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(QuizGalaxyTokens.radiusCard),
+              color: QuizGalaxyTokens.bgMid,
+              border: Border.all(
+                color: primaryColor.withValues(alpha: 0.4),
+                width: isPro ? 2.0 : 1.2,
+              ),
+              boxShadow: <BoxShadow>[
+                BoxShadow(
+                  color: primaryColor.withValues(alpha: 0.08),
+                  blurRadius: 16,
+                  offset: const Offset(0, 8),
+                ),
               ],
             ),
-            const SizedBox(height: 8),
-            ...bullets.map(
-              (String s) => Padding(
-                padding: const EdgeInsets.only(bottom: 4),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: <Widget>[
-                    const Text('• ', style: TextStyle(color: QuizGalaxyTokens.cyan)),
-                    Expanded(child: Text(s, style: const TextStyle(color: QuizGalaxyTokens.textMuted, height: 1.35))),
+            child: Padding(
+              padding: const EdgeInsets.all(20.0),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: <Widget>[
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: <Widget>[
+                          Text(
+                            title,
+                            style: GoogleFonts.exo2(
+                              fontSize: 22,
+                              fontWeight: FontWeight.w900,
+                              color: isPro ? QuizGalaxyTokens.gold : QuizGalaxyTokens.textPrimary,
+                              letterSpacing: 0.5,
+                            ),
+                          ),
+                          const SizedBox(height: 4),
+                          Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                            decoration: BoxDecoration(
+                              color: primaryColor.withValues(alpha: 0.12),
+                              borderRadius: BorderRadius.circular(6),
+                            ),
+                            child: Text(
+                              isPro ? "ULTIMATE PLAN" : "POPULAR CHOICE",
+                              style: GoogleFonts.exo2(
+                                fontSize: 10,
+                                fontWeight: FontWeight.bold,
+                                color: primaryColor,
+                                letterSpacing: 0.8,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.end,
+                        children: <Widget>[
+                          Text(
+                            price,
+                            style: GoogleFonts.exo2(
+                              fontSize: 26,
+                              fontWeight: FontWeight.w900,
+                              color: QuizGalaxyTokens.textPrimary,
+                            ),
+                          ),
+                          Text(
+                            "/ month",
+                            style: GoogleFonts.outfit(
+                              fontSize: 12,
+                              color: QuizGalaxyTokens.textMuted,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 16),
+                  const Divider(color: QuizGalaxyTokens.glassBorder, height: 1),
+                  const SizedBox(height: 16),
+                  ...bullets.map(
+                    (String s) => Padding(
+                      padding: const EdgeInsets.only(bottom: 10),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: <Widget>[
+                          Container(
+                            margin: const EdgeInsets.only(top: 2),
+                            padding: const EdgeInsets.all(2),
+                            decoration: BoxDecoration(
+                              color: accentColor.withValues(alpha: 0.15),
+                              shape: BoxShape.circle,
+                            ),
+                            child: Icon(
+                              Icons.check,
+                              size: 12,
+                              color: accentColor,
+                            ),
+                          ),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Text(
+                              s,
+                              style: GoogleFonts.outfit(
+                                fontSize: 14,
+                                color: QuizGalaxyTokens.textPrimary,
+                                height: 1.4,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  if (onSubscribe != null) ...<Widget>[
+                    const SizedBox(height: 16),
+                    Container(
+                      width: double.infinity,
+                      height: 48,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(24),
+                        gradient: LinearGradient(
+                          colors: isPro
+                              ? <Color>[QuizGalaxyTokens.pink, QuizGalaxyTokens.gold]
+                              : <Color>[QuizGalaxyTokens.purple, QuizGalaxyTokens.cyan],
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
+                        ),
+                        boxShadow: <BoxShadow>[
+                          BoxShadow(
+                            color: primaryColor.withValues(alpha: 0.35),
+                            blurRadius: 12,
+                            offset: const Offset(0, 5),
+                          ),
+                        ],
+                      ),
+                      child: Material(
+                        color: Colors.transparent,
+                        child: InkWell(
+                          onTap: loading ? null : onSubscribe,
+                          borderRadius: BorderRadius.circular(24),
+                          child: Center(
+                            child: loading
+                                ? const SizedBox(
+                                    height: 20,
+                                    width: 20,
+                                    child: CircularProgressIndicator(
+                                      strokeWidth: 2.5,
+                                      color: Colors.white,
+                                    ),
+                                  )
+                                : Text(
+                                    AppLocalizations.of(context).subSubscribeCta,
+                                    style: GoogleFonts.exo2(
+                                      fontWeight: FontWeight.w900,
+                                      fontSize: 16,
+                                      color: Colors.white,
+                                      letterSpacing: 0.5,
+                                    ),
+                                  ),
+                          ),
+                        ),
+                      ),
+                    ),
                   ],
+                ],
+              ),
+            ),
+          ),
+          Positioned(
+            top: -10,
+            right: 16,
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  colors: isPro
+                      ? <Color>[QuizGalaxyTokens.gold, const Color(0xFFD97706)]
+                      : <Color>[QuizGalaxyTokens.purple, const Color(0xFF6D28D9)],
+                ),
+                borderRadius: BorderRadius.circular(12),
+                boxShadow: const <BoxShadow>[
+                  BoxShadow(
+                    color: Colors.black26,
+                    blurRadius: 4,
+                    offset: Offset(0, 2),
+                  ),
+                ],
+              ),
+              child: Text(
+                isPro ? "BEST VALUE" : "POPULAR",
+                style: GoogleFonts.exo2(
+                  fontSize: 10,
+                  fontWeight: FontWeight.w900,
+                  color: Colors.white,
+                  letterSpacing: 0.5,
                 ),
               ),
             ),
-            if (onSubscribe != null) ...<Widget>[
-              const SizedBox(height: 12),
-              FilledButton(
-                onPressed: loading ? null : onSubscribe,
-                child: loading
-                    ? const SizedBox(
-                        height: 20,
-                        width: 20,
-                        child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
-                      )
-                    : Text(AppLocalizations.of(context).subSubscribeCta),
-              ),
-            ],
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

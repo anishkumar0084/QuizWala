@@ -3,6 +3,7 @@ import 'dart:async' show unawaited;
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:nebula_quiz_ai/l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nebula_quiz_ai/app/theme/app_gradients.dart';
@@ -35,7 +36,6 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
   bool _terms = false;
   String _targetExam = kTargetExamCodes.first;
   bool _pendingExamPrimed = false;
-  late final TapGestureRecognizer _termsTap;
   late final TapGestureRecognizer _privacyTap;
 
   @override
@@ -66,23 +66,17 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
   @override
   void initState() {
     super.initState();
-    _termsTap = TapGestureRecognizer()
-      ..onTap = () {
-        if (mounted) {
-          context.push('/home/terms');
-        }
-      };
     _privacyTap = TapGestureRecognizer()
-      ..onTap = () {
-        if (mounted) {
-          context.push('/home/terms');
+      ..onTap = () async {
+        final Uri url = Uri.parse('https://apncodix.com/site/nebulaquiz-ai');
+        if (await canLaunchUrl(url)) {
+          await launchUrl(url, mode: LaunchMode.externalApplication);
         }
       };
   }
 
   @override
   void dispose() {
-    _termsTap.dispose();
     _privacyTap.dispose();
     _first.dispose();
     _last.dispose();
@@ -120,6 +114,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
           combined.isEmpty ? 'Riya' : combined,
           _email.text.trim(),
           _password.text,
+          targetExam: _targetExam,
         );
   }
 
@@ -129,6 +124,8 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
     ref.listen<AuthState>(authNotifierProvider, (AuthState? previous, AuthState next) {
       if (next is AuthAuthenticated) {
         context.go('/home');
+      } else if (next is AuthError) {
+        showGalaxySnackBar(context, next.message);
       }
     });
     final AuthState state = ref.watch(authNotifierProvider);
@@ -294,36 +291,27 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                                 const SizedBox(width: 10),
                                 Expanded(
                                   child: Text.rich(
-                                      TextSpan(
-                                        style: const TextStyle(
-                                          fontSize: 12,
-                                          height: 1.45,
-                                          color: QuizGalaxyTokens.textMuted,
-                                        ),
-                                        children: <InlineSpan>[
-                                          TextSpan(text: l10n.termsAgreePrefix),
-                                          TextSpan(
-                                            text: l10n.termsTos,
-                                            style: const TextStyle(
-                                              color: Color(0xFF00E5FF),
-                                              fontWeight: FontWeight.w700,
-                                            ),
-                                            recognizer: _termsTap,
-                                          ),
-                                          TextSpan(text: l10n.termsMiddle),
-                                          TextSpan(
-                                            text: l10n.termsPrivacy,
-                                            style: const TextStyle(
-                                              color: Color(0xFF00E5FF),
-                                              fontWeight: FontWeight.w700,
-                                            ),
-                                            recognizer: _privacyTap,
-                                          ),
-                                        ],
+                                    TextSpan(
+                                      style: const TextStyle(
+                                        fontSize: 12,
+                                        height: 1.45,
+                                        color: QuizGalaxyTokens.textMuted,
                                       ),
+                                      children: <InlineSpan>[
+                                        TextSpan(text: l10n.termsAgreePrefix),
+                                        TextSpan(
+                                          text: l10n.termsPrivacy,
+                                          style: const TextStyle(
+                                            color: Color(0xFF00E5FF),
+                                            fontWeight: FontWeight.w700,
+                                          ),
+                                          recognizer: _privacyTap,
+                                        ),
+                                      ],
                                     ),
                                   ),
-                                ],
+                                ),
+                              ],
                             ),
                             const SizedBox(height: 16),
                             GalaxyHtmlCtaButton(

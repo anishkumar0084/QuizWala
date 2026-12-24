@@ -49,6 +49,62 @@ class StatsOverview {
     }
     return buckets;
   }
+
+  /// Last 30 UTC days — count of completed quizzes grouped into 7 equal buckets (0–6 = oldest→today).
+  List<int> get activityLast30Days {
+    final List<int> buckets = List<int>.filled(7, 0);
+    final DateTime now = DateTime.now().toUtc();
+    for (final QuizHistoryItem h in history) {
+      final DateTime? at = h.completedAt?.toUtc();
+      if (at == null) {
+        continue;
+      }
+      final int diff = now.difference(DateTime.utc(at.year, at.month, at.day)).inDays;
+      if (diff >= 0 && diff < 30) {
+        final int idx = 6 - (diff * 7 ~/ 30);
+        if (idx >= 0 && idx < 7) {
+          buckets[idx] += 1;
+        }
+      }
+    }
+    return buckets;
+  }
+
+  /// All-time — count of completed quizzes grouped into 7 equal buckets spanning from oldest session to today.
+  List<int> get activityAllTime {
+    final List<int> buckets = List<int>.filled(7, 0);
+    if (history.isEmpty) {
+      return buckets;
+    }
+    final DateTime now = DateTime.now().toUtc();
+    
+    // Find the oldest date in history
+    DateTime oldest = now;
+    for (final QuizHistoryItem h in history) {
+      final DateTime? at = h.completedAt?.toUtc();
+      if (at != null && at.isBefore(oldest)) {
+        oldest = at;
+      }
+    }
+    
+    final int maxDiff = now.difference(DateTime.utc(oldest.year, oldest.month, oldest.day)).inDays;
+    final int rangeDays = maxDiff < 7 ? 7 : maxDiff;
+    
+    for (final QuizHistoryItem h in history) {
+      final DateTime? at = h.completedAt?.toUtc();
+      if (at == null) {
+        continue;
+      }
+      final int diff = now.difference(DateTime.utc(at.year, at.month, at.day)).inDays;
+      if (diff >= 0) {
+        final int idx = 6 - (diff * 7 ~/ (rangeDays + 1));
+        if (idx >= 0 && idx < 7) {
+          buckets[idx] += 1;
+        }
+      }
+    }
+    return buckets;
+  }
 }
 
 final statsOverviewProvider = FutureProvider.autoDispose<StatsOverview>((Ref ref) async {

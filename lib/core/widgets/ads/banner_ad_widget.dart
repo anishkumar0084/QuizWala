@@ -38,7 +38,7 @@ class _BannerAdWidgetState extends State<BannerAdWidget> {
 
     try {
       final AnchoredAdaptiveBannerAdSize? size =
-          await AdSize.getCurrentOrientationAnchoredAdaptiveBannerAdSize(
+          await AdSize.getLargeAnchoredAdaptiveBannerAdSize(
               screenWidth.toInt());
 
       if (size == null) {

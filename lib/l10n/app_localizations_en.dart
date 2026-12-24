@@ -283,10 +283,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get termsAgreePrefix => 'I agree to the ';
 
   @override
-  String get termsTos => 'Terms of Service';
+  String get termsTos => '';
 
   @override
-  String get termsMiddle => ' and ';
+  String get termsMiddle => '';
 
   @override
   String get termsPrivacy => 'Privacy Policy';
@@ -1106,16 +1106,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get profileSectionSettingsGalaxy => 'Settings';
 
   @override
+  String get profileSectionShopAndPremium => 'Shop & Premium';
+
+  @override
   String get profileSettingsPreferences => 'Preferences';
 
   @override
   String get profileSettingsSound => 'Sound Effects';
 
   @override
-  String get profileSettingsPrivacy => 'Privacy';
+  String get profileSettingsPrivacy => 'Privacy Policy';
 
   @override
-  String get profileSettingsShare => 'Share Profile';
+  String get profileSettingsShare => 'Share App';
 
   @override
   String get profileSettingsComingSoon => 'Coming soon';
@@ -1181,6 +1184,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get logout => 'Log out';
 
   @override
+  String get logoutConfirmTitle => 'Log Out';
+
+  @override
+  String get logoutConfirmMessage =>
+      'Are you sure you want to log out? You will need to sign in again to access your progress.';
+
+  @override
+  String get logoutConfirmButton => 'Log Out';
+
+  @override
   String get difficultyEasy => 'Easy';
 
   @override
@@ -1221,7 +1234,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get validationName => 'Enter your name';
 
   @override
-  String get validationTermsRequired => 'Please accept the terms to continue';
+  String get validationTermsRequired =>
+      'Please accept the Privacy Policy to continue';
 
   @override
   String get navBattleLabel => 'Battle';
@@ -1229,10 +1243,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get galaxyMoreComingBody =>
       'This area matches the HTML prototype. Hook up APIs and payments when ready.';
-
-  @override
-  String get galaxyUiStaticHint =>
-      'Static UI — connect APIs for live data and payments.';
 
   @override
   String get shopWeekendSale => 'Weekend sale · up to 50% off';
@@ -1640,19 +1650,35 @@ class AppLocalizationsEn extends AppLocalizations {
   String get subProPrice => '₹199 / month';
 
   @override
-  String get subBulletPrem1 => 'Unlimited questions';
+  String get subBulletPrem1 =>
+      'Unlimited questions (50,000+ AI-generated quizzes)';
 
   @override
-  String get subBulletPrem2 => 'All subjects';
+  String get subBulletPrem2 => 'Unlock all subjects & categories';
 
   @override
-  String get subBulletPrem3 => 'Priority leaderboard';
+  String get subBulletPrem3 => 'Priority placement on global leaderboards';
 
   @override
-  String get subBulletPro1 => 'Everything in Premium';
+  String get subBulletPrem4 => 'Ad-free experience with zero distractions';
 
   @override
-  String get subBulletPro2 => '2× XP booster (when enabled)';
+  String get subBulletPrem5 => 'Unlimited daily live battles with friends';
+
+  @override
+  String get subBulletPro1 => 'Everything included in Premium plan';
+
+  @override
+  String get subBulletPro2 => '2× XP Booster (Level up twice as fast)';
+
+  @override
+  String get subBulletPro3 => 'Exclusive Pro verified badge on profile';
+
+  @override
+  String get subBulletPro4 => 'Early access to new game modes & custom themes';
+
+  @override
+  String get subBulletPro5 => 'Deep performance analytics & mistake reviews';
 
   @override
   String get shareInviteCopyBody =>
@@ -1680,7 +1706,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get languageTitle => 'Language';
 
   @override
-  String get termsScreenTitle => 'Terms & Privacy';
+  String get termsScreenTitle => 'Privacy Policy';
 
   @override
   String get helpScreenTitle => 'Help & FAQ';
@@ -1766,4 +1792,59 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get forceUpdateLinkCopied =>
       'Update link copied — open it in your browser or Play Store.';
+
+  @override
+  String get limitOutOfLivesTitle => 'Out of Lives! ❤️';
+
+  @override
+  String get limitOutOfLivesMessage =>
+      'Practice requires at least 1 heart. Upgrade to Premium for unlimited lives, or refill instantly using gems.';
+
+  @override
+  String get limitOutOfLivesUpgrade => 'Upgrade to Premium 👑';
+
+  @override
+  String get limitOutOfLivesWatchAd => 'Watch Ad for 1 Life 📺';
+
+  @override
+  String get limitOutOfLivesGems => 'Refill Lives (20 Gems) 💎';
+
+  @override
+  String get limitQuestionsTitle => 'Daily Limit Reached! 🛑';
+
+  @override
+  String get limitQuestionsMessage =>
+      'You have completed your daily practice quota of 20 questions. Upgrade to Premium for unlimited questions, or buy a daily boost.';
+
+  @override
+  String get limitQuestionsUpgrade => 'Upgrade to Premium 👑';
+
+  @override
+  String get limitQuestionsGems => 'Get +10 Questions (10 Gems) 💎';
+
+  @override
+  String get limitQuestionsNeedGems => 'Need 10 Gems 💎';
+
+  @override
+  String get limitBattlesTitle => 'Daily Battle Limit Reached! ⚔️';
+
+  @override
+  String get limitBattlesMessage =>
+      'You have reached your daily limit of 2 live battles. Upgrade to Premium for unlimited battles, or buy a daily boost.';
+
+  @override
+  String get limitBattlesUpgrade => 'Upgrade to Premium 👑';
+
+  @override
+  String get limitBattlesGems => 'Get +2 Battles (15 Gems) 💎';
+
+  @override
+  String get limitBattlesNeedGems => 'Need 15 Gems 💎';
+
+  @override
+  String get limitGemsRefilled => 'Refill purchase successful!';
+
+  @override
+  String get limitGemsNotEnough =>
+      'Insufficient gems. Please buy gems from the shop.';
 }

@@ -1,3 +1,4 @@
+import 'dart:async' show unawaited;
 import 'dart:io' show Platform;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -38,24 +39,28 @@ Future<void> main() async {
   adRuntime.loadFromPrefs();
 
   // Run network configurations in background
-  adRuntime.refreshFromApi(container.read(apiClientProvider)).then((_) {
-    syncDefaultFcmTopic(
-      topic: adRuntime.defaultFcmTopic,
-      prefs: container.read(sharedPreferencesProvider),
-    );
-  }).catchError((e) {
-    debugPrint('Config refresh failed: $e');
-  });
+  unawaited(
+    _runSafely('Config refresh', () async {
+      await adRuntime.refreshFromApi(container.read(apiClientProvider));
+      await syncDefaultFcmTopic(
+        topic: adRuntime.defaultFcmTopic,
+        prefs: container.read(sharedPreferencesProvider),
+      );
+    }),
+  );
 
   if (adRuntime.adsEnabled) {
-    MobileAds.instance.initialize().catchError((e) {
-      debugPrint('MobileAds initialization failed: $e');
-    });
+    unawaited(
+      _runSafely('MobileAds initialization', MobileAds.instance.initialize),
+    );
   }
-  
-  container.read(dailyReminderServiceProvider).ensureScheduled().catchError((e) {
-    debugPrint('DailyReminder scheduling failed: $e');
-  });
+
+  unawaited(
+    _runSafely(
+      'DailyReminder scheduling',
+      () => container.read(dailyReminderServiceProvider).ensureScheduled(),
+    ),
+  );
 
   await SystemChrome.setPreferredOrientations(<DeviceOrientation>[DeviceOrientation.portraitUp]);
   SystemChrome.setSystemUIOverlayStyle(
@@ -70,4 +75,12 @@ Future<void> main() async {
       child: const QuizWalaApp(),
     ),
   );
+}
+
+Future<void> _runSafely(String label, Future<void> Function() task) async {
+  try {
+    await task();
+  } catch (e) {
+    debugPrint('$label failed: $e');
+  }
 }

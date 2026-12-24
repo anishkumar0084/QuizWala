@@ -24,9 +24,15 @@ abstract class ProfileRemoteDataSource {
   /// Returns gems granted this claim.
   Future<int> claimRewardedAdBonus();
 
+  Future<ProfileModel> claimRewardedAdLife();
+
   Future<ProfileModel> purchaseShopItem(String itemId);
 
   Future<ProfileInventory> consumePowerUp(String itemId);
+
+  Future<Map<String, dynamic>> fetchMonetizationNudge();
+
+  Future<void> trackMonetizationAction(String action);
 }
 
 class ProfileRemoteDataSourceImpl implements ProfileRemoteDataSource {
@@ -104,6 +110,23 @@ class ProfileRemoteDataSourceImpl implements ProfileRemoteDataSource {
     } on DioException catch (e) {
       throw ServerException(
         _extractMessage(e) ?? 'Rewarded ad bonus failed',
+        e.response?.statusCode?.toString(),
+      );
+    }
+  }
+
+  @override
+  Future<ProfileModel> claimRewardedAdLife() async {
+    try {
+      final Response<dynamic> res = await _apiClient.post<dynamic>('/profile/me/rewarded-ad-life');
+      final Object? data = res.data;
+      if (data is Map<String, dynamic>) {
+        return ProfileModel.fromJson(data);
+      }
+      throw ServerException('Invalid rewarded ad life response');
+    } on DioException catch (e) {
+      throw ServerException(
+        _extractMessage(e) ?? 'Rewarded ad life failed',
         e.response?.statusCode?.toString(),
       );
     }
@@ -232,6 +255,38 @@ class ProfileRemoteDataSourceImpl implements ProfileRemoteDataSource {
     } on DioException catch (e) {
       throw ServerException(
         _extractMessage(e) ?? 'Could not use power-up',
+        e.response?.statusCode?.toString(),
+      );
+    }
+  }
+
+  @override
+  Future<Map<String, dynamic>> fetchMonetizationNudge() async {
+    try {
+      final Response<dynamic> res = await _apiClient.get<dynamic>(ApiConstants.monetizationNudge);
+      final Object? data = res.data;
+      if (data is! Map<String, dynamic>) {
+        throw ServerException('Invalid nudge response');
+      }
+      return data;
+    } on DioException catch (e) {
+      throw ServerException(
+        _extractMessage(e) ?? 'Monetization nudge failed',
+        e.response?.statusCode?.toString(),
+      );
+    }
+  }
+
+  @override
+  Future<void> trackMonetizationAction(String action) async {
+    try {
+      await _apiClient.post<dynamic>(
+        ApiConstants.monetizationTrack,
+        data: <String, dynamic>{'action': action},
+      );
+    } on DioException catch (e) {
+      throw ServerException(
+        _extractMessage(e) ?? 'Monetization tracking failed',
         e.response?.statusCode?.toString(),
       );
     }

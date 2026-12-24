@@ -1,10 +1,14 @@
 import 'dart:ui' show ImageFilter;
 
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:nebula_quiz_ai/app/theme/app_dimensions.dart';
 import 'package:nebula_quiz_ai/app/theme/app_gradients.dart';
 import 'package:nebula_quiz_ai/app/theme/quiz_galaxy_tokens.dart';
+import 'package:nebula_quiz_ai/core/providers/dependency_providers.dart';
+import 'package:nebula_quiz_ai/features/auth/presentation/state/auth_state.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:nebula_quiz_ai/features/leaderboard/domain/entities/leaderboard_entity.dart';
 import 'package:nebula_quiz_ai/features/leaderboard/presentation/widgets/galaxy_leaderboard_helpers.dart';
 import 'package:nebula_quiz_ai/features/leaderboard/presentation/widgets/rank_tile_widget.dart';
@@ -27,8 +31,6 @@ class GalaxyLeaderboardBody extends StatelessWidget {
   final int streakForCurrentUser;
   final int badgesForCurrentUser;
 
-  static const List<String> _tabEmojis = <String>['🌍', '👥', '🏫', '🏆', '📅'];
-
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l10n = AppLocalizations.of(context);
@@ -42,6 +44,7 @@ class GalaxyLeaderboardBody extends StatelessWidget {
     final LeaderboardEntryEntity? third = top3.length >= 3 ? top3[2] : null;
     final List<LeaderboardEntryEntity> rest = sorted.where((LeaderboardEntryEntity e) => e.rank > 3).toList();
 
+    /*
     final List<String> tabLabels = <String>[
       l10n.leaderboardTabGlobal,
       l10n.leaderboardTabFriends,
@@ -49,6 +52,7 @@ class GalaxyLeaderboardBody extends StatelessWidget {
       l10n.leaderboardTabWeekly,
       l10n.leaderboardTabMonthly,
     ];
+    */
 
     return ListView(
       padding: const EdgeInsets.only(bottom: 24),
@@ -103,6 +107,7 @@ class GalaxyLeaderboardBody extends StatelessWidget {
             ],
           ),
         ),
+        /*
         const SizedBox(height: 4),
         SizedBox(
           height: 44,
@@ -159,6 +164,7 @@ class GalaxyLeaderboardBody extends StatelessWidget {
             },
           ),
         ),
+        */
         if (me != null) ...<Widget>[
           const SizedBox(height: 8),
           _GalaxyMyRankCard(
@@ -195,7 +201,7 @@ class GalaxyLeaderboardBody extends StatelessWidget {
   }
 }
 
-class _GalaxyMyRankCard extends StatelessWidget {
+class _GalaxyMyRankCard extends ConsumerWidget {
   const _GalaxyMyRankCard({
     required this.entry,
     required this.streak,
@@ -209,10 +215,15 @@ class _GalaxyMyRankCard extends StatelessWidget {
   final List<LeaderboardEntryEntity> sorted;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final AuthState auth = ref.watch(authNotifierProvider);
+    final String displayName = auth is AuthAuthenticated ? auth.user.name : entry.name;
+    final String? avatarUrl = auth is AuthAuthenticated ? auth.user.avatar : null;
+    final bool hasAvatar = avatarUrl != null && avatarUrl.trim().startsWith('http');
+
     final AppLocalizations l10n = AppLocalizations.of(context);
-    final String initials = galaxyInitials(entry.name);
-    final LinearGradient avGrad = galaxyAvatarGradient(entry.name);
+    final String initials = galaxyInitials(displayName);
+    final LinearGradient avGrad = galaxyAvatarGradient(displayName);
     final int lv = galaxyLevelFromXp(entry.score);
     LeaderboardEntryEntity? above;
     if (entry.rank > 1) {
@@ -285,7 +296,13 @@ class _GalaxyMyRankCard extends StatelessWidget {
                                   alignment: Alignment.center,
                                   decoration: BoxDecoration(
                                     shape: BoxShape.circle,
-                                    gradient: avGrad,
+                                    gradient: hasAvatar ? null : avGrad,
+                                    image: hasAvatar
+                                        ? DecorationImage(
+                                            image: CachedNetworkImageProvider(avatarUrl.trim()),
+                                            fit: BoxFit.cover,
+                                          )
+                                        : null,
                                     border: Border.all(
                                       color: QuizGalaxyTokens.pink.withValues(alpha: 0.6),
                                       width: 2.5,
@@ -297,14 +314,16 @@ class _GalaxyMyRankCard extends StatelessWidget {
                                       ),
                                     ],
                                   ),
-                                  child: Text(
-                                    initials,
-                                    style: GoogleFonts.exo2(
-                                      fontSize: 24,
-                                      fontWeight: FontWeight.w900,
-                                      color: Colors.white,
-                                    ),
-                                  ),
+                                  child: hasAvatar
+                                      ? const SizedBox.shrink()
+                                      : Text(
+                                          initials,
+                                          style: GoogleFonts.exo2(
+                                            fontSize: 24,
+                                            fontWeight: FontWeight.w900,
+                                            color: Colors.white,
+                                          ),
+                                        ),
                                 ),
                               ),
                             ],
@@ -316,7 +335,7 @@ class _GalaxyMyRankCard extends StatelessWidget {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: <Widget>[
                               Text(
-                                '${entry.name} ${l10n.leaderboardYouSuffix}',
+                                '$displayName ${l10n.leaderboardYouSuffix}',
                                 style: GoogleFonts.exo2(
                                   fontSize: 16,
                                   fontWeight: FontWeight.w800,
@@ -593,20 +612,26 @@ class _GalaxyPodium extends StatelessWidget {
   }
 }
 
-class _PodiumSlot extends StatelessWidget {
+class _PodiumSlot extends ConsumerWidget {
   const _PodiumSlot({required this.place, required this.entry});
 
   final int place;
   final LeaderboardEntryEntity? entry;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     if (entry == null) {
       return _PodiumPlaceholder(place: place);
     }
     final LeaderboardEntryEntity e = entry!;
-    final String initials = galaxyInitials(e.name);
-    final LinearGradient g = galaxyAvatarGradient(e.name);
+    final bool me = e.isCurrentUser;
+    final AuthState auth = ref.watch(authNotifierProvider);
+    final String displayName = me && auth is AuthAuthenticated ? auth.user.name : e.name;
+    final String? avatarUrl = me && auth is AuthAuthenticated ? auth.user.avatar : null;
+    final bool hasAvatar = avatarUrl != null && avatarUrl.trim().startsWith('http');
+
+    final String initials = galaxyInitials(displayName);
+    final LinearGradient g = galaxyAvatarGradient(displayName);
     late final double avSize;
     late final double fontSize;
     late final double baseHeight;
@@ -649,7 +674,6 @@ class _PodiumSlot extends StatelessWidget {
         baseBorder = const Color(0x4DCD7F32);
         baseText = const Color(0xFFCD7F32);
     }
-    final String short = e.name.split(RegExp(r'\s+')).first;
 
     return Column(
       mainAxisSize: MainAxisSize.min,
@@ -673,7 +697,13 @@ class _PodiumSlot extends StatelessWidget {
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    gradient: g,
+                    gradient: hasAvatar ? null : g,
+                    image: hasAvatar
+                        ? DecorationImage(
+                            image: CachedNetworkImageProvider(avatarUrl.trim()),
+                            fit: BoxFit.cover,
+                          )
+                        : null,
                     border: Border.all(color: borderColor, width: place == 1 ? 3 : 2),
                     boxShadow: <BoxShadow>[
                       BoxShadow(
@@ -682,14 +712,16 @@ class _PodiumSlot extends StatelessWidget {
                       ),
                     ],
                   ),
-                  child: Text(
-                    initials,
-                    style: GoogleFonts.exo2(
-                      fontSize: fontSize,
-                      fontWeight: FontWeight.w900,
-                      color: Colors.white,
-                    ),
-                  ),
+                  child: hasAvatar
+                      ? const SizedBox.shrink()
+                      : Text(
+                          initials,
+                          style: GoogleFonts.exo2(
+                            fontSize: fontSize,
+                            fontWeight: FontWeight.w900,
+                            color: Colors.white,
+                          ),
+                        ),
                 ),
               ),
             ],
@@ -697,7 +729,7 @@ class _PodiumSlot extends StatelessWidget {
         ),
         const SizedBox(height: 6),
         Text(
-          short,
+          displayName.split(RegExp(r'\s+')).first,
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
           style: GoogleFonts.exo2(

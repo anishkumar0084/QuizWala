@@ -29,10 +29,10 @@ class ApiClient {
        ) {
     _dio.interceptors.add(deviceIdInterceptor);
     _dio.interceptors.add(authInterceptor);
-    _dio.interceptors.add(errorInterceptor);
     _dio.interceptors.add(
       TokenRefreshInterceptor(dio: _dio, tokenRefreshService: tokenRefreshService),
     );
+    _dio.interceptors.add(errorInterceptor);
     if (kDebugMode) {
       _dio.interceptors.add(LoggingInterceptor());
     }

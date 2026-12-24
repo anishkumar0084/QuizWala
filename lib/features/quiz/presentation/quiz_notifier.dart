@@ -39,6 +39,7 @@ class QuizNotifier extends _$QuizNotifier {
         failure.message,
         requiresRegistration: failure.code == 'REGISTER_REQUIRED',
         insufficientLives: failure.code == 'INSUFFICIENT_LIVES',
+        dailyLimitExceeded: failure.code == 'DAILY_LIMIT_EXCEEDED',
       );
 
   GetQuestionsUseCase get _getQuestionsUseCase => ref.read(getQuestionsUseCaseProvider);
@@ -256,7 +257,7 @@ class QuizNotifier extends _$QuizNotifier {
         t.cancel();
         _onTimeout();
       } else {
-        state = _copyProgress(s, secondsLeft: s.secondsLeft - 1);
+        super.state = _copyProgress(s, secondsLeft: s.secondsLeft - 1);
       }
     });
   }

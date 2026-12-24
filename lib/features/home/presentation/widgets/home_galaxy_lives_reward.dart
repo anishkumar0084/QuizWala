@@ -1,3 +1,4 @@
+import 'dart:async' show Timer;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
@@ -10,7 +11,8 @@ import 'package:nebula_quiz_ai/core/widgets/decor/galaxy_hearts_row.dart';
 import 'package:nebula_quiz_ai/core/widgets/decor/galaxy_icons.dart';
 
 /// HTML `.dual-row` — lives + daily reward mini cards.
-class HomeGalaxyLivesReward extends StatelessWidget {
+/// Enhanced with live countdown ticking for next heart refill in MM:SS format.
+class HomeGalaxyLivesReward extends StatefulWidget {
   const HomeGalaxyLivesReward({
     super.key,
     required this.showLoggedIn,
@@ -36,22 +38,75 @@ class HomeGalaxyLivesReward extends StatelessWidget {
   final bool claimInProgress;
   final VoidCallback? onClaimReward;
 
+  @override
+  State<HomeGalaxyLivesReward> createState() => _HomeGalaxyLivesRewardState();
+}
+
+class _HomeGalaxyLivesRewardState extends State<HomeGalaxyLivesReward> {
+  Timer? _timer;
+
+  @override
+  void initState() {
+    super.initState();
+    _startTimer();
+  }
+
+  void _startTimer() {
+    _timer?.cancel();
+    _timer = Timer.periodic(const Duration(seconds: 1), (Timer t) {
+      if (mounted && widget.nextHeartAt != null) {
+        setState(() {});
+      }
+    });
+  }
+
+  @override
+  void didUpdateWidget(covariant HomeGalaxyLivesReward oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.nextHeartAt != widget.nextHeartAt) {
+      _startTimer();
+    }
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
+
+  String _formatMmSs(Duration d) {
+    if (d <= Duration.zero) {
+      return '00:00';
+    }
+    final int totalSec = d.inSeconds;
+    final int m = totalSec ~/ 60;
+    final int s = totalSec % 60;
+    return '${m.toString().padLeft(2, '0')}:${s.toString().padLeft(2, '0')}';
+  }
+
   String _refillLine(AppLocalizations l10n) {
-    if (!showLoggedIn) {
+    if (!widget.showLoggedIn) {
       return l10n.livesGuestHint;
     }
-    if (!heartsSyncedFromServer) {
+    if (!widget.heartsSyncedFromServer) {
       return l10n.homeLivesHonestNote;
     }
-    final int cap = livesMax.clamp(1, 12);
-    final int full = livesFull.clamp(0, cap);
+    final int cap = widget.livesMax.clamp(1, 12);
+    final int full = widget.livesFull.clamp(0, cap);
     if (full >= cap) {
       return l10n.livesAllReady;
     }
-    if (nextHeartAt != null) {
-      final Duration diff = nextHeartAt!.difference(DateTime.now());
-      final int minutes = diff.isNegative ? 1 : diff.inMinutes.clamp(1, 24 * 60);
-      return l10n.livesNextHeartInMinutes(minutes);
+    if (widget.nextHeartAt != null) {
+      final Duration diff = widget.nextHeartAt!.difference(DateTime.now());
+      if (diff.isNegative) {
+        return l10n.livesRefillPending;
+      }
+      final String timeStr = _formatMmSs(diff);
+      final String locale = Localizations.localeOf(context).languageCode;
+      if (locale == 'hi') {
+        return "अगला दिल $timeStr में";
+      }
+      return "$timeStr until next heart";
     }
     return l10n.livesRefillPending;
   }
@@ -59,11 +114,11 @@ class HomeGalaxyLivesReward extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l10n = AppLocalizations.of(context);
-    final int cap = livesMax.clamp(1, 8);
-    final int full = livesFull.clamp(0, cap);
+    final int cap = widget.livesMax.clamp(1, 8);
+    final int full = widget.livesFull.clamp(0, cap);
     final String refillLine = _refillLine(l10n);
     final bool buttonActive =
-        !claimInProgress && onClaimReward != null && (!showLoggedIn || canClaimDailyReward);
+        !widget.claimInProgress && widget.onClaimReward != null && (!widget.showLoggedIn || widget.canClaimDailyReward);
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: AppDimensions.gutterGalaxy),
@@ -132,7 +187,7 @@ class HomeGalaxyLivesReward extends StatelessWidget {
                   ),
                   const SizedBox(height: 2),
                   Text(
-                    showLoggedIn ? '${l10n.profileStatGems}: $gemsBalance' : l10n.dailyRewardLoginToClaim,
+                    widget.showLoggedIn ? '${l10n.profileStatGems}: ${widget.gemsBalance}' : l10n.dailyRewardLoginToClaim,
                     textAlign: TextAlign.center,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
@@ -156,7 +211,7 @@ class HomeGalaxyLivesReward extends StatelessWidget {
                           ? null
                           : () {
                               HapticFeedback.lightImpact();
-                              onClaimReward!();
+                              widget.onClaimReward!();
                             },
                       borderRadius: BorderRadius.circular(30),
                       child: Ink(
@@ -183,7 +238,7 @@ class HomeGalaxyLivesReward extends StatelessWidget {
                               : null,
                         ),
                         child: Center(
-                          child: claimInProgress
+                          child: widget.claimInProgress
                               ? const SizedBox(
                                   width: 18,
                                   height: 18,
@@ -193,10 +248,10 @@ class HomeGalaxyLivesReward extends StatelessWidget {
                                   ),
                                 )
                               : Text(
-                                  !showLoggedIn
+                                  !widget.showLoggedIn
                                       ? l10n.loginButton
-                                      : canClaimDailyReward
-                                          ? '${l10n.claimNow} (+$dailyRewardGems)'
+                                      : widget.canClaimDailyReward
+                                          ? '${l10n.claimNow} (+${widget.dailyRewardGems})'
                                           : l10n.dailyRewardComeBackTomorrow,
                                   style: GoogleFonts.exo2(
                                     fontSize: 11,

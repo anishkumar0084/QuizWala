@@ -342,14 +342,30 @@ class _GalaxyProfileHero extends ConsumerWidget {
               const SizedBox(height: 14),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: Text(
-                  profile.name,
-                  textAlign: TextAlign.center,
-                  style: GoogleFonts.exo2(
-                    fontSize: 22,
-                    fontWeight: FontWeight.w900,
-                    color: QuizGalaxyTokens.textPrimary,
-                  ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  mainAxisSize: MainAxisSize.min,
+                  children: <Widget>[
+                    Flexible(
+                      child: Text(
+                        profile.name,
+                        textAlign: TextAlign.center,
+                        style: GoogleFonts.exo2(
+                          fontSize: 22,
+                          fontWeight: FontWeight.w900,
+                          color: QuizGalaxyTokens.textPrimary,
+                        ),
+                      ),
+                    ),
+                    if (profile.isPremium) ...<Widget>[
+                      const SizedBox(width: 6),
+                      const Icon(
+                        Icons.verified_rounded,
+                        color: QuizGalaxyTokens.cyan,
+                        size: 20,
+                      ),
+                    ],
+                  ],
                 ),
               ),
               const SizedBox(height: 2),

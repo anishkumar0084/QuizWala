@@ -3,6 +3,7 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:nebula_quiz_ai/app/theme/app_dimensions.dart';
 import 'package:nebula_quiz_ai/app/theme/quiz_galaxy_tokens.dart';
+import 'package:nebula_quiz_ai/core/utils/formula_formatter.dart';
 
 /// HTML `.qs-question` — prominent Exo 2 headline in a glass panel.
 class QuestionCardWidget extends StatelessWidget {
@@ -28,7 +29,7 @@ class QuestionCardWidget extends StatelessWidget {
         ),
       ),
       child: Text(
-        questionText,
+        FormulaFormatter.format(questionText),
         style: GoogleFonts.exo2(
           fontSize: 18,
           fontWeight: FontWeight.w800,

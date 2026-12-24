@@ -23,6 +23,9 @@ import 'package:nebula_quiz_ai/features/quiz/presentation/quiz_launch.dart';
 import 'package:nebula_quiz_ai/features/quiz/presentation/quiz_notifier.dart';
 import 'package:nebula_quiz_ai/features/quiz/presentation/quiz_result_args.dart';
 import 'package:nebula_quiz_ai/features/quiz/presentation/widgets/explanation_bottom_sheet.dart';
+import 'package:nebula_quiz_ai/features/home/presentation/widgets/limit_block_sheets.dart';
+import 'package:nebula_quiz_ai/core/widgets/ads/rewarded_ad_flow.dart';
+import 'package:nebula_quiz_ai/core/ads/ad_placement_policy.dart';
 import 'package:nebula_quiz_ai/features/quiz/presentation/widgets/option_tile_widget.dart';
 import 'package:nebula_quiz_ai/features/quiz/presentation/widgets/progress_bar_widget.dart';
 import 'package:nebula_quiz_ai/features/quiz/presentation/widgets/question_card_widget.dart';
@@ -105,6 +108,48 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
           ),
         );
         return;
+      }
+      if (next is QuizError) {
+        final profileState = ref.read(profileNotifierProvider);
+        final currentGems = profileState is ProfileLoaded ? profileState.profile.gems : 0;
+
+        if (next.insufficientLives) {
+          unawaited(showOutOfLivesSheet(
+            context,
+            currentGems: currentGems,
+            onWatchAd: () async {
+              await runRewardedAdForGems(
+                context: context,
+                ref: ref,
+                placement: AdPlacementPolicy.rewardedShopGems,
+              );
+              return await ref.read(profileNotifierProvider.notifier).claimRewardedAdLife();
+            },
+            onUnlockWithGems: () => ref.read(profileNotifierProvider.notifier).purchaseShopItem('lives_refill'),
+          ).then((success) {
+            if (success && context.mounted) {
+              if (launch is QuizLaunchCategory) {
+                ref.read(quizNotifierProvider(launch).notifier).loadQuestions(launch.categoryId, launch.difficulty);
+              }
+            } else if (context.mounted) {
+              context.go('/home');
+            }
+          }));
+        } else if (next.dailyLimitExceeded) {
+          unawaited(showDailyQuestionLimitSheet(
+            context,
+            currentGems: currentGems,
+            onUnlockWithGems: () => ref.read(profileNotifierProvider.notifier).purchaseShopItem('extra_questions_pack'),
+          ).then((success) {
+            if (success && context.mounted) {
+              if (launch is QuizLaunchCategory) {
+                ref.read(quizNotifierProvider(launch).notifier).loadQuestions(launch.categoryId, launch.difficulty);
+              }
+            } else if (context.mounted) {
+              context.go('/home');
+            }
+          }));
+        }
       }
       if (previous is! QuizInProgress || next is! QuizInProgress) {
         return;
@@ -226,7 +271,7 @@ class _QuizBody extends ConsumerWidget {
               ),
             ),
           ],
-          if (!err.requiresRegistration && err.insufficientLives)
+          if (!err.requiresRegistration && (err.insufficientLives || err.dailyLimitExceeded))
             Padding(
               padding: const EdgeInsets.all(AppDimensions.paddingLg),
               child: QwButton(

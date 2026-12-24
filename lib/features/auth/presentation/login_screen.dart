@@ -51,6 +51,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     ref.listen<AuthState>(authNotifierProvider, (AuthState? previous, AuthState next) {
       if (next is AuthAuthenticated) {
         context.go('/home');
+      } else if (next is AuthError) {
+        showGalaxySnackBar(context, next.message);
       }
     });
     final AuthState state = ref.watch(authNotifierProvider);

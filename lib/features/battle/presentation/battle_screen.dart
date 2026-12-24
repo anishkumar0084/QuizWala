@@ -1,4 +1,4 @@
-import 'dart:async' show unawaited;
+import 'dart:async' show Timer, unawaited;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -9,7 +9,6 @@ import 'package:nebula_quiz_ai/core/widgets/decor/galaxy_shell_background.dart';
 import 'package:nebula_quiz_ai/app/theme/category_visual.dart';
 import 'package:nebula_quiz_ai/app/theme/quiz_galaxy_tokens.dart';
 import 'package:nebula_quiz_ai/core/constants/app_constants.dart';
-import 'package:nebula_quiz_ai/features/auth/presentation/auth_notifier.dart';
 import 'package:nebula_quiz_ai/features/auth/presentation/state/auth_state.dart';
 import 'package:nebula_quiz_ai/features/battle/presentation/battle_live_notifier.dart';
 import 'package:nebula_quiz_ai/features/battle/presentation/battle_live_state.dart';
@@ -19,6 +18,10 @@ import 'package:nebula_quiz_ai/features/home/presentation/home_notifier.dart';
 import 'package:nebula_quiz_ai/features/home/presentation/state/home_state.dart';
 import 'package:nebula_quiz_ai/features/home/presentation/widgets/friend_quiz_sheet.dart';
 import 'package:nebula_quiz_ai/l10n/app_localizations.dart';
+import 'package:nebula_quiz_ai/features/home/presentation/widgets/limit_block_sheets.dart';
+import 'package:nebula_quiz_ai/features/profile/presentation/profile_notifier.dart';
+import 'package:nebula_quiz_ai/features/profile/presentation/state/profile_state.dart';
+import 'package:nebula_quiz_ai/core/providers/dependency_providers.dart';
 
 /// Battle Arena — live Socket.IO matchmaking, friend quiz sheet, modes & categories.
 class BattleScreen extends ConsumerStatefulWidget {
@@ -89,6 +92,7 @@ class _BattleScreenState extends ConsumerState<BattleScreen> {
   int _modeIndex = 0;
   /// `null` = Random category (server picks).
   String? _selectedCategoryId;
+  String? _handledChallengeCode;
 
   @override
   void initState() {
@@ -134,6 +138,50 @@ class _BattleScreenState extends ConsumerState<BattleScreen> {
       showGalaxySnackBar(context, l10n.battleSignInForLive);
       return;
     }
+
+    final profileState = ref.read(profileNotifierProvider);
+    if (profileState is ProfileLoaded && !profileState.profile.isPremium) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Checking daily limits...'),
+            duration: Duration(milliseconds: 500),
+          ),
+        );
+      }
+
+      final repo = ref.read(profileRepositoryProvider);
+      final nudgeRes = await repo.fetchMonetizationNudge();
+
+      if (mounted) {
+        ScaffoldMessenger.of(context).hideCurrentSnackBar();
+      }
+
+      bool battlesLimitReached = false;
+      nudgeRes.fold(
+        (_) {},
+        (data) {
+          if (data['action'] == 'trigger_limit_block' && data['limitType'] == 'battles') {
+            battlesLimitReached = true;
+          }
+        }
+      );
+
+      if (battlesLimitReached) {
+        if (mounted) {
+          final unlocked = await showDailyBattleLimitSheet(
+            context,
+            currentGems: profileState.profile.gems,
+            onUnlockWithGems: () => ref.read(profileNotifierProvider.notifier).purchaseShopItem('extra_battles_pack'),
+          );
+          if (unlocked) {
+            unawaited(_startMatchmaking());
+          }
+        }
+        return;
+      }
+    }
+
     await ref.read(battleLiveNotifierProvider.notifier).findMatch(
           mode: _modeApi(_modeIndex),
           categoryId: _selectedCategoryId,
@@ -151,12 +199,71 @@ class _BattleScreenState extends ConsumerState<BattleScreen> {
     unawaited(showFriendQuizBottomSheet(context, categories: categories));
   }
 
+  void _showChallengeInviteDialog(String code, String challenger, String category) {
+    showDialog<void>(
+      context: context,
+      barrierDismissible: false,
+      builder: (BuildContext ctx) {
+        return AlertDialog(
+          backgroundColor: const Color(0xFF12064A),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(QuizGalaxyTokens.radiusCard),
+            side: BorderSide(color: QuizGalaxyTokens.purple.withValues(alpha: 0.4)),
+          ),
+          title: Text(
+            'Live Battle Challenge! ⚔️',
+            style: GoogleFonts.exo2(fontWeight: FontWeight.w800, color: QuizGalaxyTokens.textPrimary),
+          ),
+          content: Text(
+            '$challenger has challenged you to a live quiz battle in $category!',
+            style: const TextStyle(color: QuizGalaxyTokens.textPrimary),
+          ),
+          actions: <Widget>[
+            TextButton(
+              onPressed: () {
+                Navigator.of(ctx).pop();
+                context.go('/home/battle'); // clear query params
+              },
+              child: const Text('Decline', style: TextStyle(color: QuizGalaxyTokens.textMuted)),
+            ),
+            FilledButton(
+              onPressed: () async {
+                Navigator.of(ctx).pop();
+                context.go('/home/battle'); // clear query params
+                await ref.read(battleLiveNotifierProvider.notifier).findMatch(
+                  mode: 'quick',
+                  categoryId: code,
+                  inviteOpponentName: challenger,
+                );
+              },
+              style: FilledButton.styleFrom(
+                backgroundColor: QuizGalaxyTokens.cyan,
+              ),
+              child: const Text('Accept', style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold)),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l10n = AppLocalizations.of(context);
     final HomeState home = ref.watch(homeNotifierProvider);
     final BattleLiveState live = ref.watch(battleLiveNotifierProvider);
     final AsyncValue<int> onlineAv = ref.watch(battleOnlineCountProvider);
+
+    final GoRouterState routerState = GoRouterState.of(context);
+    final String? challengeCode = routerState.uri.queryParameters['challengeCode'];
+    if (challengeCode != null && challengeCode != _handledChallengeCode) {
+      _handledChallengeCode = challengeCode;
+      final String challenger = routerState.uri.queryParameters['challengerName'] ?? 'Friend';
+      final String category = routerState.uri.queryParameters['categoryName'] ?? 'Quiz';
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        _showChallengeInviteDialog(challengeCode, challenger, category);
+      });
+    }
     final String onlineLine = onlineAv.when(
       data: (int n) => l10n.battleOnlinePulse(n),
       loading: () => l10n.battleOnlinePulse(0),
@@ -205,6 +312,7 @@ class _BattleScreenState extends ConsumerState<BattleScreen> {
                     data: (int n) => n,
                     orElse: () => 0,
                   ),
+                  inviteOpponentName: live.inviteOpponentName,
                   onCancel: _cancelMatchmaking,
                 )
               : _BattleContent(
@@ -795,19 +903,63 @@ class _SubjectChip extends StatelessWidget {
   }
 }
 
-class _MatchmakingPanel extends StatelessWidget {
+class _MatchmakingPanel extends StatefulWidget {
   const _MatchmakingPanel({
     required this.l10n,
     required this.onlineCount,
+    required this.inviteOpponentName,
     required this.onCancel,
   });
 
   final AppLocalizations l10n;
   final int onlineCount;
+  final String? inviteOpponentName;
   final VoidCallback onCancel;
 
   @override
+  State<_MatchmakingPanel> createState() => _MatchmakingPanelState();
+}
+
+class _MatchmakingPanelState extends State<_MatchmakingPanel> {
+  int _secondsRemaining = 60;
+  Timer? _timer;
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.inviteOpponentName != null) {
+      _timer = Timer.periodic(const Duration(seconds: 1), (Timer t) {
+        if (!mounted) return;
+        setState(() {
+          if (_secondsRemaining > 0) {
+            _secondsRemaining--;
+          } else {
+            _timer?.cancel();
+            widget.onCancel();
+            final String friendName = widget.inviteOpponentName ?? 'Friend';
+            showGalaxySnackBar(context, '$friendName did not join the battle. Try again later!');
+          }
+        });
+      });
+    }
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final bool isInvite = widget.inviteOpponentName != null;
+    final String title = isInvite
+        ? 'Challenging ${widget.inviteOpponentName}...'
+        : widget.l10n.battleFindingTitle;
+    final String subtitle = isInvite
+        ? 'Waiting for them to join... (${_secondsRemaining}s)'
+        : widget.l10n.battleFindingSub(widget.onlineCount);
+
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 48),
       child: Column(
@@ -824,19 +976,19 @@ class _MatchmakingPanel extends StatelessWidget {
           ),
           const SizedBox(height: 16),
           Text(
-            l10n.battleFindingTitle,
+            title,
             style: GoogleFonts.exo2(fontSize: 15, fontWeight: FontWeight.w700, color: Colors.white),
           ),
           const SizedBox(height: 6),
           Text(
-            l10n.battleFindingSub(onlineCount),
+            subtitle,
             textAlign: TextAlign.center,
             style: const TextStyle(fontSize: 11, color: QuizGalaxyTokens.textMuted),
           ),
           const SizedBox(height: 16),
           TextButton(
-            onPressed: onCancel,
-            child: Text(l10n.battleCancel),
+            onPressed: widget.onCancel,
+            child: Text(widget.l10n.battleCancel),
           ),
         ],
       ),
