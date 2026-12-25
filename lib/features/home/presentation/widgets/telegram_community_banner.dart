@@ -6,7 +6,6 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:nebula_quiz_ai/app/theme/app_dimensions.dart';
 import 'package:nebula_quiz_ai/app/theme/quiz_galaxy_tokens.dart';
-import 'package:nebula_quiz_ai/core/constants/api_constants.dart';
 import 'package:nebula_quiz_ai/core/constants/storage_keys.dart';
 import 'package:nebula_quiz_ai/core/providers/dependency_providers.dart';
 
@@ -39,12 +38,13 @@ class _TelegramCommunityBannerState extends ConsumerState<TelegramCommunityBanne
   Future<void> _handleJoin() async {
     HapticFeedback.mediumImpact();
     final prefs = ref.read(sharedPreferencesProvider);
+    final cfg = ref.read(adRuntimeConfigProvider);
     await prefs.setBool(StorageKeys.telegramBannerDismissed, true);
     if (mounted) {
       setState(() => _dismissed = true);
     }
 
-    final Uri url = Uri.parse(ApiConstants.telegramChannelUrl);
+    final Uri url = Uri.parse(cfg.telegramUrl);
     try {
       await launchUrl(url, mode: LaunchMode.externalApplication);
     } catch (_) {
@@ -63,19 +63,24 @@ class _TelegramCommunityBannerState extends ConsumerState<TelegramCommunityBanne
 
   @override
   Widget build(BuildContext context) {
-    if (_dismissed && !widget.dense) {
+    final cfg = ref.watch(adRuntimeConfigProvider);
+    if (!cfg.telegramEnabled || (_dismissed && !widget.dense)) {
       return const SizedBox.shrink();
     }
 
     final bool isHindi = Localizations.localeOf(context).languageCode == 'hi';
 
     final String badge = isHindi ? 'ऑफिशियल कम्युनिटी' : 'OFFICIAL COMMUNITY';
-    final String title = isHindi
-        ? 'टेलीग्राम कम्युनिटी से जुड़ें 🚀'
-        : 'Join Telegram Community 🚀';
-    final String subtitle = isHindi
-        ? 'डेली लाइव क्विज़, फ्री स्टडी नोट्स, एग्जाम अपडेट्स और विनर्स प्राइज़!'
-        : 'Daily live quizzes, free study notes, exam updates & rewards!';
+    final String title = cfg.telegramTitle.trim().isNotEmpty
+        ? cfg.telegramTitle.trim()
+        : (isHindi
+            ? 'टेलीग्राम कम्युनिटी से जुड़ें 🚀'
+            : 'Join Telegram Community 🚀');
+    final String subtitle = cfg.telegramSubtitle.trim().isNotEmpty
+        ? cfg.telegramSubtitle.trim()
+        : (isHindi
+            ? 'डेली लाइव क्विज़, फ्री स्टडी नोट्स, एग्जाम अपडेट्स और विनर्स प्राइज़!'
+            : 'Daily live quizzes, free study notes, exam updates & rewards!');
     final String ctaText = isHindi ? 'चैनल जॉइन करें' : 'Join Telegram';
 
     if (widget.dense) {

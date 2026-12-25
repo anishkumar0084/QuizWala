@@ -49,6 +49,14 @@ class AdRuntimeConfig extends ChangeNotifier {
   String _announcementBody = '';
   String _announcementRoute = '';
   String _defaultFcmTopic = 'nebulaquiz_general';
+  bool _telegramEnabled = true;
+  String _telegramUrl = ApiConstants.telegramChannelUrl;
+  String _telegramTitle = '';
+  String _telegramSubtitle = '';
+  String _shareAppUrl = 'https://apncodix.com/site/nebulaquiz-ai';
+  int _dailyFreeQuestionsLimit = 40;
+  int _dailyFreeBattlesLimit = 5;
+  int _adFreeGraceDays = 2;
   String? _updatedAt;
 
   int _interstitialEveryNQuizzes = 3;
@@ -84,6 +92,14 @@ class AdRuntimeConfig extends ChangeNotifier {
   String get announcementBody => _announcementBody;
   String get announcementRoute => _announcementRoute;
   String get defaultFcmTopic => _defaultFcmTopic;
+  bool get telegramEnabled => _telegramEnabled;
+  String get telegramUrl => _telegramUrl.trim().isNotEmpty ? _telegramUrl.trim() : ApiConstants.telegramChannelUrl;
+  String get telegramTitle => _telegramTitle;
+  String get telegramSubtitle => _telegramSubtitle;
+  String get shareAppUrl => _shareAppUrl.trim().isNotEmpty ? _shareAppUrl.trim() : 'https://apncodix.com/site/nebulaquiz-ai';
+  int get dailyFreeQuestionsLimit => _dailyFreeQuestionsLimit;
+  int get dailyFreeBattlesLimit => _dailyFreeBattlesLimit;
+  int get adFreeGraceDays => _adFreeGraceDays;
   String? get updatedAt => _updatedAt;
 
   int get interstitialEveryNQuizzes => _interstitialEveryNQuizzes.clamp(1, 20);
@@ -207,6 +223,14 @@ class AdRuntimeConfig extends ChangeNotifier {
     _announcementBody = json['announcementBody'] as String? ?? '';
     _announcementRoute = json['announcementRoute'] as String? ?? '';
     _defaultFcmTopic = json['defaultFcmTopic'] as String? ?? 'nebulaquiz_general';
+    _telegramEnabled = json['telegramEnabled'] as bool? ?? true;
+    _telegramUrl = json['telegramUrl'] as String? ?? ApiConstants.telegramChannelUrl;
+    _telegramTitle = json['telegramTitle'] as String? ?? '';
+    _telegramSubtitle = json['telegramSubtitle'] as String? ?? '';
+    _shareAppUrl = json['shareAppUrl'] as String? ?? 'https://apncodix.com/site/nebulaquiz-ai';
+    _dailyFreeQuestionsLimit = (json['dailyFreeQuestionsLimit'] as num?)?.toInt() ?? 40;
+    _dailyFreeBattlesLimit = (json['dailyFreeBattlesLimit'] as num?)?.toInt() ?? 5;
+    _adFreeGraceDays = (json['adFreeGraceDays'] as num?)?.toInt() ?? 2;
     _updatedAt = json['updatedAt'] as String?;
     _interstitialEveryNQuizzes = (json['interstitialEveryNQuizzes'] as num?)?.toInt() ?? 3;
     _dailyRewardGems = (json['dailyRewardGems'] as num?)?.toInt() ?? 5;

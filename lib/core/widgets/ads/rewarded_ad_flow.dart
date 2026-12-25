@@ -71,7 +71,7 @@ Future<void> runRewardedAdForGems({
     );
 
     if (context.mounted) {
-      Navigator.of(context).pop();
+      Navigator.of(context, rootNavigator: true).pop();
     }
 
     if (!loaded) {

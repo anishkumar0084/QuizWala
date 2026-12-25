@@ -13,7 +13,6 @@ import 'package:nebula_quiz_ai/app/theme/quiz_galaxy_tokens.dart';
 import 'package:nebula_quiz_ai/core/app_rating/rate_app_dialog.dart';
 import 'package:nebula_quiz_ai/core/constants/feature_flags.dart';
 import 'package:nebula_quiz_ai/features/profile/presentation/widgets/logout_confirm_dialog.dart';
-import 'package:nebula_quiz_ai/core/constants/api_constants.dart';
 import 'package:nebula_quiz_ai/core/constants/storage_keys.dart';
 import 'package:nebula_quiz_ai/core/providers/dependency_providers.dart';
 import 'package:nebula_quiz_ai/l10n/app_localizations.dart';
@@ -141,7 +140,7 @@ class _GalaxyProfileSettingsCardState extends ConsumerState<GalaxyProfileSetting
                   ? 'ऑफिशियल टेलीग्राम कम्युनिटी'
                   : 'Official Telegram Community',
               onTap: () async {
-                final Uri url = Uri.parse(ApiConstants.telegramChannelUrl);
+                final Uri url = Uri.parse(ref.read(adRuntimeConfigProvider).telegramUrl);
                 if (await canLaunchUrl(url)) {
                   await launchUrl(url, mode: LaunchMode.externalApplication);
                 }
@@ -172,7 +171,7 @@ class _GalaxyProfileSettingsCardState extends ConsumerState<GalaxyProfileSetting
               emojiBg: const Color(0x33EC4899),
               label: l10n.profileSettingsShare,
               onTap: () async {
-                const String downloadUrl = 'https://apncodix.com/site/nebulaquiz-ai';
+                final String downloadUrl = ref.read(adRuntimeConfigProvider).shareAppUrl;
                 final String shareMessage = '${l10n.shareInviteCopyBody} $downloadUrl';
                 await Share.share(shareMessage);
               },

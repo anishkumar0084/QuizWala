@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:package_info_plus/package_info_plus.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:nebula_quiz_ai/app/theme/app_gradients.dart';
 import 'package:nebula_quiz_ai/app/theme/quiz_galaxy_tokens.dart';
 import 'package:nebula_quiz_ai/core/ads/ad_runtime_config.dart';
@@ -57,15 +58,15 @@ class _AppRemoteGateState extends ConsumerState<AppRemoteGate> {
   @override
   Widget build(BuildContext context) {
     final AdRuntimeConfig cfg = ref.watch(adRuntimeConfigProvider);
-    final String version = _appVersion ?? '0.0.0';
     final String minVersion = minVersionForPlatform(
       android: cfg.minAppVersionAndroid,
       ios: cfg.minAppVersionIos,
     );
-    final bool forceUpdate = isAppVersionBelowMinimum(
-      currentVersion: version,
-      minVersion: minVersion,
-    );
+    final bool forceUpdate = _appVersion != null &&
+        isAppVersionBelowMinimum(
+          currentVersion: _appVersion!,
+          minVersion: minVersion,
+        );
 
     if (forceUpdate) {
       return _GateScaffold(
@@ -96,9 +97,20 @@ class _AppRemoteGateState extends ConsumerState<AppRemoteGate> {
     return widget.child;
   }
 
-  void _copyUpdateLink(BuildContext context, String url) {
-    Clipboard.setData(ClipboardData(text: url));
-    showGalaxySnackBar(context, AppLocalizations.of(context).forceUpdateLinkCopied);
+  Future<void> _copyUpdateLink(BuildContext context, String url) async {
+    final Uri? uri = Uri.tryParse(url);
+    if (uri != null) {
+      try {
+        final bool launched = await launchUrl(uri, mode: LaunchMode.externalApplication);
+        if (launched) return;
+      } on Object {
+        // Fallback to clipboard copy below
+      }
+    }
+    await Clipboard.setData(ClipboardData(text: url));
+    if (context.mounted) {
+      showGalaxySnackBar(context, AppLocalizations.of(context).forceUpdateLinkCopied);
+    }
   }
 }
 

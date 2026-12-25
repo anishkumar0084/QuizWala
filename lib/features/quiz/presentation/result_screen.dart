@@ -26,7 +26,6 @@ import 'package:nebula_quiz_ai/features/quiz/presentation/quiz_review_item.dart'
 import 'package:nebula_quiz_ai/features/quiz/presentation/widgets/explanation_bottom_sheet.dart';
 import 'package:nebula_quiz_ai/core/widgets/common/galaxy_snackbar.dart';
 import 'package:share_plus/share_plus.dart';
-import 'package:nebula_quiz_ai/core/constants/api_constants.dart';
 import 'package:nebula_quiz_ai/features/home/presentation/widgets/telegram_community_banner.dart';
 import 'package:nebula_quiz_ai/core/widgets/common/qw_button.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -57,7 +56,9 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
     final int n = (prefs.getInt(StorageKeys.quizCompletionsForInterstitial) ?? 0) + 1;
     await prefs.setInt(StorageKeys.quizCompletionsForInterstitial, n);
     final AdRuntimeConfig adCfg = ref.read(adRuntimeConfigProvider);
-    final bool wantInterstitial = adCfg.interstitialAdsEnabled &&
+    final ProfileState profileState = ref.read(profileNotifierProvider);
+    final bool isPremium = profileState is ProfileLoaded && profileState.profile.isPremium;
+    final bool wantInterstitial = !isPremium && adCfg.interstitialAdsEnabled &&
         adCfg.interstitialUnitId.isNotEmpty &&
         n % adCfg.interstitialEveryNQuizzes == 0;
     if (wantInterstitial) {
@@ -196,8 +197,8 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
             ),
           ),
           SafeArea(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: AppDimensions.paddingLg),
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.fromLTRB(AppDimensions.paddingLg, 0, AppDimensions.paddingLg, AppDimensions.paddingLg),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: <Widget>[
@@ -346,9 +347,8 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
                     ),
                   ],
                   const SizedBox(height: AppDimensions.paddingLg),
-                  Expanded(
-                    child: Container(
-                      width: double.infinity,
+                  Container(
+                    width: double.infinity,
                       padding: const EdgeInsets.all(AppDimensions.paddingLg),
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(QuizGalaxyTokens.radiusCard),
@@ -438,11 +438,12 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
                               ),
                             ),
                             const SizedBox(height: AppDimensions.paddingSm),
-                            Expanded(
-                              child: Theme(
-                                data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
-                                child: ListView.builder(
-                                  padding: EdgeInsets.zero,
+                            Theme(
+                              data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
+                              child: ListView.builder(
+                                shrinkWrap: true,
+                                physics: const NeverScrollableScrollPhysics(),
+                                padding: EdgeInsets.zero,
                                   itemCount: review.length,
                                   itemBuilder: (BuildContext context, int index) {
                                     return _ResultReviewTile(
@@ -456,9 +457,8 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
                                   },
                                 ),
                               ),
-                            ),
                           ] else
-                            const Spacer(),
+                            const SizedBox(height: AppDimensions.paddingLg),
                           if (canReplay)
                             QwButton(
                               label: l10n.playAgain,
@@ -485,9 +485,10 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
                                 ? 'दोस्तों को चैलेंज करें 📲'
                                 : 'Challenge Friends 📲',
                             onPressed: () async {
+                              final String shareUrl = ref.read(adRuntimeConfigProvider).shareAppUrl;
                               final String msg = Localizations.localeOf(context).languageCode == 'hi'
-                                  ? '🔥 मैंने QuizWala पर $correct/$total स्कोर किया! क्या आप मेरा स्कोर बीट कर सकते हैं? खेलें: ${ApiConstants.telegramChannelUrl}'
-                                  : '🔥 I just scored $correct/$total on QuizWala! Can you beat my score? Play here: ${ApiConstants.telegramChannelUrl}';
+                                  ? '🔥 मैंने QuizWala पर $correct/$total स्कोर किया! क्या आप मेरा स्कोर बीट कर सकते हैं? अभी खेलें: $shareUrl'
+                                  : '🔥 I just scored $correct/$total on QuizWala! Can you beat my score? Play now: $shareUrl';
                               await Share.share(msg);
                             },
                           ),
@@ -496,7 +497,6 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
                         ],
                       ),
                     ),
-                  ),
                 ],
               ),
             ),

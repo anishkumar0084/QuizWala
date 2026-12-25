@@ -1,6 +1,6 @@
 name: nebula_quiz_ai
 description: NebulaQuiz ai - Daily AI Brain Quiz App
-version: 1.0.1+6
+version: 1.0.2+7
 publish_to: 'none'
 
 environment:

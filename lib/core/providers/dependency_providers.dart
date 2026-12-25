@@ -1,4 +1,6 @@
 import 'dart:async' show unawaited;
+import 'dart:io' show Platform;
+import 'package:flutter/foundation.dart' show debugPrint, kIsWeb;
 
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:firebase_analytics/firebase_analytics.dart';
@@ -129,6 +131,24 @@ class AuthNotifier extends _$AuthNotifier {
     return const AuthInitial();
   }
 
+  Future<void> _safeRcLogIn(String userId) async {
+    if (kIsWeb || (!Platform.isAndroid && !Platform.isIOS)) return;
+    try {
+      await Purchases.logIn(userId);
+    } catch (e) {
+      debugPrint('RevenueCat logIn failed: $e');
+    }
+  }
+
+  Future<void> _safeRcLogOut() async {
+    if (kIsWeb || (!Platform.isAndroid && !Platform.isIOS)) return;
+    try {
+      await Purchases.logOut();
+    } catch (e) {
+      debugPrint('RevenueCat logOut failed: $e');
+    }
+  }
+
   Future<void> checkAuthStatus() async {
     state = const AuthLoading();
     final result = await _authRepository.currentUser();
@@ -140,7 +160,7 @@ class AuthNotifier extends _$AuthNotifier {
         } else {
           state = AuthAuthenticated(user);
           // Sync user identity with RevenueCat
-          unawaited(Purchases.logIn(user.id));
+          unawaited(_safeRcLogIn(user.id));
         }
       },
     );
@@ -162,7 +182,7 @@ class AuthNotifier extends _$AuthNotifier {
         targetExam: 'neet',
       );
       state = AuthAuthenticated(mockUser);
-      unawaited(Purchases.logIn(mockUser.id));
+      unawaited(_safeRcLogIn(mockUser.id));
       return;
     }
     state = const AuthLoading();
@@ -171,7 +191,7 @@ class AuthNotifier extends _$AuthNotifier {
       (failure) => state = AuthError(failure.message),
       (user) {
         state = AuthAuthenticated(user);
-        unawaited(Purchases.logIn(user.id));
+        unawaited(_safeRcLogIn(user.id));
       },
     );
   }
@@ -189,7 +209,7 @@ class AuthNotifier extends _$AuthNotifier {
         targetExam: 'neet',
       );
       state = AuthAuthenticated(mockUser);
-      unawaited(Purchases.logIn(mockUser.id));
+      unawaited(_safeRcLogIn(mockUser.id));
       return;
     }
     state = const AuthLoading();
@@ -198,7 +218,7 @@ class AuthNotifier extends _$AuthNotifier {
       (failure) => state = AuthError(failure.message),
       (user) {
         state = AuthAuthenticated(user);
-        unawaited(Purchases.logIn(user.id));
+        unawaited(_safeRcLogIn(user.id));
       },
     );
   }
@@ -211,7 +231,7 @@ class AuthNotifier extends _$AuthNotifier {
       (_) {
         state = const AuthUnauthenticated();
         // Clear user identity in RevenueCat
-        unawaited(Purchases.logOut());
+        unawaited(_safeRcLogOut());
       },
     );
   }
@@ -227,7 +247,7 @@ class AuthNotifier extends _$AuthNotifier {
         targetExam: 'neet',
       );
       state = const AuthAuthenticated(mockUser);
-      unawaited(Purchases.logIn(mockUser.id));
+      unawaited(_safeRcLogIn(mockUser.id));
       return;
     }
     
@@ -246,7 +266,7 @@ class AuthNotifier extends _$AuthNotifier {
       (failure) => state = AuthError(failure.message),
       (user) {
         state = AuthAuthenticated(user);
-        unawaited(Purchases.logIn(user.id));
+        unawaited(_safeRcLogIn(user.id));
       },
     );
   }
